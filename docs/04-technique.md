@@ -4,9 +4,9 @@
 
 ## Proposition : une app web installée sur l'écran d'accueil
 
-- React, TypeScript et Vite, en PWA. Données dans une base en ligne privée, avec un compte pour Florian seul, et une copie dans IndexedDB sur chaque appareil pour marcher sans réseau
+- React, TypeScript et Vite, en PWA. Données dans une base en ligne privée, avec un compte par personne, et une copie dans IndexedDB sur chaque appareil pour marcher sans réseau
 - Pourquoi : la maquette est déjà en HTML, il n'y a pas de compte développeur Apple à payer, et Florian peut l'essayer vite sur son iPhone
-- Limites : pas d'accès à Apple Santé, et il faut gérer la synchronisation. **Décidé par Florian : les données sont communes au téléphone et à l'ordinateur, avec un compte privé.** Une séance notée à la salle, même sans réseau, doit apparaître ensuite sur l'ordinateur. Ce sont des données de santé : accès réservé à son compte, contrôlé côté serveur, connexion chiffrée, suppression complète possible. Le service reste à choisir (voir `05-a-decider.md`). Prévois tôt un export et un import en fichier, et demande la persistance avec `navigator.storage.persist()`
+- Limites : pas d'accès à Apple Santé, et il faut gérer la synchronisation. **Décidé par Florian : les données sont communes au téléphone et à l'ordinateur, avec un compte privé.** Décidé ensuite : l'inscription est ouverte à tous, par e-mail et mot de passe, et chacun ne voit que ses données. Une séance notée à la salle, même sans réseau, doit apparaître ensuite sur l'ordinateur. Ce sont des données de santé : accès réservé à son compte, contrôlé côté serveur, connexion chiffrée, suppression complète possible. Le service reste à choisir (voir `05-a-decider.md`). Prévois tôt un export et un import en fichier, et demande la persistance avec `navigator.storage.persist()`
 - Les notifications demandent iOS 16.4 ou plus et l'app installée sur l'écran d'accueil ([guide](https://www.magicbell.com/blog/pwa-ios-limitations-safari-support-complete-guide)). Elles exigent aussi un petit serveur d'envoi
 
 L'autre voie est une app native (Expo ou Swift), à préférer si Apple Santé ou la montre deviennent importants dès la V1.
@@ -31,7 +31,7 @@ Le scan de codes-barres, demandé par Florian, vient juste après l'étape 1.
 - « 80g pates, 150 poulet » donne 456 kcal et 45 g de protéines
 - Les données restent après fermeture et sans réseau, puis se synchronisent
 - Un repas noté sur l'iPhone apparaît sur l'ordinateur
-- Personne ne peut lire les données sans le compte de Florian
+- Personne ne peut lire les données d'un compte sans s'y connecter
 - L'app démarre vide, avec un état vide clair
 - Les tests de calcul passent, et l'accueil correspond à `images/01-accueil.png`
 

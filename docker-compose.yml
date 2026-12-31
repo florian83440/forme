@@ -36,7 +36,6 @@ services:
       # « development » permet le cookie de connexion en HTTP, sur localhost seulement.
       NODE_ENV: development
       DATABASE_URL: postgres://forme:forme@db:5432/forme
-      SETUP_CODE: ${SETUP_CODE:-forme-local}
     ports:
       - "127.0.0.1:3000:3000"
     security_opt: ["no-new-privileges:true"]

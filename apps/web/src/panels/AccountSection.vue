@@ -2,7 +2,7 @@
 import { EXPORT_FORMAT, exportSchema, MIN_PASSWORD_LENGTH } from '@forme/shared'
 import { computed, ref } from 'vue'
 import { today } from '@/composables/useToday'
-import { changePassword, deleteAccount, logOut } from '@/data/account'
+import { accountEmail, changePassword, deleteAccount, logOut } from '@/data/account'
 import { errorMessage } from '@/data/api'
 import { dirtyCount, exportRecords, importRecords } from '@/data/records'
 import { lastSyncAt, syncNow, syncState } from '@/data/sync'
@@ -118,6 +118,7 @@ const submitDeletion = () => run(() => deleteAccount(currentPassword.value))
   </section>
   <section class="stack">
     <h2 class="section-title">Ton compte</h2>
+    <p v-if="accountEmail" class="note email">{{ accountEmail }}</p>
     <div class="columns two">
       <button
         type="button"
@@ -206,6 +207,9 @@ const submitDeletion = () => run(() => deleteAccount(currentPassword.value))
 </template>
 
 <style scoped>
+.email {
+  overflow-wrap: anywhere;
+}
 .file {
   display: grid;
   place-items: center;

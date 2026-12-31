@@ -16,9 +16,10 @@ Quai construit le `Dockerfile` et fournit PostgreSQL. `docker-compose.yml` sert 
    | Chemin de santé | `/api/health` |
    | Domaine | le tien, en HTTPS |
 
-3. **Variables** : ajoute `SETUP_CODE`, par exemple le résultat de `openssl rand -base64 32`. `NODE_ENV` vaut déjà `production` dans l'image.
-4. **Déploie**, puis ouvre le domaine : l'app demande ce code, ton prénom et un mot de passe de 12 caractères au moins.
-5. Une fois le compte créé, supprime `SETUP_CODE` et redéploie : personne ne pourra créer de compte, même si la base est vidée.
+3. **Variables** : aucune à ajouter. `NODE_ENV` vaut déjà `production` dans l'image.
+4. **Déploie**, puis ouvre le domaine et crée ton compte : e-mail, prénom et mot de passe de 12 caractères au moins.
+
+L'inscription est ouverte à toute personne qui connaît l'adresse. Chaque compte ne voit que ses données.
 
 HTTPS est obligatoire : sans lui, le cookie de connexion, le mode hors ligne et la caméra ne marchent pas.
 
@@ -34,10 +35,10 @@ Les tables se créent et évoluent toutes seules au démarrage (`apps/api/migrat
 Dans un terminal du serveur :
 
 ```sh
-docker exec -it <conteneur> node apps/api/src/resetPassword.ts
+docker exec -it <conteneur> node apps/api/src/resetPassword.ts <e-mail du compte>
 ```
 
-Les autres appareils sont déconnectés, les données restent.
+L'app n'envoie pas d'e-mail : vérifie que la demande vient bien de la personne. Ses appareils sont déconnectés, les données restent.
 
 ## Vérifier après un déploiement
 

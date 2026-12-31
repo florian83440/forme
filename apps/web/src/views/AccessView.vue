@@ -1,40 +1,35 @@
 <script setup lang="ts">
 import { MIN_PASSWORD_LENGTH } from '@forme/shared'
-import { computed, ref } from 'vue'
-import {
-  accountState,
-  createAccount,
-  logIn,
-  openApp,
-  startupError,
-} from '@/data/account'
+import { ref } from 'vue'
+import { accountState, createAccount, logIn, openApp, startupError } from '@/data/account'
 import { errorMessage } from '@/data/api'
 
-const setupCode = ref('')
+const isSignUp = ref(false)
+const email = ref('')
 const name = ref('')
 const password = ref('')
+const isPasswordVisible = ref(false)
 const problem = ref('')
 const isBusy = ref(false)
 
-const isSetup = computed(() => accountState.value === 'setup')
-
-async function submit() {
+async function handleSubmit() {
   if (isBusy.value) return
   isBusy.value = true
   problem.value = ''
   try {
-    if (isSetup.value) {
-      await createAccount({
-        setupCode: setupCode.value.trim(),
-        name: name.value.trim(),
-        password: password.value,
-      })
-    } else await logIn(password.value)
+    if (isSignUp.value) {
+      await createAccount({ email: email.value, name: name.value, password: password.value })
+    } else await logIn(email.value, password.value)
   } catch (error) {
     problem.value = errorMessage(error)
   } finally {
     isBusy.value = false
   }
+}
+
+function switchForm() {
+  isSignUp.value = !isSignUp.value
+  problem.value = ''
 }
 </script>
 
@@ -47,46 +42,52 @@ async function submit() {
         <p role="alert">{{ startupError }}</p>
         <button type="button" class="button primary main" @click="openApp">Réessayer</button>
       </template>
-      <form v-else class="stack form" @submit.prevent="submit">
-        <p>
-          {{
-            isSetup
-              ? 'Crée ton compte. Il n’y en aura qu’un : tes données restent à toi seul.'
-              : 'Entre ton mot de passe pour retrouver tes données.'
-          }}
-        </p>
-        <template v-if="isSetup">
+      <form v-else class="stack form" @submit.prevent="handleSubmit">
+        <h2 class="section-title">{{ isSignUp ? 'Crée ton compte' : 'Connecte-toi' }}</h2>
+        <label class="field">
+          E-mail
+          <input
+            v-model="email"
+            class="input"
+            type="email"
+            autocomplete="username"
+            maxlength="254"
+            required
+          />
+        </label>
+        <label v-if="isSignUp" class="field">
+          Prénom
+          <input v-model="name" class="input" autocomplete="given-name" maxlength="50" required />
+        </label>
+        <div class="stack password">
           <label class="field">
-            Code d’installation
-            <input v-model="setupCode" class="input" type="password" autocomplete="off" required />
-            <span class="muted">La valeur de SETUP_CODE sur ton serveur</span>
-          </label>
-          <label class="field">
-            Prénom
+            Mot de passe
             <input
-              v-model="name"
+              v-model="password"
               class="input"
-              autocomplete="given-name"
-              maxlength="50"
+              :type="isPasswordVisible ? 'text' : 'password'"
+              :autocomplete="isSignUp ? 'new-password' : 'current-password'"
+              :minlength="isSignUp ? MIN_PASSWORD_LENGTH : undefined"
+              maxlength="200"
+              :aria-describedby="isSignUp ? 'password-help' : undefined"
               required
             />
           </label>
-        </template>
-        <label class="field">
-          Mot de passe
-          <input
-            v-model="password"
-            class="input"
-            type="password"
-            :autocomplete="isSetup ? 'new-password' : 'current-password'"
-            :minlength="isSetup ? MIN_PASSWORD_LENGTH : undefined"
-            required
-          />
-          <span v-if="isSetup" class="muted">{{ MIN_PASSWORD_LENGTH }} caractères au moins</span>
-        </label>
+          <p v-if="isSignUp" id="password-help" class="muted">
+            {{ MIN_PASSWORD_LENGTH }} caractères au moins. Garde-le bien : l’app n’envoie pas d’e-mail
+            pour le retrouver.
+          </p>
+          <label class="visibility">
+            <input v-model="isPasswordVisible" type="checkbox" />
+            Afficher le mot de passe
+          </label>
+        </div>
         <p v-if="problem" class="error" role="alert">{{ problem }}</p>
         <button type="submit" class="button primary main" :disabled="isBusy">
-          {{ isSetup ? 'Créer mon compte' : 'Me connecter' }}
+          {{ isSignUp ? 'Créer mon compte' : 'Me connecter' }}
+        </button>
+        <button type="button" class="link-button" :disabled="isBusy" @click="switchForm">
+          {{ isSignUp ? 'J’ai déjà un compte' : 'Créer un compte' }}
         </button>
       </form>
     </div>
@@ -114,6 +115,20 @@ main {
 }
 .input {
   background: var(--blanc);
+}
+.password {
+  gap: 4px;
+}
+.visibility {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.visibility input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--charbon);
 }
 .muted {
   color: var(--charbon);

@@ -4,10 +4,12 @@ import helmet from '@fastify/helmet'
 import rateLimit from '@fastify/rate-limit'
 import serveStatic from '@fastify/static'
 import {
+  accountDeletionSchema,
   loginRequestSchema,
   passwordChangeSchema,
-  setupRequestSchema,
+  signUpRequestSchema,
   syncRequestSchema,
+  type Account,
   type AccountStatus,
 } from '@forme/shared'
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify'
@@ -17,25 +19,25 @@ import {
   closeLogin,
   createAccount,
   deleteAccount,
-  findAccountByPassword,
+  findAccountByLogin,
   findAccountByToken,
-  hasAccount,
-  isSameSecret,
+  isAccountPassword,
   LOGIN_DURATION_DAYS,
   openLogin,
-  type Account,
 } from './accounts.ts'
 import type { Config } from './config.ts'
 import type { Database } from './database.ts'
 import { lookUpProduct } from './products.ts'
-import { synchronize } from './sync.ts'
+import { AccountFullError, synchronize } from './sync.ts'
 
 const BODY_LIMIT_BYTES = 5 * 1024 * 1024
 const SECONDS_PER_DAY = 86_400
 const PASSWORD_LIMIT = { rateLimit: { max: 10, timeWindow: '15 minutes' } }
+const SIGN_UP_LIMIT = { rateLimit: { max: 5, timeWindow: '1 hour' } }
+const SYNC_LIMIT = { rateLimit: { max: 120, timeWindow: '1 minute' } }
 const PRODUCT_LIMIT = { rateLimit: { max: 15, timeWindow: '1 minute' } }
 const SAFE_METHODS = ['GET', 'HEAD', 'OPTIONS']
-const PUBLIC_API_ROUTES = ['/api/health', '/api/account', '/api/setup', '/api/login']
+const PUBLIC_API_ROUTES = ['/api/health', '/api/account', '/api/signup', '/api/login']
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -127,39 +129,33 @@ export async function createApp(config: Config, database: Database): Promise<Fas
       ...cookieOptions,
       maxAge: LOGIN_DURATION_DAYS * SECONDS_PER_DAY,
     })
-    return { hasAccount: true, account }
+    return { account }
   }
 
-  async function requirePassword(password: string): Promise<Account> {
-    const account = await findAccountByPassword(database, password)
-    if (!account) throw new HttpError(403, 'Mot de passe incorrect.')
-    return account
+  async function requirePassword(account: Account, password: string): Promise<void> {
+    if (!(await isAccountPassword(database, account.id, password))) {
+      throw new HttpError(403, 'Mot de passe incorrect.')
+    }
   }
 
   // Sans requête à la base : une base lente ne doit pas faire tomber l'app dans Quai.
   app.get('/api/health', async () => ({ ok: true }))
 
-  app.get('/api/account', async (request): Promise<AccountStatus> => {
-    if (request.account) return { hasAccount: true, account: request.account }
-    return { hasAccount: await hasAccount(database), account: null }
-  })
+  app.get('/api/account', async (request): Promise<AccountStatus> => ({
+    account: request.account,
+  }))
 
-  app.post('/api/setup', { config: PASSWORD_LIMIT }, async (request, reply) => {
-    const { setupCode, name, password } = setupRequestSchema.parse(request.body)
-    if (!config.setupCode) {
-      throw new HttpError(403, 'SETUP_CODE n’est pas défini sur le serveur.')
-    }
-    if (!isSameSecret(setupCode, config.setupCode)) {
-      throw new HttpError(403, 'Code d’installation incorrect.')
-    }
-    const account = await createAccount(database, name, password)
-    if (!account) throw new HttpError(409, 'Un compte existe déjà.')
+  app.post('/api/signup', { config: SIGN_UP_LIMIT }, async (request, reply) => {
+    const account = await createAccount(database, signUpRequestSchema.parse(request.body))
+    if (!account) throw new HttpError(409, 'Un compte existe déjà avec cet e-mail. Connecte-toi.')
     return logIn(reply, account)
   })
 
   app.post('/api/login', { config: PASSWORD_LIMIT }, async (request, reply) => {
-    const { password } = loginRequestSchema.parse(request.body)
-    return logIn(reply, await requirePassword(password))
+    const { email, password } = loginRequestSchema.parse(request.body)
+    const account = await findAccountByLogin(database, email, password)
+    if (!account) throw new HttpError(403, 'E-mail ou mot de passe incorrect.')
+    return logIn(reply, account)
   })
 
   app.post('/api/logout', async (request, reply) => {
@@ -171,22 +167,33 @@ export async function createApp(config: Config, database: Database): Promise<Fas
 
   app.post('/api/password', { config: PASSWORD_LIMIT }, async (request, reply) => {
     const { currentPassword, newPassword } = passwordChangeSchema.parse(request.body)
-    const account = await requirePassword(currentPassword)
+    const account = request.account!
+    await requirePassword(account, currentPassword)
     await changePassword(database, account.id, newPassword)
     return logIn(reply, account)
   })
 
   app.delete('/api/account', { config: PASSWORD_LIMIT }, async (request, reply) => {
-    const { password } = loginRequestSchema.parse(request.body)
-    const account = await requirePassword(password)
+    const { password } = accountDeletionSchema.parse(request.body)
+    const account = request.account!
+    await requirePassword(account, password)
     await deleteAccount(database, account.id)
     reply.clearCookie(cookieName, cookieOptions)
     return { ok: true }
   })
 
-  app.post('/api/sync', async (request) => {
-    const { cursor, changes } = syncRequestSchema.parse(request.body)
-    return synchronize(database, request.account!.id, cursor, changes)
+  app.post('/api/sync', { config: SYNC_LIMIT }, async (request) => {
+    const { accountId, cursor, changes } = syncRequestSchema.parse(request.body)
+    // Un autre compte a pu être ouvert dans un second onglet : ne pas mélanger les données.
+    if (accountId !== request.account!.id) {
+      throw new HttpError(401, 'Un autre compte est ouvert. Reconnecte-toi.')
+    }
+    try {
+      return await synchronize(database, accountId, cursor, changes)
+    } catch (error) {
+      if (error instanceof AccountFullError) throw new HttpError(413, error.message)
+      throw error
+    }
   })
 
   app.get<{ Params: { barcode: string } }>(

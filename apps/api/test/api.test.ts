@@ -6,10 +6,13 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { createApp } from '../src/app.ts'
 import { createDatabase, migrate, type Database } from '../src/database.ts'
 import { readProduct } from '../src/products.ts'
+import { MAX_RECORDS_PER_ACCOUNT } from '../src/sync.ts'
 
 const TEST_DATABASE_URL =
   process.env.TEST_DATABASE_URL ?? 'postgres://forme:forme@127.0.0.1:5434/forme_test'
-const SETUP = { setupCode: 'code-de-test', name: 'Test', password: 'un-mot-de-passe-long' }
+const USER = { email: 'test@example.com', name: 'Test', password: 'un-mot-de-passe-long' }
+const OTHER_USER = { ...USER, email: 'autre@example.com', password: 'encore-un-mot-de-passe' }
+const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
 const ORIGIN = 'http://localhost:3000'
 
 let database: Database
@@ -28,7 +31,6 @@ beforeAll(async () => {
     {
       port: 0,
       databaseUrl: TEST_DATABASE_URL,
-      setupCode: SETUP.setupCode,
       isProduction: false,
       webDirectory,
       openFoodFactsUserAgent: 'Forme/test',
@@ -56,8 +58,8 @@ function send(options: InjectOptions & { cookie?: string }) {
   })
 }
 
-async function createLoggedInCookie(): Promise<string> {
-  const response = await send({ method: 'POST', url: '/api/setup', payload: SETUP })
+async function createLoggedInCookie(user = USER): Promise<string> {
+  const response = await send({ method: 'POST', url: '/api/signup', payload: user })
   expect(response.statusCode).toBe(200)
   const [cookie] = response.cookies
   return `${cookie!.name}=${cookie!.value}`
@@ -69,8 +71,16 @@ const weighIn = (kg: number, updatedAt: number) => ({
   updatedAt,
   data: { date: '2026-01-05', kg },
 })
-const sync = (cookie: string, cursor: number, changes: unknown[] = []) =>
-  send({ method: 'POST', url: '/api/sync', cookie, payload: { cursor, changes } })
+async function readAccountId(cookie: string): Promise<string> {
+  const response = await send({ method: 'GET', url: '/api/account', cookie })
+  return response.json().account?.id ?? UNKNOWN_ID
+}
+async function sync(cookie: string, cursor: number, changes: unknown[] = []) {
+  const accountId = await readAccountId(cookie)
+  return send({ method: 'POST', url: '/api/sync', cookie, payload: { accountId, cursor, changes } })
+}
+const logIn = (email: string, password: string) =>
+  send({ method: 'POST', url: '/api/login', payload: { email, password } })
 
 describe('accès', () => {
   it('refuse les données sans connexion', async () => {
@@ -88,7 +98,7 @@ describe('accès', () => {
     const login = await send({
       method: 'POST',
       url: '/%61pi/login',
-      payload: { password: SETUP.password },
+      payload: { email: USER.email, password: USER.password },
       headers: { origin: 'https://ailleurs.example' },
     })
     expect(login.json().message).toBe('Origine refusée.')
@@ -105,17 +115,76 @@ describe('accès', () => {
     expect(await statuses('/api/health')).toEqual(new Set([200, 429]))
   })
 
-  it('exige le bon code pour créer le compte, et un seul compte', async () => {
-    const wrongCode = { ...SETUP, setupCode: 'mauvais' }
-    expect(
-      (await send({ method: 'POST', url: '/api/setup', payload: wrongCode })).statusCode,
-    ).toBe(403)
+  it('crée un compte par e-mail, sans tenir compte des majuscules', async () => {
     await createLoggedInCookie()
-    expect((await send({ method: 'POST', url: '/api/setup', payload: SETUP })).statusCode).toBe(409)
+    const sameEmail = { ...USER, email: ' TEST@Example.com ' }
+    const signUp = (payload: object) => send({ method: 'POST', url: '/api/signup', payload })
+    expect((await signUp(sameEmail)).statusCode).toBe(409)
+    expect((await signUp({ ...USER, email: 'pas-un-email' })).statusCode).toBe(400)
+    expect((await signUp({ ...OTHER_USER, password: 'court' })).statusCode).toBe(400)
+    expect((await logIn(sameEmail.email, USER.password)).statusCode).toBe(200)
+  })
+
+  it('donne la même réponse pour un e-mail inconnu et un mauvais mot de passe', async () => {
+    await createLoggedInCookie()
+    const wrongPassword = await logIn(USER.email, 'mauvais')
+    const unknownEmail = await logIn('inconnu@example.com', USER.password)
+    expect(wrongPassword.statusCode).toBe(403)
+    expect(unknownEmail.statusCode).toBe(403)
+    expect(unknownEmail.json()).toEqual(wrongPassword.json())
+  })
+
+  it('sépare les données et les mots de passe de deux comptes', async () => {
+    const cookie = await createLoggedInCookie()
+    const otherCookie = await createLoggedInCookie(OTHER_USER)
+    await sync(cookie, 0, [weighIn(80, 1000)])
+    expect((await sync(otherCookie, 0)).json().changes).toEqual([])
+    await sync(otherCookie, 0, [weighIn(60, 2000)])
+    expect((await sync(cookie, 0)).json().changes).toEqual([weighIn(80, 1000)])
+
+    const removeWith = (password: string) =>
+      send({ method: 'DELETE', url: '/api/account', cookie: otherCookie, payload: { password } })
+    expect((await removeWith(USER.password)).statusCode).toBe(403)
+    expect((await removeWith(OTHER_USER.password)).statusCode).toBe(200)
+    expect((await sync(cookie, 0)).json().changes).toEqual([weighIn(80, 1000)])
+  })
+
+  it('refuse les saisies d’un autre compte que celui du cookie', async () => {
+    const cookie = await createLoggedInCookie()
+    const accountId = await readAccountId(await createLoggedInCookie(OTHER_USER))
+    const response = await send({
+      method: 'POST',
+      url: '/api/sync',
+      cookie,
+      payload: { accountId, cursor: 0, changes: [weighIn(80, 1000)] },
+    })
+    expect(response.statusCode).toBe(401)
+    expect((await sync(cookie, 0)).json().changes).toEqual([])
+  })
+
+  it('donne un e-mail au compte créé avant les e-mails, avec le bon mot de passe', async () => {
+    await createLoggedInCookie()
+    await database.query('UPDATE accounts SET email = NULL')
+    expect((await logIn('ancien@example.com', 'mauvais')).statusCode).toBe(403)
+    expect((await logIn('ancien@example.com', USER.password)).json().account.email).toBe(
+      'ancien@example.com',
+    )
+    expect((await logIn('pirate@example.com', USER.password)).statusCode).toBe(403)
+  })
+
+  it('limite les inscriptions répétées', async () => {
+    const signUp = (index: number) =>
+      send({
+        method: 'POST',
+        url: '/api/signup',
+        payload: { ...USER, email: `test${index}@example.com` },
+      })
+    for (let index = 0; index < 5; index++) expect((await signUp(index)).statusCode).toBe(200)
+    expect((await signUp(5)).statusCode).toBe(429)
   })
 
   it('pose un cookie protégé', async () => {
-    const response = await send({ method: 'POST', url: '/api/setup', payload: SETUP })
+    const response = await send({ method: 'POST', url: '/api/signup', payload: USER })
     expect(response.cookies[0]).toMatchObject({ httpOnly: true, sameSite: 'Strict', path: '/' })
   })
 
@@ -135,8 +204,7 @@ describe('accès', () => {
 
   it('bloque les essais répétés de mot de passe', async () => {
     await createLoggedInCookie()
-    const attempt = () =>
-      send({ method: 'POST', url: '/api/login', payload: { password: 'mauvais' } })
+    const attempt = () => logIn(USER.email, 'mauvais')
     for (let index = 0; index < 10; index++) expect((await attempt()).statusCode).toBe(403)
     expect((await attempt()).statusCode).toBe(429)
   })
@@ -147,7 +215,7 @@ describe('accès', () => {
       method: 'POST',
       url: '/api/password',
       cookie,
-      payload: { currentPassword: SETUP.password, newPassword: 'un-autre-mot-de-passe' },
+      payload: { currentPassword: USER.password, newPassword: 'un-autre-mot-de-passe' },
     })
     expect(response.statusCode).toBe(200)
     expect((await sync(cookie, 0)).statusCode).toBe(401)
@@ -167,7 +235,7 @@ describe('accès', () => {
     const remove = (password: string) =>
       send({ method: 'DELETE', url: '/api/account', cookie, payload: { password } })
     expect((await remove('mauvais')).statusCode).toBe(403)
-    expect((await remove(SETUP.password)).statusCode).toBe(200)
+    expect((await remove(USER.password)).statusCode).toBe(200)
     const { rows } = await database.query('SELECT count(*) AS total FROM records')
     expect(rows[0].total).toBe(0)
   })
@@ -213,6 +281,19 @@ describe('synchronisation', () => {
     const cookie = await createLoggedInCookie()
     await sync(cookie, 0, [weighIn(80, 1000)])
     expect((await sync(cookie, 999)).json().changes).toHaveLength(1)
+  })
+
+  it('refuse une donnée de plus quand le compte est plein', async () => {
+    const cookie = await createLoggedInCookie()
+    await database.query(
+      `INSERT INTO records (account_id, type, id, data, updated_at, revision)
+       SELECT id, 'weighIn', 'n' || n, '{"date":"2026-01-05","kg":80}', 1, n
+       FROM accounts, generate_series(1, $1::int) AS n`,
+      [MAX_RECORDS_PER_ACCOUNT],
+    )
+    await database.query('UPDATE accounts SET revision = $1', [MAX_RECORDS_PER_ACCOUNT])
+    expect((await sync(cookie, 0, [weighIn(80, 1000)])).statusCode).toBe(413)
+    expect((await sync(cookie, 0)).statusCode).toBe(200)
   })
 
   it('découpe un gros volume en pages', async () => {

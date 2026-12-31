@@ -1,4 +1,4 @@
-import type { RecordType } from '@forme/shared'
+import type { Account, RecordType } from '@forme/shared'
 import { openDB, type DBSchema } from 'idb'
 
 export interface StoredRecord {
@@ -11,14 +11,9 @@ export interface StoredRecord {
   isDirty: 0 | 1
 }
 
-export interface LocalAccount {
-  id: string
-  name: string
-}
-
 interface LocalSchema extends DBSchema {
   records: { key: [RecordType, string]; value: StoredRecord }
-  settings: { key: 'account' | 'cursor'; value: LocalAccount | number }
+  settings: { key: 'account' | 'cursor'; value: Account | number }
 }
 
 const connection = openDB<LocalSchema>('forme', 1, {
@@ -41,9 +36,9 @@ export const readCursor = async () =>
   ((await (await connection).get('settings', 'cursor')) as number | undefined) ?? 0
 
 export const readAccount = async () =>
-  ((await (await connection).get('settings', 'account')) as LocalAccount | undefined) ?? null
+  ((await (await connection).get('settings', 'account')) as Account | undefined) ?? null
 
-export const saveAccount = async (account: LocalAccount) => {
+export const saveAccount = async (account: Account) => {
   await (await connection).put('settings', account, 'account')
 }
 

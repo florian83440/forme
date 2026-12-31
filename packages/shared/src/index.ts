@@ -137,6 +137,8 @@ export const changeSchema = z
 export type Change = z.infer<typeof changeSchema>
 
 export const syncRequestSchema = z.object({
+  /** Compte ouvert sur l'appareil : le serveur refuse s'il diffère de celui du cookie. */
+  accountId: z.uuid(),
   cursor: z.number().int().min(0),
   changes: z.array(changeSchema).max(MAX_CHANGES_PER_SYNC),
 })
@@ -157,20 +159,28 @@ export const exportSchema = z.object({
 })
 
 const password = z.string().min(MIN_PASSWORD_LENGTH).max(200)
-export const setupRequestSchema = z.object({
-  setupCode: z.string().min(1).max(200),
+const email = z.string().trim().toLowerCase().max(254).pipe(z.email())
+export const signUpRequestSchema = z.object({
+  email,
   name: z.string().trim().min(1).max(50),
   password,
 })
-export const loginRequestSchema = z.object({ password: z.string().min(1).max(200) })
+export const loginRequestSchema = z.object({ email, password: z.string().min(1).max(200) })
+export const accountDeletionSchema = z.object({ password: z.string().min(1).max(200) })
 export const passwordChangeSchema = z.object({
   currentPassword: z.string().min(1).max(200),
   newPassword: password,
 })
 
+export interface Account {
+  id: string
+  name: string
+  /** null : compte créé avant les e-mails, complété à sa prochaine connexion. */
+  email: string | null
+}
+
 export interface AccountStatus {
-  hasAccount: boolean
-  account: { id: string; name: string } | null
+  account: Account | null
 }
 
 export interface ProductLookup {

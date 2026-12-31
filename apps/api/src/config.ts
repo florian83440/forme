@@ -3,7 +3,6 @@ import { fileURLToPath } from 'node:url'
 export interface Config {
   port: number
   databaseUrl: string
-  setupCode: string | null
   isProduction: boolean
   webDirectory: string
   openFoodFactsUserAgent: string
@@ -18,7 +17,6 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     port: Number(env.PORT) || DEFAULT_PORT,
     databaseUrl,
-    setupCode: env.SETUP_CODE || null,
     isProduction: env.NODE_ENV === 'production',
     webDirectory: env.WEB_DIRECTORY || fileURLToPath(new URL('../../web/dist', import.meta.url)),
     openFoodFactsUserAgent: env.OPEN_FOOD_FACTS_USER_AGENT || 'Forme/1.0',

@@ -1,6 +1,6 @@
 # Forme
 
-App personnelle, en français, pour noter ses repas, ses séances et son poids. Elle s'installe sur téléphone, marche hors ligne et se synchronise entre appareils. Un seul compte.
+App personnelle, en français, pour noter ses repas, ses séances et son poids. Elle s'installe sur téléphone, marche hors ligne et se synchronise entre appareils. Chacun crée son compte avec un e-mail et un mot de passe, et ne voit que ses données.
 
 - `apps/web` : Vue 3, Vite, app installable
 - `apps/api` : Node 24, Fastify, PostgreSQL ; sert aussi l'app web
@@ -13,13 +13,13 @@ Il faut Node 24 et Docker.
 
 ```sh
 npm ci
-cp .env.example .env        # puis remplis SETUP_CODE
+cp .env.example .env
 docker compose up -d db
 npm run dev:api             # terminal 1, port 3000
 npm run dev:web             # terminal 2, http://localhost:5173
 ```
 
-Pour essayer l'image de production en local : `docker compose --profile app up --build`, puis http://localhost:3000. Le code d'installation local est `forme-local`.
+Pour essayer l'image de production en local : `docker compose --profile app up --build`, puis http://localhost:3000.
 
 ## Vérifier
 

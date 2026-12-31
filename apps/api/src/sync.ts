@@ -2,6 +2,14 @@ import type { Change, SyncResponse } from '@forme/shared'
 import { runInTransaction, type Database } from './database.ts'
 
 const PAGE_SIZE = 2_000
+/** Des dizaines d'années de saisie : seul un abus de l'inscription libre l'atteint. */
+export const MAX_RECORDS_PER_ACCOUNT = 100_000
+
+export class AccountFullError extends Error {
+  constructor() {
+    super('Ton compte a atteint sa limite de données.')
+  }
+}
 
 /**
  * Enregistre les changements d'un appareil, puis renvoie ceux qu'il ne connaît pas.
@@ -48,6 +56,11 @@ export async function synchronize(
       if (rowCount) revision++
     }
     if (revision !== account.revision) {
+      const { rowCount } = await transaction.query(
+        'SELECT 1 FROM records WHERE account_id = $1 OFFSET $2 LIMIT 1',
+        [accountId, MAX_RECORDS_PER_ACCOUNT],
+      )
+      if (rowCount) throw new AccountFullError()
       await transaction.query('UPDATE accounts SET revision = $2 WHERE id = $1', [
         accountId,
         revision,

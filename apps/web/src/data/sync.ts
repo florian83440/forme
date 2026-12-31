@@ -16,10 +16,12 @@ let running: Promise<void> | null = null
 let isRequestedAgain = false
 let isActive = false
 let delay: ReturnType<typeof setTimeout> | undefined
+let accountId = ''
 let handleSignedOut: () => void = () => {}
 
-export function startSync(onSignedOut: () => void): void {
+export function startSync(openAccountId: string, onSignedOut: () => void): void {
   isActive = true
+  accountId = openAccountId
   handleSignedOut = onSignedOut
   void syncNow()
 }
@@ -54,6 +56,7 @@ async function exchange(): Promise<void> {
     while (hasMore && isActive) {
       const sent = dirtyRecords().slice(0, MAX_CHANGES_PER_SYNC)
       const response = await callApi<SyncResponse>('POST', '/sync', {
+        accountId,
         cursor: await readCursor(),
         changes: sent.map(({ type, id, data, updatedAt }) => ({ type, id, data, updatedAt })),
       })
