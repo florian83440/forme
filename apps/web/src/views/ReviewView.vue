@@ -60,7 +60,7 @@ const toggleLightWeekend = () =>
         class="round-button"
         aria-label="Ton profil et tes objectifs"
       >
-        <AppIcon name="person" />
+        <AppIcon name="target" />
       </RouterLink>
     </header>
     <div class="goals">

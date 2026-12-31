@@ -4,7 +4,7 @@ Navigation en bas : Aujourd'hui, Noter, Sport, Bilan. Format de référence : 39
 
 ## Aujourd'hui (`01-accueil`, `05-accueil-apres-ecart`)
 
-- Aplat pierre, date, « Salut Florian », bouton rond vers le profil
+- Aplat pierre, date, « Salut Florian », bouton rond vers Mon compte
 - Assiette coupée par le bord droit : quatre parts, une par repas, visibles quand le repas est noté
 - À gauche, les quatre repas. Noté : calories, toucher pour modifier. À noter : bouton avec le repas prévu, sinon l'habituel, qui le note en un geste
 - Défi de la semaine : « Plus que 4 jours pour ton 5 sur 7 ». Une journée compte à partir de 3 repas notés
@@ -72,11 +72,17 @@ Navigation en bas : Aujourd'hui, Noter, Sport, Bilan. Format de référence : 39
 - Objectifs réglables : calories, protéines, jours notés, séances, avec les valeurs conseillées et la date estimée du poids visé
 - Avertissement si le poids visé est très bas pour la taille, ou si les calories passent sous la dépense au repos
 
+## Mon compte
+
+- Uniquement la gestion du compte : e-mail, mot de passe, déconnexion, suppression
+- Données : synchronisation, export et import. Sources et licences en bas de page
+- Accès : bouton rond de l'accueil sur téléphone, bas de la navigation sur ordinateur. Le profil et les objectifs s'ouvrent depuis le Bilan
+
 ## Version ordinateur (`21` à `25`)
 
 Demandée par Florian, surtout pour le sport et le suivi. Mêmes données, mêmes calculs, style Granit en version vive (voir `charte/charte.md`). La maquette bascule à 1 180 px de large ; en dessous, c'est la version téléphone.
 
-- **Structure** : navigation à gauche (Aujourd'hui, Semaine, Séance, Suivi, Bilan, puis Florian), page au centre, panneau de saisie à droite. Sous 1 400 px, la navigation se réduit aux icônes et le panneau à 340 px
+- **Structure** : navigation à gauche (Aujourd'hui, Semaine, Séance, Suivi, Bilan, puis Mon compte), page au centre, panneau de saisie à droite. Sous 1 400 px, la navigation se réduit aux icônes et le panneau à 340 px
 - **Semaine** (`21-ordi-semaine`) : sept colonnes, une par jour. « + » prépare une séance ce jour-là. Toucher une séance l'ouvre dans le panneau. Dessous, charge des semaines et fatigue par muscle
 - **Séance** (`22-ordi-seance`) : exercices, poids et séries sur une ligne, détail du mouvement en grand, bibliothèque d'exercices toujours visible à droite
 - **Suivi** (`23-ordi-suivi`) : condition et fatigue, toutes les progressions, corps et charge sur une seule page, au lieu de deux onglets

@@ -9,11 +9,13 @@ import { lastSyncAt, syncNow, syncState } from '@/data/sync'
 import { plural } from '@/domain/format'
 
 type OpenForm = 'password' | 'delete' | null
+type MessageSection = 'account' | 'data'
 
 const openForm = ref<OpenForm>(null)
 const currentPassword = ref('')
 const newPassword = ref('')
 const message = ref('')
+const messageSection = ref<MessageSection>('account')
 const isBusy = ref(false)
 
 const syncText = computed(() => {
@@ -29,8 +31,9 @@ const syncText = computed(() => {
   return waiting + (time ? `Synchronisé à ${time}.` : 'Pas encore synchronisé.')
 })
 
-async function run(task: () => Promise<string | void>) {
+async function run(section: MessageSection, task: () => Promise<string | void>) {
   if (isBusy.value) return
+  messageSection.value = section
   isBusy.value = true
   message.value = ''
   try {
@@ -71,7 +74,7 @@ async function handleImport(event: Event) {
   const file = input.files?.[0]
   input.value = ''
   if (!file) return
-  await run(async () => {
+  await run('data', async () => {
     let content: unknown
     try {
       content = JSON.parse(await file.text())
@@ -86,36 +89,15 @@ async function handleImport(event: Event) {
 }
 
 const submitPassword = () =>
-  run(async () => {
+  run('account', async () => {
     await changePassword(currentPassword.value, newPassword.value)
     openForm.value = null
     return 'Mot de passe changé. Tes autres appareils sont déconnectés.'
   })
-const submitDeletion = () => run(() => deleteAccount(currentPassword.value))
+const submitDeletion = () => run('account', () => deleteAccount(currentPassword.value))
 </script>
 
 <template>
-  <section class="stack">
-    <h2 class="section-title">Tes données</h2>
-    <p class="note" role="status">{{ syncText }}</p>
-    <div class="columns two">
-      <button type="button" class="button compact" @click="syncNow">Synchroniser</button>
-      <button type="button" class="button compact" @click="download">Exporter</button>
-    </div>
-    <label class="button compact file">
-      Importer un export
-      <input
-        type="file"
-        accept="application/json,.json"
-        class="sr-only"
-        :disabled="isBusy"
-        @change="handleImport"
-      />
-    </label>
-    <p class="small">
-      L’import ajoute les données du fichier et remplace celles qui portent la même date.
-    </p>
-  </section>
   <section class="stack">
     <h2 class="section-title">Ton compte</h2>
     <p v-if="accountEmail" class="note email">{{ accountEmail }}</p>
@@ -128,7 +110,7 @@ const submitDeletion = () => run(() => deleteAccount(currentPassword.value))
       >
         Mot de passe
       </button>
-      <button type="button" class="button compact" :disabled="isBusy" @click="run(logOut)">
+      <button type="button" class="button compact" :disabled="isBusy" @click="run('account', logOut)">
         Me déconnecter
       </button>
     </div>
@@ -186,7 +168,29 @@ const submitDeletion = () => run(() => deleteAccount(currentPassword.value))
         Supprimer définitivement
       </button>
     </form>
-    <p v-if="message" class="error" role="alert">{{ message }}</p>
+    <p v-if="message && messageSection === 'account'" class="error" role="alert">{{ message }}</p>
+  </section>
+  <section class="stack">
+    <h2 class="section-title">Tes données</h2>
+    <p class="note" role="status">{{ syncText }}</p>
+    <div class="columns two">
+      <button type="button" class="button compact" @click="syncNow">Synchroniser</button>
+      <button type="button" class="button compact" @click="download">Exporter</button>
+    </div>
+    <label class="button compact file">
+      Importer un export
+      <input
+        type="file"
+        accept="application/json,.json"
+        class="sr-only"
+        :disabled="isBusy"
+        @change="handleImport"
+      />
+    </label>
+    <p class="small">
+      L’import ajoute les données du fichier et remplace celles qui portent la même date.
+    </p>
+    <p v-if="message && messageSection === 'data'" class="error" role="alert">{{ message }}</p>
   </section>
   <section class="stack small">
     <h2 class="section-title">Sources</h2>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { openMealEditor } from '@/composables/useMealEditor'
 import { isWide } from '@/composables/useLayout'
-import { accountName } from '@/data/account'
 import AppIcon from './AppIcon.vue'
 
 const TABS = [
@@ -32,9 +31,14 @@ const SECTIONS = [
       <AppIcon :name="item.icon" />
       <span class="label">{{ item.label }}</span>
     </RouterLink>
-    <RouterLink to="/profil" class="account" :title="accountName">
+    <RouterLink
+      to="/compte"
+      class="account"
+      title="Mon compte"
+      :aria-current="$route.meta.section === 'account' ? 'page' : undefined"
+    >
       <AppIcon name="person" />
-      <span class="label">{{ accountName }}</span>
+      <span class="label">Mon compte</span>
     </RouterLink>
   </nav>
   <nav v-else class="bottom" aria-label="Navigation principale">

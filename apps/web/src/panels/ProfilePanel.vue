@@ -19,7 +19,6 @@ import { addDays, formatDate } from '@/domain/dates'
 import { formatDecimal, formatKcal, formatKg, formatNumber } from '@/domain/format'
 import { forecastGoal, isBelowResting, isGoalVeryLow } from '@/domain/needs'
 import { weightProgress } from '@/domain/progress'
-import AccountSection from './AccountSection.vue'
 import ProfileField from './ProfileField.vue'
 
 const RATES = [0.25, 0.5, 0.75]
@@ -260,7 +259,6 @@ const takeAdvice = () =>
         Conseils estimés avec la formule de Mifflin-St Jeor et ton nombre de séances. Ajuste-les
         selon ta balance au bout de deux ou trois semaines.
       </p>
-      <AccountSection />
     </div>
   </div>
 </template>

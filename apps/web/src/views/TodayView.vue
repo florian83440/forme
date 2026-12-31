@@ -39,7 +39,7 @@ onBeforeUnmount(clearEntryMessage)
       <div>
         <p class="date">{{ upperFirst(formatLongDate(today)) }}</p>
         <h1 class="page-title">Salut {{ accountName }}</h1>
-        <RouterLink to="/profil" class="profile" aria-label="Ton profil et tes objectifs">
+        <RouterLink to="/compte" class="account" aria-label="Mon compte">
           <AppIcon name="person" />
         </RouterLink>
       </div>
@@ -116,7 +116,7 @@ onBeforeUnmount(clearEntryMessage)
   padding-right: 56px;
   overflow-wrap: anywhere;
 }
-.profile {
+.account {
   position: absolute;
   right: var(--marge);
   top: max(18px, env(safe-area-inset-top));

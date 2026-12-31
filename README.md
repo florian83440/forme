@@ -33,7 +33,7 @@ npm run build
 
 ## Données
 
-Tout est enregistré d'abord sur l'appareil (IndexedDB), puis envoyé au serveur. Si deux appareils modifient la même entrée, la plus récente gagne. L'export complet est dans Profil.
+Tout est enregistré d'abord sur l'appareil (IndexedDB), puis envoyé au serveur. Si deux appareils modifient la même entrée, la plus récente gagne. L'export complet est dans Mon compte.
 
 ## Mise en production
 

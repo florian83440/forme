@@ -3,6 +3,7 @@ import AddPanel from './panels/AddPanel.vue'
 import ExercisePicker from './panels/ExercisePicker.vue'
 import ProfilePanel from './panels/ProfilePanel.vue'
 import SessionFormPanel from './panels/SessionFormPanel.vue'
+import AccountView from './views/AccountView.vue'
 import DashboardView from './views/DashboardView.vue'
 import GymView from './views/GymView.vue'
 import ReviewView from './views/ReviewView.vue'
@@ -86,6 +87,12 @@ export const router = createRouter({
       name: 'profile',
       components: { default: ProfilePanel, page: ReviewView, panel: ProfilePanel },
       meta: { title: 'Profil et objectifs', tab: 'review', section: 'review' },
+    },
+    {
+      path: '/compte',
+      name: 'account',
+      components: { default: AccountView, page: AccountView },
+      meta: { title: 'Mon compte', tab: 'today', section: 'account' },
     },
     { path: '/:rest(.*)*', redirect: '/' },
   ],
