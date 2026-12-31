@@ -1,9 +1,10 @@
-import type { Session, SportId } from '@forme/shared'
+import type { Session } from '@forme/shared'
 import { computed, reactive } from 'vue'
 import type { IsoDate } from '@/domain/dates'
 import { parsePositive, toFieldText } from '@/domain/format'
-import { parseSessionText, sportOf } from '@/domain/sports'
+import { parseSessionText } from '@/domain/sports'
 import { router } from '@/router'
+import { activeSports, findSport } from './useSports'
 import { removeSession, saveSession, type SavedSession } from './useTraining'
 import { today } from './useToday'
 
@@ -12,7 +13,8 @@ interface SessionForm {
   /** Séance d'origine, pour garder ses exercices et son heure de création. */
   original: Session | null
   date: IsoDate
-  sport: SportId
+  /** Vide tant que rien n'est choisi : le premier sport de la liste est proposé. */
+  sport: string
   minutes: string
   km: string
   effort: number
@@ -27,7 +29,7 @@ const blank = (date: IsoDate): SessionForm => ({
   id: null,
   original: null,
   date,
-  sport: 'run',
+  sport: '',
   minutes: '',
   km: '',
   effort: DEFAULT_EFFORT,
@@ -36,11 +38,14 @@ const blank = (date: IsoDate): SessionForm => ({
 
 export const sessionForm = reactive<SessionForm>(blank(today.value))
 
+export const formSport = computed(() =>
+  findSport(sessionForm.sport || (activeSports.value[0]?.id ?? '')),
+)
 export const formMinutes = computed(() =>
   Math.min(MAX_MINUTES, Math.round(parsePositive(sessionForm.minutes))),
 )
 export const formKm = computed(() =>
-  sportOf(sessionForm.sport).hasDistance ? Math.min(MAX_KM, parsePositive(sessionForm.km)) : 0,
+  formSport.value.hasDistance ? Math.min(MAX_KM, parsePositive(sessionForm.km)) : 0,
 )
 export const isFormAhead = computed(() => sessionForm.date > today.value)
 
@@ -67,12 +72,13 @@ export function openSessionForm(target: SavedSession | IsoDate = today.value): v
 }
 
 export function writeSessionText(text: string): void {
-  Object.assign(sessionForm, { ...parseSessionText(text), text })
+  Object.assign(sessionForm, { ...parseSessionText(text, activeSports.value), text })
 }
 
 export async function submitSessionForm(): Promise<void> {
-  if (!formMinutes.value) return
-  const { id, original, date, sport, effort } = sessionForm
+  const sport = formSport.value.id
+  if (!formMinutes.value || !sport) return
+  const { id, original, date, effort } = sessionForm
   await saveSession(
     {
       date,

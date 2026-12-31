@@ -10,6 +10,7 @@ Les règles ci-dessous sont celles de la maquette. Les seuils et répartitions m
 - **Repas prévu** : même forme, non compté tant qu'il n'est pas confirmé
 - **Habituel** : moment, nom, calories, protéines
 - **Écart** : date, type, quantité, calories
+- **Sport** : nom, distance ou non, couleur, zones travaillées, retiré ou non. Chacun choisit les siens dans un catalogue ou les crée. Un sport retiré garde ses séances
 - **Séance** : date, sport, durée, ressenti, distance, faite ou prévue, exercices
 - **Exercice de séance** : nom, zone, répétitions, poids, état de chaque série
 
@@ -55,7 +56,7 @@ Le fichier vient de trois conversions publiques de la table, identiques entre el
 
 ## Fatigue par zone (à ajuster)
 
-- Une séance de salle détaillée répartit sa charge selon les séries et les zones de chaque exercice (`exercices.json`, poids de 1 à 3). Les autres suivent `zones-et-sports.json`
+- Une séance de salle détaillée répartit sa charge selon les séries et les zones de chaque exercice (`exercices.json`, poids de 1 à 3). Les autres suivent `zones-et-sports.json` pour la salle, le combat, la course et le vélo, et `sportPresets.ts` pour les autres sports du catalogue (hypothèses à ajuster). Un sport créé partage sa charge à parts égales entre les zones choisies, ou tout le corps sans choix
 - Fatigue d'une zone : somme des charges reçues × exp(−jours écoulés ÷ 2)
 - Niveaux : Repos sous 5, Basse sous 45, Moyenne sous 100, Haute à partir de 100
 - Récupération estimée : 2 × ln(fatigue ÷ 45) jours, arrondi au-dessus

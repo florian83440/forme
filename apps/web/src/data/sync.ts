@@ -22,6 +22,8 @@ let handleSignedOut: () => void = () => {}
 export function startSync(openAccountId: string, onSignedOut: () => void): void {
   isActive = true
   accountId = openAccountId
+  // L'heure affichée ne doit pas être celle du compte précédent.
+  lastSyncAt.value = null
   handleSignedOut = onSignedOut
   void syncNow()
 }

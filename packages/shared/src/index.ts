@@ -3,7 +3,8 @@ import { z } from 'zod'
 /** Schémas des données de Forme, validés par le navigateur et par l'API. */
 
 export const SLOT_COUNT = 4
-export const SPORT_IDS = ['gym', 'combat', 'run', 'ride'] as const
+export const SPORT_COLORS = ['orange', 'violet', 'blue', 'green'] as const
+export const MAX_SPORT_NAME_LENGTH = 30
 export const ZONE_IDS = ['sho', 'thi', 'pec', 'glu', 'bac', 'cal', 'arm', 'abs'] as const
 export const MAX_CHANGES_PER_SYNC = 500
 export const MIN_PASSWORD_LENGTH = 12
@@ -14,6 +15,7 @@ const kcal = z.number().min(0).max(20_000)
 const protein = z.number().min(0).max(2_000)
 const slot = z.number().int().min(0).max(SLOT_COUNT - 1)
 const zoneId = z.enum(ZONE_IDS)
+const sportId = z.string().min(1).max(64)
 const weightKg = z.number().min(25).max(400)
 
 const profileSchema = z.object({
@@ -67,7 +69,8 @@ const exerciseSchema = z.object({
 
 const sessionSchema = z.object({
   date: isoDate,
-  sport: z.enum(SPORT_IDS),
+  /** Sport du catalogue (« run ») ou créé par la personne (uuid). */
+  sport: sportId,
   minutes: z.number().int().min(1).max(1440),
   effort: z.number().min(1).max(10),
   km: z.number().min(0).max(1000),
@@ -78,6 +81,24 @@ const sessionSchema = z.object({
   createdAt: z.number(),
 })
 
+/** Un sport de la personne. Son id est celui du catalogue, ou un uuid s'il est créé. */
+const sportSchema = z.object({
+  name: z.string().trim().min(1).max(MAX_SPORT_NAME_LENGTH),
+  hasDistance: z.boolean(),
+  color: z.enum(SPORT_COLORS),
+  /** Zones travaillées. null : la répartition du catalogue, ou tout le corps. */
+  zones: z.array(zoneId).min(1).max(ZONE_IDS.length).nullable(),
+  /** Retiré de la liste, mais gardé pour nommer les séances passées. */
+  isArchived: z.boolean(),
+  createdAt: z.number(),
+})
+
+/** Avancement du questionnaire de démarrage. */
+const setupSchema = z.object({
+  answered: z.array(z.string().max(30)).max(50),
+  isComplete: z.boolean(),
+})
+
 const productSchema = z.object({
   barcode: z.string().regex(/^\d{8,14}$/),
   name,
@@ -85,6 +106,9 @@ const productSchema = z.object({
   protein100g: protein,
   portionG: z.number().min(0).max(10_000),
 })
+
+/** Présent dès que la visite guidée a été vue ou passée. */
+const tourSchema = z.object({ seenAt: z.number().int().positive() })
 
 export const recordSchemas = {
   profile: profileSchema,
@@ -95,6 +119,9 @@ export const recordSchemas = {
   slip: slipSchema,
   session: sessionSchema,
   product: productSchema,
+  tour: tourSchema,
+  sport: sportSchema,
+  setup: setupSchema,
 } as const
 
 export type RecordType = keyof typeof recordSchemas
@@ -109,7 +136,8 @@ export type Slip = RecordDataMap['slip']
 export type Exercise = z.infer<typeof exerciseSchema>
 export type Session = RecordDataMap['session']
 export type Product = RecordDataMap['product']
-export type SportId = (typeof SPORT_IDS)[number]
+export type SavedSport = RecordDataMap['sport']
+export type SportColor = (typeof SPORT_COLORS)[number]
 export type ZoneId = (typeof ZONE_IDS)[number]
 
 export const RECORD_TYPES = Object.keys(recordSchemas) as RecordType[]

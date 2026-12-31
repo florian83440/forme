@@ -63,7 +63,7 @@ const toggleLightWeekend = () =>
         <AppIcon name="target" />
       </RouterLink>
     </header>
-    <div class="goals">
+    <div class="goals" data-tour="goals">
       <section class="on-orange">
         <h2>Nutrition</h2>
         <p class="score">

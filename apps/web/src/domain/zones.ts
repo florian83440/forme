@@ -1,12 +1,11 @@
 import sportJson from '@root/donnees/zones-et-sports.json'
-import { ZONE_IDS, type Session, type SportId, type ZoneId } from '@forme/shared'
+import { ZONE_IDS, type Session, type ZoneId } from '@forme/shared'
 import { daysBetween, type IsoDate } from './dates'
 import { countDoneSets, zonesOf } from './exercises'
 import { sessionLoad } from './load'
-import { sportOf, SPORTS } from './sports'
+import { UNKNOWN_SPORT, type Sport } from './sports'
 
 export const ZONE_NAMES: Record<ZoneId, string> = sportJson.zones
-const LOAD_SHARES = sportJson.partDeChargeParZone as Record<ZoneId, Record<string, number>>
 
 export type FatigueLevel = 0 | 1 | 2 | 3
 export const FATIGUE_LEVELS = sportJson.niveauxFatigue.map(({ niveau }) => niveau)
@@ -27,13 +26,13 @@ export interface ZoneState {
 }
 
 /** Part de la charge d'une séance reçue par chaque zone. */
-export function zoneShares(session: Session): Record<ZoneId, number> {
+export function zoneShares(session: Session, sports: readonly Sport[]): Record<ZoneId, number> {
   const shares = Object.fromEntries(ZONE_IDS.map((zone) => [zone, 0])) as Record<ZoneId, number>
   const worked = session.exercises.filter((exercise) => countDoneSets(exercise) > 0)
   const setCount = worked.reduce((sum, exercise) => sum + countDoneSets(exercise), 0)
   if (!setCount) {
-    for (const zone of ZONE_IDS) shares[zone] = LOAD_SHARES[zone][sportOf(session.sport).name] ?? 0
-    return shares
+    const sport = sports.find(({ id }) => id === session.sport) ?? UNKNOWN_SPORT
+    return { ...shares, ...sport.shares }
   }
   for (const exercise of worked) {
     const weights = Object.entries(zonesOf(exercise)) as [ZoneId, number][]
@@ -55,23 +54,27 @@ export const recoveryDays = (fatigue: number) =>
   Math.max(1, Math.ceil(HALF_LIFE_DIVISOR_DAYS * Math.log(fatigue / RECOVERED_BELOW)))
 
 /** État de chaque zone au jour donné. Les séances qui suivent ce jour sont ignorées. */
-export function computeZones(sessions: Session[], at: IsoDate): ZoneState[] {
+export function computeZones(
+  sessions: Session[],
+  at: IsoDate,
+  sports: readonly Sport[],
+): ZoneState[] {
   const counted = sessions
     .filter((session) => session.date <= at)
     .map((session) => ({
       sport: session.sport,
       load: sessionLoad(session),
-      shares: zoneShares(session),
+      shares: zoneShares(session, sports),
       decay: Math.exp(-daysBetween(session.date, at) / HALF_LIFE_DIVISOR_DAYS),
     }))
   return ZONE_IDS.map((zone) => {
-    const loadOf = (sport: SportId) =>
+    const loadOf = (sport: string) =>
       Math.round(
         counted
           .filter((session) => session.sport === sport)
           .reduce((sum, session) => sum + session.load * session.shares[zone], 0),
       )
-    const loadBySport = SPORTS.map(({ id, name }) => ({ name, load: loadOf(id) })).filter(
+    const loadBySport = sports.map(({ id, name }) => ({ name, load: loadOf(id) })).filter(
       ({ load }) => load > 0,
     )
     const fatigue = counted.reduce(

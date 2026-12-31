@@ -2,6 +2,19 @@
 
 Navigation en bas : Aujourd'hui, Noter, Sport, Bilan. Format de référence : 390 × 844.
 
+## Questionnaire de démarrage
+
+- S'ouvre à la première connexion, puis à chaque ouverture de l'app tant qu'il n'est pas fini. « Finir plus tard » le ferme pour cette fois ; l'accueil du téléphone et le profil permettent de le reprendre
+- Une question par écran, en quatre chapitres : tes sports, ton objectif, toi, ta semaine. Une part de l'assiette se remplit à chaque chapitre fini
+- Chaque réponse est enregistrée tout de suite, on reprend à la première question sans réponse
+- Se termine par le plan : calories, protéines et date estimée du poids visé. « Refaire le questionnaire » dans Profil
+
+## Visite guidée
+
+- S'ouvre seule une fois par compte, après le questionnaire de démarrage
+- Huit étapes sur les vrais écrans : un élément éclairé, une bulle courte, Précédent, Suivant, « Passer la visite » (ou Échap)
+- Vue ou passée, elle ne revient plus seule, sur aucun appareil. « Revoir la visite » dans Profil la relance
+
 ## Aujourd'hui (`01-accueil`, `05-accueil-apres-ecart`)
 
 - Aplat pierre, date, « Salut Florian », bouton rond vers Mon compte

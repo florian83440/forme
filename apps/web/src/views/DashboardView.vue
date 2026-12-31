@@ -76,7 +76,7 @@ onBeforeUnmount(clearEntryMessage)
       <MealPlate class="plate" :filled="todayMeals.map((meal) => meal.isLogged)" />
       <p class="date">{{ upperFirst(formatLongDate(today)) }}</p>
       <h1 class="page-title">Salut {{ accountName }}</h1>
-      <ul>
+      <ul data-tour="meals">
         <li v-for="meal in todayMeals" :key="meal.label">
           <button
             type="button"

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { watch } from 'vue'
+import GuidedTour from './components/GuidedTour.vue'
 import MainNavigation from './components/MainNavigation.vue'
 import { isWide } from './composables/useLayout'
 import {
@@ -11,10 +12,14 @@ import {
   prepareMeal,
 } from './composables/useMealEditor'
 import { today } from './composables/useToday'
+import { isSetupComplete, isSetupOpen, openSetup } from './composables/useSetup'
+import { isTourOpen, startTourIfUnseen } from './composables/useTour'
 import { gymSession } from './composables/useTraining'
 import { accountState } from './data/account'
+import { lastSyncAt } from './data/sync'
 import { isDraftEmpty } from './domain/nutrition'
 import AccessView from './views/AccessView.vue'
+import SetupView from './views/SetupView.vue'
 
 function prepareIfUntouched() {
   if (!isPlanning.value && isDraftEmpty(editorDraft.value)) prepareMeal()
@@ -24,10 +29,26 @@ watch([accountState, today], prepareIfUntouched, { immediate: true })
 watch([existingMeal, editorSlot, editorDate], ([meal, slot, date], [, oldSlot, oldDate]) => {
   if (meal && slot === oldSlot && date === oldDate) prepareIfUntouched()
 })
+// La première synchronisation dit ce qui a déjà été rempli ou vu sur un autre appareil.
+watch(lastSyncAt, (syncedAt, previous) => {
+  if (!syncedAt || previous) return
+  if (isSetupComplete.value) startTourIfUnseen()
+  else openSetup()
+})
+function handleSetupClose() {
+  isSetupOpen.value = false
+  startTourIfUnseen()
+}
+watch(accountState, (state) => {
+  if (state === 'signed-in') return
+  isSetupOpen.value = false
+  isTourOpen.value = false
+})
 </script>
 
 <template>
   <AccessView v-if="accountState !== 'signed-in'" />
+  <SetupView v-else-if="isSetupOpen" @close="handleSetupClose" />
   <div v-else class="shell" :class="{ wide: isWide }">
     <template v-if="isWide">
       <MainNavigation />
@@ -44,6 +65,7 @@ watch([existingMeal, editorSlot, editorDate], ([meal, slot, date], [, oldSlot, o
       <main class="page"><RouterView /></main>
       <MainNavigation />
     </template>
+    <GuidedTour v-if="isTourOpen" />
   </div>
 </template>
 

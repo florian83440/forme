@@ -27,7 +27,7 @@ onBeforeUnmount(() => {
     </header>
     <div class="content">
       <WeekSwitcher />
-      <WeekColumns />
+      <WeekColumns data-tour="add-session" />
       <div class="columns two details">
         <LoadBars />
         <section class="stack">

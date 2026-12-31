@@ -11,6 +11,7 @@ import SportTally from '@/components/SportTally.vue'
 import WeekSwitcher from '@/components/WeekSwitcher.vue'
 import { goToGym, gymAction } from '@/composables/useCoach'
 import { openSessionForm } from '@/composables/useSessionForm'
+import { findSport } from '@/composables/useSports'
 import { today } from '@/composables/useToday'
 import {
   gymSession,
@@ -21,7 +22,6 @@ import {
 } from '@/composables/useTraining'
 import { DAY_NAMES, SHORT_DAY_NAMES, weekdayIndex } from '@/domain/dates'
 import { describeSession } from '@/domain/sessionText'
-import { sportOf } from '@/domain/sports'
 
 const TABS = [
   { value: 'week', label: 'Semaine' },
@@ -69,12 +69,12 @@ onBeforeUnmount(() => {
           <button
             type="button"
             class="edit"
-            :aria-label="`Modifier ${sportOf(session.sport).name}, ${DAY_NAMES[weekdayIndex(session.date)]}`"
+            :aria-label="`Modifier ${findSport(session.sport).name}, ${DAY_NAMES[weekdayIndex(session.date)]}`"
             @click="openSessionForm(session)"
           >
             <span class="day">{{ SHORT_DAY_NAMES[weekdayIndex(session.date)] }}</span>
             <span class="texts">
-              <strong>{{ sportOf(session.sport).name }}</strong>
+              <strong>{{ findSport(session.sport).name }}</strong>
               <span class="muted">
                 {{ session.isDone ? '' : 'Prévu, ' }}{{ describeSession(session) }}
               </span>
@@ -96,6 +96,7 @@ onBeforeUnmount(() => {
       <button
         type="button"
         class="button primary main"
+        data-tour="add-session"
         @click="openSessionForm(weekOffset ? shownMonday : today)"
       >
         Ajouter une séance

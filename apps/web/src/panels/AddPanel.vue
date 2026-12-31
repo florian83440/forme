@@ -50,7 +50,12 @@ const title = computed(() => {
       <p v-if="isOtherDay && !isPlanning" class="note">
         Repas du <strong>{{ formatLongDate(editorDate) }}</strong>
       </p>
-      <SegmentedControl v-model="mode" :options="MODES" label="Que veux-tu noter ?" />
+      <SegmentedControl
+        v-model="mode"
+        :options="MODES"
+        label="Que veux-tu noter ?"
+        data-tour="entry-modes"
+      />
       <div v-if="isMealForm" class="columns four" role="group" aria-label="Moment du repas">
         <button
           v-for="(slot, index) in SLOTS"

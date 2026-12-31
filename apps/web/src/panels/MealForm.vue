@@ -168,7 +168,7 @@ async function save() {
       <p v-if="editorDate !== today && !isPlanning && lastEntry" class="info" role="status">
         {{ lastEntry.message }}
       </p>
-      <section class="stack">
+      <section class="stack" data-tour="food-text">
         <div class="between">
           <h2 class="section-title"><label for="food-text">Écris ton repas</label></h2>
           <button

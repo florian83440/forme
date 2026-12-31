@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { goToGym, gymAction } from '@/composables/useCoach'
 import { openSessionForm } from '@/composables/useSessionForm'
+import { findSport } from '@/composables/useSports'
 import { today } from '@/composables/useToday'
 import {
   currentMonday,
@@ -13,7 +14,6 @@ import {
 } from '@/composables/useTraining'
 import { DAY_NAMES, SHORT_DAY_NAMES, weekDates } from '@/domain/dates'
 import { describeSession } from '@/domain/sessionText'
-import { sportOf } from '@/domain/sports'
 import AppIcon from './AppIcon.vue'
 
 /** Sept colonnes. Version compacte sur l'accueil : le nom du sport, sans action. */
@@ -35,7 +35,7 @@ const isGym = (session: SavedSession) => gymSession.value?.id === session.id
 const canLogNow = (session: SavedSession) =>
   !session.isDone && (session.date === today.value || isGym(session))
 const state = (session: SavedSession) => [
-  session.sport,
+  findSport(session.sport).color,
   { done: session.isDone, now: canLogNow(session) },
 ]
 </script>
@@ -55,7 +55,7 @@ const state = (session: SavedSession) => [
       </p>
       <template v-if="isCompact">
         <span v-for="session in day.sessions" :key="session.id" class="tag" :class="state(session)">
-          {{ sportOf(session.sport).short }}
+          {{ findSport(session.sport).name }}
           <span class="sr-only">{{ session.isDone ? 'faite' : 'prévue' }}</span>
         </span>
       </template>
@@ -64,10 +64,10 @@ const state = (session: SavedSession) => [
           <button
             type="button"
             class="edit"
-            :aria-label="`Modifier ${sportOf(session.sport).name}, ${day.name}`"
+            :aria-label="`Modifier ${findSport(session.sport).name}, ${day.name}`"
             @click="openSessionForm(session)"
           >
-            <strong>{{ sportOf(session.sport).name }}</strong>
+            <strong>{{ findSport(session.sport).name }}</strong>
             <span>{{ describeSession(session) }}</span>
             <span v-if="session.isDone" class="check" role="img" aria-label="Faite">
               <AppIcon name="check" :size="18" :stroke="3" />
@@ -97,19 +97,19 @@ const state = (session: SavedSession) => [
 
 <style scoped>
 /* Une couleur par sport : un point si la séance est prévue, une teinte et une coche si elle est faite. */
-.gym {
+.orange {
   --plein: var(--orange-fonce);
   --pale: var(--orange-pale);
 }
-.combat {
+.violet {
   --plein: var(--violet);
   --pale: var(--violet-pale);
 }
-.run {
+.blue {
   --plein: var(--bleu);
   --pale: var(--bleu-pale);
 }
-.ride {
+.green {
   --plein: var(--sapin);
   --pale: var(--vert-pale);
 }
@@ -175,6 +175,7 @@ const state = (session: SavedSession) => [
   font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 .session {
   display: flex;

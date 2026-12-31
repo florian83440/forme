@@ -5,6 +5,8 @@ import { useRouter } from 'vue-router'
 import NumberStepper from '@/components/NumberStepper.vue'
 import ProgressBar from '@/components/ProgressBar.vue'
 import ScreenHeader from '@/components/ScreenHeader.vue'
+import SportPicker from '@/components/SportPicker.vue'
+import { canTakeAdvice, goalExplanation, goalWarning, takeAdvice } from '@/composables/useGoal'
 import { isWide } from '@/composables/useLayout'
 import {
   currentWeight,
@@ -14,10 +16,9 @@ import {
   startWeight,
   updateProfile,
 } from '@/composables/useProfile'
-import { today } from '@/composables/useToday'
-import { addDays, formatDate } from '@/domain/dates'
-import { formatDecimal, formatKcal, formatKg, formatNumber } from '@/domain/format'
-import { forecastGoal, isBelowResting, isGoalVeryLow } from '@/domain/needs'
+import { isSetupComplete, openSetup } from '@/composables/useSetup'
+import { startTour } from '@/composables/useTour'
+import { formatDecimal, formatKg, formatNumber } from '@/domain/format'
 import { weightProgress } from '@/domain/progress'
 import ProfileField from './ProfileField.vue'
 
@@ -26,7 +27,6 @@ const SEXES = [
   { value: 'h', label: 'Homme' },
   { value: 'f', label: 'Femme' },
 ] as const
-const WEEKS_PER_YEAR = 52
 const FIRST_KCAL = 2000
 const FIRST_PROTEIN = 120
 
@@ -41,35 +41,6 @@ const title = computed(() => {
   if (!remaining.value) return 'Poids visé atteint'
   const verb = remaining.value < 0 ? 'perdre' : 'prendre'
   return `Encore ${formatKg(Math.abs(remaining.value))} à ${verb}`
-})
-const explanation = computed(() => {
-  const { goalKg, targetKcal } = profile.value
-  if (!needs.value || !goalKg || !currentWeight.value || !targetKcal) {
-    return 'Complète les cases ci-dessous pour calculer tes besoins.'
-  }
-  if (!needs.value.direction) {
-    return `Tu dépenses environ ${formatKcal(Math.round(needs.value.total / 50) * 50)} par jour.`
-  }
-  const forecast = forecastGoal(needs.value, currentWeight.value, goalKg)
-  if (!forecast) return `Avec ${formatKcal(targetKcal)} par jour, tu ne vas pas vers ton poids visé.`
-  const date = formatDate(addDays(today.value, forecast.weeks * 7), {
-    day: 'numeric',
-    month: 'long',
-    ...(forecast.weeks > WEEKS_PER_YEAR && { year: 'numeric' }),
-  })
-  const pace = formatDecimal(forecast.pacePerWeekKg)
-  return `Avec ${formatKcal(targetKcal)} par jour, environ ${pace} kg par semaine : ${formatKg(goalKg)} vers le ${date}.`
-})
-const warning = computed(() => {
-  const { goalKg, heightCm, targetKcal } = profile.value
-  if (goalKg && heightCm && isGoalVeryLow(goalKg, heightCm)) {
-    return 'Ce poids visé est très bas pour ta taille. Parles-en à un médecin avant de te lancer.'
-  }
-  if (needs.value && targetKcal && isBelowResting(targetKcal, needs.value)) {
-    const resting = formatKcal(Math.round(needs.value.resting / 50) * 50)
-    return `C’est moins que ce que ton corps dépense au repos (${resting} environ). Remonte un peu pour garder ton muscle.`
-  }
-  return ''
 })
 
 const rateSign = computed(() => ((needs.value?.direction ?? -1) > 0 ? '+' : '−'))
@@ -130,17 +101,6 @@ function changeTarget(target: (typeof targets.value)[number], direction: 1 | -1)
   const value = Math.min(target.max, Math.max(target.min, next))
   return updateProfile({ [target.key]: value } as Partial<Profile>)
 }
-const canTakeAdvice = computed(
-  () =>
-    needs.value !== null &&
-    (profile.value.targetKcal !== needs.value.advisedKcal ||
-      profile.value.targetProtein !== needs.value.advisedProtein),
-)
-const takeAdvice = () =>
-  updateProfile({
-    targetKcal: needs.value!.advisedKcal,
-    targetProtein: needs.value!.advisedProtein,
-  })
 </script>
 
 <template>
@@ -164,12 +124,12 @@ const takeAdvice = () =>
             {{ profile.goalKg ? `Objectif ${formatKg(profile.goalKg)}` : 'Objectif à remplir' }}
           </span>
         </p>
-        <p class="note">{{ explanation }}</p>
+        <p class="note">{{ goalExplanation }}</p>
       </section>
 
       <section class="stack">
         <h2 class="section-title">Toi</h2>
-        <div class="columns two fields">
+        <div class="columns two fields" data-tour="profile-fields">
           <ProfileField
             label="Poids actuel"
             unit="kg"
@@ -234,6 +194,11 @@ const takeAdvice = () =>
         </template>
       </section>
 
+      <section class="stack">
+        <h2 class="section-title">Tes sports</h2>
+        <SportPicker />
+      </section>
+
       <section>
         <h2 class="section-title">Tes objectifs</h2>
         <ul>
@@ -254,11 +219,21 @@ const takeAdvice = () =>
           Prendre les valeurs conseillées
         </button>
       </section>
-      <p v-if="warning" class="info" role="status">{{ warning }}</p>
+      <p v-if="goalWarning" class="info" role="status">{{ goalWarning }}</p>
       <p class="small">
         Conseils estimés avec la formule de Mifflin-St Jeor et ton nombre de séances. Ajuste-les
         selon ta balance au bout de deux ou trois semaines.
       </p>
+      <section class="stack">
+        <h2 class="section-title">Démarrage</h2>
+        <p class="note">Tes réglages en quelques questions, ou le tour de l’app en une minute.</p>
+        <div class="columns two">
+          <button type="button" class="button compact" @click="openSetup">
+            {{ isSetupComplete ? 'Refaire le questionnaire' : 'Finir le questionnaire' }}
+          </button>
+          <button type="button" class="button compact" @click="startTour">Revoir la visite</button>
+        </div>
+      </section>
     </div>
   </div>
 </template>

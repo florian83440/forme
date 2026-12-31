@@ -1,4 +1,4 @@
-import type { Exercise, Meal, Profile, Session, SportId } from '@forme/shared'
+import type { Exercise, Meal, Profile, SavedSport, Session } from '@forme/shared'
 import examples from '@root/donnees/exemples-de-calcul.json'
 import { describe, expect, it } from 'vitest'
 import { addDays, daysBetween, startOfWeek, weekdayIndex } from '@/domain/dates'
@@ -16,10 +16,19 @@ import {
   slipKcal,
 } from '@/domain/nutrition'
 import { exerciseProgress, fiveKmChange, mainLiftChange, weightTrend } from '@/domain/progress'
-import { describePace, parseSessionText } from '@/domain/sports'
+import {
+  askedQuestions,
+  filledChapters,
+  pendingQuestions,
+  weightGoalOf,
+} from '@/domain/setup'
+import { SPORT_PRESETS } from '@/domain/sportPresets'
+import { buildSports, describePace, parseSessionText, pickColor } from '@/domain/sports'
+import { placeBubble, TOUR_STEPS } from '@/domain/tour'
 import { computeZones, FATIGUE_LEVELS, recoveryDays, zoneShares } from '@/domain/zones'
 
-const SPORT_BY_INDEX: SportId[] = ['gym', 'combat', 'run', 'ride']
+const SPORT_BY_INDEX = ['gym', 'combat', 'run', 'ride']
+const SPORTS = buildSports([], new Set(SPORT_BY_INDEX))
 const MONDAY = '2026-12-28'
 const WEDNESDAY = '2026-12-30'
 
@@ -128,7 +137,7 @@ describe('séances en texte', () => {
     rpe?: number
   }>(examples.seancesEnTexte)) {
     it(text, () => {
-      expect(parseSessionText(text)).toEqual({
+      expect(parseSessionText(text, SPORTS)).toEqual({
         sport: SPORT_BY_INDEX[k],
         minutes: min,
         ...(km && { km }),
@@ -193,7 +202,7 @@ describe('charge et fatigue', () => {
   ]
 
   it('donne la fatigue par zone de la maquette', () => {
-    const zones = computeZones(week, WEDNESDAY)
+    const zones = computeZones(week, WEDNESDAY, SPORTS)
     expect(zones.map(({ name, level }) => ({ zone: name, niveau: FATIGUE_LEVELS[level] }))).toEqual(
       examples.fatigueParZoneMercredi,
     )
@@ -203,9 +212,9 @@ describe('charge et fatigue', () => {
   })
 
   it('compte les séances de la semaine passée, pas celles à venir', () => {
-    const zones = computeZones(week, addDays(MONDAY, 7))
+    const zones = computeZones(week, addDays(MONDAY, 7), SPORTS)
     expect(zones.some(({ fatigue }) => fatigue > 5)).toBe(true)
-    expect(computeZones(week, addDays(MONDAY, -1)).every(({ fatigue }) => !fatigue)).toBe(true)
+    expect(computeZones(week, addDays(MONDAY, -1), SPORTS).every(({ fatigue }) => !fatigue)).toBe(true)
   })
 
   it('répartit une séance détaillée selon les séries faites', () => {
@@ -217,6 +226,7 @@ describe('charge et fatigue', () => {
           exercise({ name: 'Squat', sets: [false] }),
         ],
       }),
+      SPORTS,
     )
     expect(shares.cal).toBeCloseTo(0.5)
     expect(shares.pec).toBeCloseTo(0.3)
@@ -299,6 +309,106 @@ describe('exercices et progressions', () => {
       { date: '2026-01-01', kg: 80 },
     ])
     expect(trend.map(({ trendKg }) => trendKg)).toEqual([80, 80.5])
+  })
+})
+
+describe('sports choisis', () => {
+  const saved = (values: Partial<SavedSport & { id: string }>) => ({
+    id: 'run',
+    name: 'Course à pied',
+    hasDistance: true,
+    color: 'blue' as const,
+    zones: null,
+    isArchived: false,
+    createdAt: 0,
+    ...values,
+  })
+  const activeNames = (sports: ReturnType<typeof buildSports>) =>
+    sports.filter(({ isActive }) => isActive).map(({ name }) => name)
+
+  it('répartit toute la charge de chaque sport du catalogue', () => {
+    for (const { shares } of SPORT_PRESETS) {
+      expect(Object.values(shares).reduce((sum, share) => sum + share, 0)).toBeCloseTo(1)
+    }
+  })
+
+  it('démarre sans sport, et garde ceux des séances déjà notées', () => {
+    expect(activeNames(buildSports([], new Set()))).toEqual([])
+    expect(activeNames(SPORTS)).toEqual(['Salle + sac', 'Karaté + boxe', 'Course à pied', 'Vélo'])
+  })
+
+  it('suit les choix : renommé, retiré, créé', () => {
+    const sports = buildSports(
+      [
+        saved({ id: 'combat', name: 'Boxe thaï' }),
+        saved({ isArchived: true }),
+        saved({ id: 'uuid', name: 'Handball', zones: ['sho', 'thi'] }),
+      ],
+      new Set(['run']),
+    )
+    expect(activeNames(sports)).toEqual(['Boxe thaï', 'Handball'])
+    expect(sports.find(({ id }) => id === 'run')!.name).toBe('Course à pied')
+    const shares = zoneShares(session({ sport: 'uuid' }), sports)
+    expect([shares.sho, shares.thi, shares.abs]).toEqual([0.5, 0.5, 0])
+  })
+
+  it('reconnaît un sport créé dans une séance écrite', () => {
+    const sports = buildSports([saved({ id: 'uuid', name: 'Handball' })], new Set())
+    expect(parseSessionText('handball 1 h dur', sports).sport).toBe('uuid')
+  })
+
+  it('donne une couleur libre, sinon la moins utilisée', () => {
+    expect(pickColor(['orange'], 'blue')).toBe('blue')
+    expect(pickColor(['orange', 'blue'], 'blue')).toBe('violet')
+    expect(pickColor(['orange', 'violet', 'blue', 'green', 'orange'])).toBe('violet')
+  })
+})
+
+describe('questionnaire', () => {
+  it('ne demande pas de rythme pour rester stable', () => {
+    expect(askedQuestions(true).some(({ id }) => id === 'rate')).toBe(true)
+    expect(askedQuestions(false).some(({ id }) => id === 'rate')).toBe(false)
+  })
+
+  it('reprend à la première question sans réponse et remplit l’assiette par chapitre', () => {
+    const asked = askedQuestions(true)
+    const answered = ['sports', 'sessions', 'weight']
+    expect(pendingQuestions(asked, answered)[0]!.id).toBe('goal')
+    expect(filledChapters(asked, answered)).toEqual([true, false, false, false])
+  })
+
+  it('déduit l’objectif du poids visé', () => {
+    expect(weightGoalOf(70, 75)).toBe('lose')
+    expect(weightGoalOf(75, 75)).toBe('keep')
+    expect(weightGoalOf(80, 75)).toBe('gain')
+    expect(weightGoalOf(null, 75)).toBeNull()
+  })
+})
+
+describe('visite guidée', () => {
+  const phone = { width: 390, height: 844 }
+  const bubble = { width: 358, height: 220 }
+  const place = (left: number, top: number, width: number, height: number, screen = phone) =>
+    placeBubble({ left, top, width, height }, bubble, screen)
+
+  it('commence par un message seul, au centre', () => {
+    expect(TOUR_STEPS[0]!.target).toBeNull()
+    expect(placeBubble(null, bubble, phone)).toEqual({ left: 16, top: 312 })
+  })
+
+  it('se met sous l’élément, sinon au-dessus', () => {
+    expect(place(20, 100, 176, 318)).toEqual({ left: 16, top: 438 })
+    expect(place(20, 700, 350, 54)).toEqual({ left: 16, top: 460 })
+  })
+
+  it('passe à côté d’un élément haut sur ordinateur', () => {
+    const desktop = { width: 1440, height: 900 }
+    expect(place(1040, 100, 400, 700, desktop)).toEqual({ left: 662, top: 100 })
+    expect(place(20, 100, 400, 700, desktop)).toEqual({ left: 440, top: 100 })
+  })
+
+  it('reste dans l’écran quand la place manque', () => {
+    expect(place(0, 60, 390, 760)).toEqual({ left: 16, top: 608 })
   })
 })
 

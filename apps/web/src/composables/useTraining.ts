@@ -1,9 +1,10 @@
 import type { Exercise, Session, ZoneId } from '@forme/shared'
 import { computed, ref } from 'vue'
-import { deleteRecord, listOf, saveRecord, type WithId } from '@/data/records'
+import { deleteRecord, saveRecord, type WithId } from '@/data/records'
 import { addDays, DAYS_PER_WEEK, startOfWeek, weekDates } from '@/domain/dates'
 import { measureMinutes, startExercise } from '@/domain/exercises'
 import { lastDetailedSession, lastExercise } from '@/domain/progress'
+import { activateSport, sessions } from './useSports'
 import { today } from './useToday'
 
 export type SavedSession = WithId<Session>
@@ -11,7 +12,7 @@ export type SavedSession = WithId<Session>
 const DEFAULT_GYM_MINUTES = 60
 const DEFAULT_EFFORT = 6
 
-export const sessions = listOf('session')
+export { sessions }
 
 /** 0 : cette semaine, -1 : la semaine passée, 1 : la prochaine. */
 export const weekOffset = ref(0)
@@ -56,6 +57,7 @@ export const removeSession = (id: string) => deleteRecord('session', id)
 
 export async function startGymSession(): Promise<void> {
   if (gymSession.value) return
+  await activateSport('gym')
   await saveSession({
     date: today.value,
     sport: 'gym',

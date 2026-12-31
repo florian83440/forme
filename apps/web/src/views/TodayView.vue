@@ -8,11 +8,12 @@ import ProgressBar from '@/components/ProgressBar.vue'
 import { openMode } from '@/composables/useMealEditor'
 import { todayTotals } from '@/composables/useNutrition'
 import { profile } from '@/composables/useProfile'
+import { isSetupComplete, openSetup, pending } from '@/composables/useSetup'
 import { today } from '@/composables/useToday'
 import { clearEntryMessage, todayMeals } from '@/composables/useTodayMeals'
 import { accountName } from '@/data/account'
 import { formatLongDate } from '@/domain/dates'
-import { formatNumber, upperFirst } from '@/domain/format'
+import { formatNumber, plural, upperFirst } from '@/domain/format'
 
 const gauges = computed(() => [
   {
@@ -45,7 +46,7 @@ onBeforeUnmount(clearEntryMessage)
       </div>
       <div class="meals">
         <MealPlate class="plate" :filled="todayMeals.map((meal) => meal.isLogged)" />
-        <ul>
+        <ul data-tour="meals">
           <li v-for="meal in todayMeals" :key="meal.label">
             <button
               type="button"
@@ -87,9 +88,9 @@ onBeforeUnmount(clearEntryMessage)
           />
         </div>
       </div>
-      <RouterLink v-if="!profile.targetKcal" to="/profil" class="note">
-        Remplis ton profil pour fixer tes objectifs
-      </RouterLink>
+      <button v-if="!isSetupComplete" type="button" class="link-button" @click="openSetup">
+        Plus que {{ plural(pending.length, 'question') }} pour finir tes réglages
+      </button>
       <CoachCard />
       <button type="button" class="button" @click="openMode('slip')">
         J’ai fait un écart, voir l’impact
@@ -189,6 +190,10 @@ li {
 .below {
   padding-bottom: 16px;
   gap: 16px;
+}
+.link-button {
+  align-self: flex-start;
+  text-align: left;
 }
 .gauges {
   gap: 20px;

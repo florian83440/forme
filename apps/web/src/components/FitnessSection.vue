@@ -17,7 +17,7 @@ onBeforeUnmount(resetShownDay)
 </script>
 
 <template>
-  <section class="stack fitness">
+  <section class="stack fitness" data-tour="fitness">
     <div class="heading">
       <div class="stack tight">
         <h2 class="section-title">{{ formTitle }}</h2>

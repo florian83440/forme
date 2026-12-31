@@ -15,7 +15,7 @@ Charte de Forme. À la demande de Florian, elle remplace la première version, j
 - Texte sur `orange` : `charbon`, jamais `blanc`. Un bouton posé sur l'`orange` passe en `charbon`, texte `blanc`. Texte sur `charbon` et `sapin` : `blanc`.
 - `orange` sert aussi à la série en cours, à la séance à lancer, au record et à l'avancement. `orange-fonce` : courbes et barres sur fond clair.
 - Jauges : `sapin` pour l'énergie, `ocre-fonce` pour les protéines, `bleu` pour le poids. Toujours un libellé à côté.
-- Une couleur par sport : salle `orange-fonce`, karaté et boxe `violet`, course `bleu`, vélo `sapin`. Un point si la séance est prévue, un fond `-pale` et une coche si elle est faite. Le nom est toujours écrit.
+- Une couleur par sport, parmi `orange-fonce`, `violet`, `bleu` et `sapin` : celle du catalogue si elle est libre, sinon la moins utilisée. Un point si la séance est prévue, un fond `-pale` et une coche si elle est faite. Le nom est toujours écrit.
 - Fatigue : `fatigue-repos`, `fatigue-basse`, `fatigue-moyenne`, `fatigue-haute`, toujours avec le mot à côté.
 - Charge, du moins au plus : `piste`, `orange-doux`, `orange-moyen`, `orange-fonce`.
 - **Pas de rouge pour un écart.** Il s'affiche en `charbon` et `ocre-fonce`.

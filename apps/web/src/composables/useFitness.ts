@@ -2,8 +2,8 @@ import { computed, ref } from 'vue'
 import { addDays, daysBetween, formatLongDate, formatShortDate } from '@/domain/dates'
 import { formatNumber, plural, upperFirst } from '@/domain/format'
 import { fitnessBetween, formLevel, RELIABLE_AFTER_DAYS, totalLoad } from '@/domain/load'
-import { SPORTS } from '@/domain/sports'
 import { FATIGUE_LEVELS } from '@/domain/zones'
+import { allSports } from './useSports'
 import { today } from './useToday'
 import { currentMonday, doneSessions, expectedSessions } from './useTraining'
 
@@ -146,7 +146,7 @@ export const loadText = computed(() => {
   const week = expectedSessions.value.filter(
     ({ date }) => date >= currentMonday.value && date <= addDays(currentMonday.value, 6),
   )
-  const shares = SPORTS.map(({ id, name }) => ({
+  const shares = allSports.value.map(({ id, name }) => ({
     name: name.toLowerCase(),
     percent: Math.round((totalLoad(week.filter(({ sport }) => sport === id)) / total) * 100),
   }))

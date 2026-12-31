@@ -3,11 +3,11 @@ import { addDays } from '@/domain/dates'
 import { countDoneSets } from '@/domain/exercises'
 import { formatDecimal, formatDuration, plural } from '@/domain/format'
 import { SNACK_SLOT, usualToDraft } from '@/domain/nutrition'
-import { sportOf } from '@/domain/sports'
 import { router } from '@/router'
 import { openMealEditor } from './useMealEditor'
 import { favorites, loggedMeal, logMeal } from './useNutrition'
 import { openSessionForm } from './useSessionForm'
+import { findSport } from './useSports'
 import { today } from './useToday'
 import { gymSession, sessions, type SavedSession } from './useTraining'
 
@@ -38,7 +38,7 @@ export const coachCard = computed<CoachCard>(() => {
   const gym = gymSession.value
   if (gym) {
     return {
-      title: sportOf('gym').name,
+      title: findSport('gym').name,
       text: describeGym(gym),
       action: gymAction(gym),
       run: goToGym,
@@ -48,7 +48,7 @@ export const coachCard = computed<CoachCard>(() => {
   if (planned) {
     const size = planned.km ? `${formatDecimal(planned.km)} km` : formatDuration(planned.minutes)
     return {
-      title: sportOf(planned.sport).name,
+      title: findSport(planned.sport).name,
       text: `Prévu, ${size}`,
       action: 'Noter',
       run: () => openSessionForm(planned),
@@ -78,7 +78,7 @@ export const coachCard = computed<CoachCard>(() => {
   }
   const tomorrow = sessions.value
     .filter((session) => session.date === addDays(today.value, 1))
-    .map((session) => sportOf(session.sport).name.toLowerCase())
+    .map((session) => findSport(session.sport).name.toLowerCase())
   return {
     title: 'Séance faite',
     text: `Demain : ${tomorrow.join(' et ') || 'repos'}`,

@@ -8,12 +8,14 @@ import {
   dropSession,
   formKm,
   formMinutes,
+  formSport as sport,
   isFormAhead,
   resetSessionForm,
   sessionForm,
   submitSessionForm,
   writeSessionText,
 } from '@/composables/useSessionForm'
+import { allSports } from '@/composables/useSports'
 import { today } from '@/composables/useToday'
 import { gymSession, startGymSession } from '@/composables/useTraining'
 import {
@@ -25,7 +27,7 @@ import {
 } from '@/domain/dates'
 import { formatDuration, formatNumber } from '@/domain/format'
 import { sessionLoad } from '@/domain/load'
-import { describePace, EFFORTS, nearestEffort, sportOf, SPORTS } from '@/domain/sports'
+import { describePace, EFFORTS, nearestEffort } from '@/domain/sports'
 
 const router = useRouter()
 const isSaving = ref(false)
@@ -34,18 +36,22 @@ const isConfirmingDrop = ref(false)
 const monday = computed(() => startOfWeek(sessionForm.date))
 const days = computed(() => weekDates(monday.value))
 const isCurrentWeek = computed(() => monday.value === startOfWeek(today.value))
-const sport = computed(() => sportOf(sessionForm.sport))
+/** Une séance passée peut utiliser un sport retiré de la liste : il reste proposé pour elle. */
+const sportOptions = computed(() =>
+  allSports.value.filter(({ id, isActive }) => isActive || id === sport.value.id),
+)
 
 const summary = computed(() => {
   if (!formMinutes.value) return 'Indique la durée pour calculer la charge.'
   const load = sessionLoad({ minutes: formMinutes.value, effort: sessionForm.effort })
-  const pace = describePace(sessionForm.sport, formMinutes.value, formKm.value)
+  const pace = describePace(sport.value.id, formMinutes.value, formKm.value)
   const effect = isFormAhead.value
     ? 'Elle comptera une fois la séance faite.'
     : 'Elle compte dans ta semaine et tes muscles.'
   return `Charge ${formatNumber(load)}. ${pace ? `${pace}. ` : ''}${effect}`
 })
 const submitLabel = computed(() => {
+  if (!sport.value.id) return 'Choisis d’abord tes sports'
   if (!formMinutes.value) return 'Indique la durée'
   const verb = isFormAhead.value ? 'Prévoir' : 'Noter'
   return `${verb} : ${sport.value.name.toLowerCase()}, ${formatDuration(formMinutes.value)}`
@@ -53,7 +59,7 @@ const submitLabel = computed(() => {
 /** Le détail par exercice se remplit pour la séance de salle du jour. */
 const canDetail = computed(
   () =>
-    sessionForm.sport === 'gym' &&
+    sport.value.id === 'gym' &&
     sessionForm.date === today.value &&
     (sessionForm.id === null || sessionForm.id === gymSession.value?.id),
 )
@@ -109,17 +115,20 @@ onBeforeUnmount(() => resetSessionForm())
           @input="writeSessionText(($event.target as HTMLInputElement).value)"
         />
       </label>
-      <div class="columns four" role="group" aria-label="Sport">
+      <p v-if="!sportOptions.length" class="info">
+        Aucun sport pour l’instant. <RouterLink to="/profil">Choisis tes sports</RouterLink> pour
+        ajouter une séance.
+      </p>
+      <div v-else class="sports" role="group" aria-label="Sport">
         <button
-          v-for="option in SPORTS"
+          v-for="option in sportOptions"
           :key="option.id"
           type="button"
           class="option"
-          :aria-label="option.name"
-          :aria-pressed="option.id === sessionForm.sport"
+          :aria-pressed="option.id === sport.id"
           @click="sessionForm.sport = option.id"
         >
-          {{ option.short }}
+          {{ option.name }}
         </button>
       </div>
       <div class="stack">
@@ -176,7 +185,7 @@ onBeforeUnmount(() => resetSessionForm())
       </button>
     </div>
     <div class="footer">
-      <button type="submit" class="button primary main" :disabled="!formMinutes || isSaving">
+      <button type="submit" class="button primary main" :disabled="!formMinutes || !sport.id || isSaving">
         {{ submitLabel }}
       </button>
     </div>
@@ -184,6 +193,14 @@ onBeforeUnmount(() => resetSessionForm())
 </template>
 
 <style scoped>
+.sports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sports > .option {
+  padding: 0 14px;
+}
 .measures {
   gap: 12px;
 }

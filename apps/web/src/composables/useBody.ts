@@ -10,6 +10,7 @@ import {
   type ZoneState,
 } from '@/domain/zones'
 import { FATIGUE_COLORS, FATIGUE_LEGEND } from './useFitness'
+import { allSports } from './useSports'
 import { today } from './useToday'
 import { currentMonday, doneSessions, expectedSessions } from './useTraining'
 
@@ -38,6 +39,7 @@ const zones = computed(() => {
   return computeZones(
     source.filter((session) => session.date >= from),
     shownUntil.value,
+    allSports.value,
   )
 })
 const highestLoad = computed(() => Math.max(1, ...zones.value.map((zone) => zone.load)))

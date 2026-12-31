@@ -24,6 +24,7 @@
   --charge-1: var(--orange-doux);
   --charge-2: var(--orange-moyen);
   --charge-3: var(--orange-fonce);
+  --voile: color-mix(in srgb, var(--charbon) 65%, transparent);
   --marge: var(--espace-5);
   --titre: 30px;
   --trait: 1.5px;
@@ -117,6 +118,11 @@ a {
   * {
     transition: none !important;
   }
+}
+
+/* Garde une marge quand la visite guidée fait défiler jusqu'à un élément. */
+[data-tour] {
+  scroll-margin: 16px;
 }
 
 .sr-only {
