@@ -7,7 +7,7 @@ Navigation en bas : Aujourd'hui, Noter, Sport, Bilan. Format de référence : 39
 - S'ouvre à la première connexion, puis à chaque ouverture de l'app tant qu'il n'est pas fini. « Finir plus tard » le ferme pour cette fois ; l'accueil du téléphone et le profil permettent de le reprendre
 - Une question par écran, en quatre chapitres : tes sports, ton objectif, toi, ta semaine. Une part de l'assiette se remplit à chaque chapitre fini
 - Chaque réponse est enregistrée tout de suite, on reprend à la première question sans réponse
-- Se termine par le plan : calories, protéines et date estimée du poids visé. « Refaire le questionnaire » dans Profil
+- Se termine par le plan : calories et protéines conseillées, modifiables si on connaît déjà ses valeurs, et date estimée du poids visé. « Refaire le questionnaire » dans Profil
 
 ## Visite guidée
 

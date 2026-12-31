@@ -19,6 +19,7 @@ import {
 import { isSetupComplete, openSetup } from '@/composables/useSetup'
 import { startTour } from '@/composables/useTour'
 import { formatDecimal, formatKg, formatNumber } from '@/domain/format'
+import { TARGET_LIMITS } from '@/domain/needs'
 import { weightProgress } from '@/domain/progress'
 import ProfileField from './ProfileField.vue'
 
@@ -61,8 +62,7 @@ const targets = computed(() => {
       detail: advised ? `Conseillé : ${formatNumber(advised.advisedKcal)}` : 'par jour',
       current: targetKcal ?? advised?.advisedKcal ?? FIRST_KCAL,
       step: 50,
-      min: 1200,
-      max: 5000,
+      ...TARGET_LIMITS.targetKcal,
     },
     {
       key: 'targetProtein' as TargetKey,
@@ -71,8 +71,7 @@ const targets = computed(() => {
       detail: advised ? `Conseillé : ${advised.advisedProtein} g` : 'par jour',
       current: targetProtein ?? advised?.advisedProtein ?? FIRST_PROTEIN,
       step: 5,
-      min: 40,
-      max: 300,
+      ...TARGET_LIMITS.targetProtein,
     },
     {
       key: 'targetDays' as TargetKey,

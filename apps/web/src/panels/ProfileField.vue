@@ -16,6 +16,8 @@ const emit = defineEmits<{ save: [value: number] }>()
 const id = useId()
 const typed = ref(toFieldText(props.value))
 const problem = ref('')
+/** Permet à un formulaire de ne pas se fermer sur une valeur refusée. */
+defineExpose({ hasProblem: () => problem.value !== '' })
 watch(
   () => props.value,
   (value) => {

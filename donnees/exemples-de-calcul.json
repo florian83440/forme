@@ -135,12 +135,12 @@
    "h": 178,
    "known": true,
    "base": 1654.5,
-   "burn": 2854.0125000000003,
+   "burn": 2564.475,
    "way": -1,
    "prot": 160,
-   "deficit": 3900
+   "deficit": 1850
   },
-  "texte": "Avec 2 300 kcal par jour, environ 0,5 kg par semaine : 74 kg vers le 24 février."
+  "texte": "Avec 2 300 kcal par jour, environ 0,2 kg par semaine : 74 kg vers le 28 avril."
  },
  "fatigueParZoneMercredi": [
   {

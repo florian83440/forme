@@ -9,6 +9,16 @@ const HEALTHY_BMI_MIN = 18.5
 const RESTING_MARGIN_KCAL = 25
 /** En dessous, le rythme est trop faible pour annoncer une date. */
 const MIN_PACE_KG = 0.04
+const LIGHT_SESSIONS_MAX = 2
+const LIGHT_ACTIVITY_FACTOR = 1.375
+/** Plafond : le nombre de séances ne dit ni leur durée, ni l'activité du reste de la journée. */
+const REGULAR_ACTIVITY_FACTOR = 1.55
+
+/** Bornes des objectifs réglables, les mêmes que dans le schéma partagé. */
+export const TARGET_LIMITS = {
+  targetKcal: { min: 1200, max: 5000 },
+  targetProtein: { min: 40, max: 300 },
+} as const
 
 export interface Needs {
   /** Dépense au repos (Mifflin-St Jeor). */
@@ -25,10 +35,8 @@ export interface Needs {
 
 const roundTo = (value: number, step: number) => Math.round(value / step) * step
 
-function activityFactor(sessionsPerWeek: number): number {
-  if (sessionsPerWeek <= 2) return 1.375
-  return sessionsPerWeek <= 5 ? 1.55 : 1.725
-}
+const activityFactor = (sessionsPerWeek: number) =>
+  sessionsPerWeek <= LIGHT_SESSIONS_MAX ? LIGHT_ACTIVITY_FACTOR : REGULAR_ACTIVITY_FACTOR
 
 /** Renvoie null tant que le poids, la taille ou l'âge manquent. */
 export function computeNeeds(profile: Profile, weightKg: number | null): Needs | null {

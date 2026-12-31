@@ -40,7 +40,7 @@ Le fichier vient de trois conversions publiques de la table, identiques entre el
 ## Besoins et objectifs
 
 - Dépense au repos (Mifflin-St Jeor) : 10 × poids + 6,25 × taille − 5 × âge, puis +5 (homme), −161 (femme), −78 (non précisé, milieu des deux)
-- Dépense totale : × 1,375 jusqu'à 2 séances par semaine, × 1,55 jusqu'à 5, × 1,725 au-delà
+- Dépense totale : × 1,375 jusqu'à 2 séances par semaine, × 1,55 au-delà. Plafonné à 1,55 : le nombre de séances ne dit ni leur durée, ni l'activité du reste de la journée. La maquette garde l'ancien palier (× 1,725 dès 6 séances)
 - Calories conseillées : dépense totale ± rythme × 1 100, jamais sous la dépense au repos, arrondi à 50
 - Protéines conseillées : 2 g par kg, arrondi à 10 g
 - Déficit de la semaine : (dépense totale − objectif de calories) × 7. Un kilo vaut environ 7 700 kcal

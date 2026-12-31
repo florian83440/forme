@@ -16,6 +16,7 @@ import {
   weightGoal,
 } from '@/composables/useSetup'
 import { activeSports } from '@/composables/useSports'
+import ProfileField from '@/panels/ProfileField.vue'
 import { accountName } from '@/data/account'
 import { errorMessage } from '@/data/api'
 import {
@@ -26,6 +27,7 @@ import {
   plural,
   toFieldText,
 } from '@/domain/format'
+import { TARGET_LIMITS } from '@/domain/needs'
 import {
   filledChapters,
   SETUP_CHAPTERS,
@@ -64,6 +66,7 @@ const HINTS: Partial<Record<SetupQuestionId, string>> = {
   sex: 'La formule de dépense au repos change un peu. Tu peux ne pas répondre.',
   days: 'Un défi atteignable vaut mieux qu’un sans-faute.',
   weekend: 'En mode léger, deux repas notés suffisent samedi et dimanche.',
+  plan: 'Tu sais déjà combien tu vises ? Écris tes propres valeurs.',
 }
 
 const firstPending = isSetupComplete.value ? undefined : pending.value[0]?.id
@@ -73,6 +76,8 @@ const question = computed(() => questions.value[index.value]!)
 const plate = computed(() => filledChapters(questions.value, answered.value))
 
 const title = useTemplateRef('title')
+const kcalField = useTemplateRef('kcalField')
+const proteinField = useTemplateRef('proteinField')
 const typed = ref('')
 const pickedGoal = ref<WeightGoal | null>(null)
 const problem = ref('')
@@ -232,6 +237,7 @@ async function saveTyped() {
 
 async function answer(save?: () => Promise<void>) {
   if (isBusy.value) return
+  if (kcalField.value?.hasProblem() || proteinField.value?.hasProblem()) return
   const isTyped = numberField.value || (id.value === 'goal' && pickedGoal.value !== 'keep')
   problem.value = isTyped ? findProblem(parsePositive(typed.value)) : ''
   if (problem.value) return
@@ -301,16 +307,26 @@ function goBack() {
           </section>
         </template>
         <template v-else-if="id === 'plan'">
-          <dl class="columns two">
-            <div>
-              <dt class="muted">Énergie par jour</dt>
-              <dd class="big-number">{{ formatKcal(profile.targetKcal ?? 0) }}</dd>
-            </div>
-            <div>
-              <dt class="muted">Protéines par jour</dt>
-              <dd class="big-number">{{ profile.targetProtein ?? 0 }} g</dd>
-            </div>
-          </dl>
+          <div class="columns two targets">
+            <ProfileField
+              ref="kcalField"
+              label="Énergie par jour"
+              unit="kcal"
+              :value="profile.targetKcal"
+              v-bind="TARGET_LIMITS.targetKcal"
+              is-integer
+              @save="updateProfile({ targetKcal: $event })"
+            />
+            <ProfileField
+              ref="proteinField"
+              label="Protéines par jour"
+              unit="g"
+              :value="profile.targetProtein"
+              v-bind="TARGET_LIMITS.targetProtein"
+              is-integer
+              @save="updateProfile({ targetProtein: $event })"
+            />
+          </div>
           <p class="note">{{ goalExplanation }}</p>
           <p v-if="goalWarning" class="info" role="status">{{ goalWarning }}</p>
           <button v-if="canTakeAdvice && needs" type="button" class="button" @click="takeAdvice">
@@ -423,11 +439,7 @@ header {
   width: 100%;
   margin-top: 4px;
 }
-dl {
-  margin: 0;
-  gap: 20px;
-}
-dd {
-  margin: 0;
+.targets {
+  gap: 12px;
 }
 </style>

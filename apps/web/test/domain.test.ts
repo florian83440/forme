@@ -157,7 +157,7 @@ describe('besoins', () => {
   const expected = examples.profilExemple.besoins
   const needs = computeNeeds(profile, expected.w)!
 
-  it('reprend les valeurs de la maquette', () => {
+  it('reprend les valeurs du profil d’exemple', () => {
     expect(needs.resting).toBeCloseTo(expected.base)
     expect(needs.total).toBeCloseTo(expected.burn)
     expect(needs.direction).toBe(expected.way)
@@ -167,8 +167,16 @@ describe('besoins', () => {
 
   it('annonce la date du poids visé', () => {
     const forecast = forecastGoal(needs, 78, 74)!
-    expect(formatDecimal(forecast.pacePerWeekKg)).toBe('0,5')
-    expect(addDays(WEDNESDAY, forecast.weeks * 7)).toBe('2027-02-24')
+    expect(formatDecimal(forecast.pacePerWeekKg)).toBe('0,2')
+    expect(addDays(WEDNESDAY, forecast.weeks * 7)).toBe('2027-04-28')
+  })
+
+  it('plafonne l’activité : 6 séances ne conseillent pas plus que 5', () => {
+    const adviceFor = (targetSessions: number) =>
+      computeNeeds({ ...profile, targetSessions }, 78)!.advisedKcal
+    expect(adviceFor(2)).toBeLessThan(adviceFor(3))
+    expect(adviceFor(6)).toBe(adviceFor(5))
+    expect(adviceFor(14)).toBe(adviceFor(5))
   })
 
   it('n’annonce rien si les calories ne mènent pas à l’objectif', () => {
