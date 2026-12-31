@@ -79,17 +79,18 @@ Navigation en bas : Aujourd'hui, Noter, Sport, Bilan. Format de référence : 39
 - Jours notés et séances face aux objectifs, calendrier de 6 semaines, trois résultats (poids, 5 km, développé)
 - « Week-end en mode léger » : deux estimations suffiraient samedi et dimanche. Dans la maquette, l'interrupteur ne change encore aucun calcul
 
-## Profil et objectifs (`15-profil`, `16-objectifs`)
+## Mon compte, Profil et objectifs (`15-profil`, `16-objectifs`)
 
 - Poids actuel et visé, taille, âge, sexe (facultatif, pour le calcul), rythme de perte
 - Objectifs réglables : calories, protéines, jours notés, séances, avec les valeurs conseillées et la date estimée du poids visé
 - Avertissement si le poids visé est très bas pour la taille, ou si les calories passent sous la dépense au repos
 
-## Mon compte
+## Mon compte, Compte
 
-- Uniquement la gestion du compte : e-mail, mot de passe, déconnexion, suppression
+- Mon compte a deux onglets : Compte, ouvert par défaut, et Profil et objectifs
+- Gestion du compte : e-mail, mot de passe, déconnexion, suppression
 - Données : synchronisation, export et import. Sources et licences en bas de page
-- Accès : bouton rond de l'accueil sur téléphone, bas de la navigation sur ordinateur. Le profil et les objectifs s'ouvrent depuis le Bilan
+- Accès : bouton rond de l'accueil sur téléphone, bas de la navigation sur ordinateur
 
 ## Version ordinateur (`21` à `25`)
 
@@ -99,6 +100,6 @@ Demandée par Florian, surtout pour le sport et le suivi. Mêmes données, même
 - **Semaine** (`21-ordi-semaine`) : sept colonnes, une par jour. « + » prépare une séance ce jour-là. Toucher une séance l'ouvre dans le panneau. Dessous, charge des semaines et fatigue par muscle
 - **Séance** (`22-ordi-seance`) : exercices, poids et séries sur une ligne, détail du mouvement en grand, bibliothèque d'exercices toujours visible à droite
 - **Suivi** (`23-ordi-suivi`) : condition et fatigue, toutes les progressions, corps et charge sur une seule page, au lieu de deux onglets
-- **Bilan** (`24-ordi-bilan`) : calendrier et résultats, avec profil et objectifs dans le panneau
+- **Bilan** (`24-ordi-bilan`) : calendrier et résultats sur toute la largeur, sans panneau. Le profil et les objectifs sont dans Mon compte
 - **Aujourd'hui** (`25-ordi-accueil`) : tableau de bord. Repas du jour, quatre tuiles (énergie, protéines, poids, déficit prévu), séance du jour, courbe condition et fatigue, fatigue par muscle et semaine de sport. Tout tient sans défiler à 1440 × 900. Repas, planification, écart et scan sont dans le panneau, prêt pour le repas suivant après chaque saisie
 - Tout doit marcher au clavier, avec un focus visible

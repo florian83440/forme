@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import AppIcon from '@/components/AppIcon.vue'
 import WeekCalendar from '@/components/WeekCalendar.vue'
 import WeightSection from '@/components/WeightSection.vue'
-import { isWide } from '@/composables/useLayout'
 import { countedDays, missingDays } from '@/composables/useNutrition'
 import { currentWeight, profile, startWeight, updateProfile } from '@/composables/useProfile'
 import { currentSessions, sessions } from '@/composables/useTraining'
@@ -52,17 +50,7 @@ const toggleLightWeekend = () =>
 
 <template>
   <div class="scroll">
-    <header class="between">
-      <h1 class="page-title">Ton bilan</h1>
-      <RouterLink
-        v-if="!isWide"
-        to="/profil"
-        class="round-button"
-        aria-label="Ton profil et tes objectifs"
-      >
-        <AppIcon name="target" />
-      </RouterLink>
-    </header>
+    <header><h1 class="page-title">Ton bilan</h1></header>
     <div class="goals" data-tour="goals">
       <section class="on-brand">
         <h2>Nutrition</h2>

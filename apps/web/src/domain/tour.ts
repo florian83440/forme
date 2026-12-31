@@ -51,7 +51,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
   },
   {
     title: 'Tes réglages',
-    text: 'Ton poids, tes sports et tes objectifs se changent ici. Pour revoir la visite, le bouton est plus bas sur cette page.',
+    text: 'Ton poids, tes sports et tes objectifs se changent ici, dans Mon compte. Pour revoir la visite, le bouton est plus bas sur cette page.',
     path: '/profil',
     target: 'profile-fields',
   },

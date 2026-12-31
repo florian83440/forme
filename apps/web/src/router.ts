@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AddPanel from './panels/AddPanel.vue'
 import ExercisePicker from './panels/ExercisePicker.vue'
-import ProfilePanel from './panels/ProfilePanel.vue'
 import SessionFormPanel from './panels/SessionFormPanel.vue'
 import AccountView from './views/AccountView.vue'
 import DashboardView from './views/DashboardView.vue'
@@ -79,14 +78,14 @@ export const router = createRouter({
     {
       path: '/bilan',
       name: 'review',
-      components: { default: ReviewView, page: ReviewView, panel: ProfilePanel },
+      components: { default: ReviewView, page: ReviewView },
       meta: { title: 'Bilan', tab: 'review', section: 'review' },
     },
     {
       path: '/profil',
       name: 'profile',
-      components: { default: ProfilePanel, page: ReviewView, panel: ProfilePanel },
-      meta: { title: 'Profil et objectifs', tab: 'review', section: 'review' },
+      components: { default: AccountView, page: AccountView },
+      meta: { title: 'Profil et objectifs', tab: 'today', section: 'account' },
     },
     {
       path: '/compte',
