@@ -1,0 +1,1 @@
+Trois niveaux : `charbon` plein pour l’action principale, `sapin` pour lancer une séance, contour de 2px pour le reste. Un seul bouton plein par zone. Libellé avec un verbe : Noter, Démarrer, Valider la série 3.

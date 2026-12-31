@@ -1,0 +1,179 @@
+{
+ "repasEnTexte": {
+  "80g pates, 150 poulet": [
+   {
+    "nom": "Pâtes",
+    "grammes": 80,
+    "kcal": 291,
+    "proteines": 10,
+    "cuit": false,
+    "portionSupposee": false
+   },
+   {
+    "nom": "Poulet",
+    "grammes": 150,
+    "kcal": 165,
+    "proteines": 35,
+    "cuit": false,
+    "portionSupposee": false
+   }
+  ],
+  "2 oeufs et 50 g pain complet": [
+   {
+    "nom": "Œuf",
+    "grammes": 110,
+    "kcal": 154,
+    "proteines": 14,
+    "cuit": false,
+    "portionSupposee": false
+   },
+   {
+    "nom": "Pain complet",
+    "grammes": 50,
+    "kcal": 117,
+    "proteines": 4,
+    "cuit": false,
+    "portionSupposee": false
+   }
+  ],
+  "150 g riz cuit, saumon": [
+   {
+    "nom": "Riz",
+    "grammes": 150,
+    "kcal": 233,
+    "proteines": 5,
+    "cuit": true,
+    "portionSupposee": false
+   },
+   {
+    "nom": "Saumon",
+    "grammes": 130,
+    "kcal": 251,
+    "proteines": 27,
+    "cuit": false,
+    "portionSupposee": true
+   }
+  ],
+  "1,5 kg patates": [
+   {
+    "nom": "Pommes de terre",
+    "grammes": 1500,
+    "kcal": 1215,
+    "proteines": 27,
+    "cuit": false,
+    "portionSupposee": false
+   }
+  ],
+  "skyr + 1 banane": [
+   {
+    "nom": "Skyr",
+    "grammes": 150,
+    "kcal": 90,
+    "proteines": 15,
+    "cuit": false,
+    "portionSupposee": true
+   },
+   {
+    "nom": "Banane",
+    "grammes": 120,
+    "kcal": 105,
+    "proteines": 1,
+    "cuit": false,
+    "portionSupposee": false
+   }
+  ],
+  "truc inconnu": [
+   {
+    "nom": null,
+    "grammes": null,
+    "kcal": 0,
+    "proteines": 0,
+    "cuit": false,
+    "portionSupposee": false
+   }
+  ]
+ },
+ "seancesEnTexte": {
+  "course 6 km 32 min dur": {
+   "k": 2,
+   "km": "6",
+   "min": "32",
+   "rpe": 8
+  },
+  "vélo 24,5 km 1h05": {
+   "k": 3,
+   "km": "24,5",
+   "min": "65"
+  },
+  "boxe 1h30": {
+   "k": 1,
+   "min": "90"
+  },
+  "karaté à fond 2 h": {
+   "k": 1,
+   "min": "120",
+   "rpe": 10
+  },
+  "footing 45 min": {
+   "k": 2,
+   "min": "45"
+  }
+ },
+ "profilExemple": {
+  "entrees": {
+   "poids": 78,
+   "vise": 74,
+   "taille": 178,
+   "age": 32,
+   "sexe": null,
+   "seances": 7,
+   "kcal": 2300
+  },
+  "besoins": {
+   "w": 78,
+   "goal": 74,
+   "h": 178,
+   "known": true,
+   "base": 1654.5,
+   "burn": 2854.0125000000003,
+   "way": -1,
+   "prot": 160,
+   "deficit": 3900
+  },
+  "texte": "Avec 2 300 kcal par jour, environ 0,5 kg par semaine : 74 kg vers le 24 février."
+ },
+ "fatigueParZoneMercredi": [
+  {
+   "zone": "Épaules",
+   "niveau": "Moyenne"
+  },
+  {
+   "zone": "Cuisses",
+   "niveau": "Haute"
+  },
+  {
+   "zone": "Pectoraux",
+   "niveau": "Basse"
+  },
+  {
+   "zone": "Fessiers",
+   "niveau": "Moyenne"
+  },
+  {
+   "zone": "Dos",
+   "niveau": "Basse"
+  },
+  {
+   "zone": "Mollets",
+   "niveau": "Basse"
+  },
+  {
+   "zone": "Bras",
+   "niveau": "Moyenne"
+  },
+  {
+   "zone": "Abdos",
+   "niveau": "Haute"
+  }
+ ]
+}

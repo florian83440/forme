@@ -1,0 +1,114 @@
+{
+ "types": [
+  {
+   "nom": "Pizza",
+   "kcal": 940,
+   "composition": [
+    {
+     "code": "25516",
+     "nom": "Pizza (aliment moyen)",
+     "grammes": 400
+    }
+   ]
+  },
+  {
+   "nom": "Burger et frites",
+   "kcal": 970,
+   "composition": [
+    {
+     "code": "25415",
+     "nom": "Double cheeseburger, de restauration rapide",
+     "grammes": 200
+    },
+    {
+     "code": "4032",
+     "nom": "Frites de pommes de terre, surgelées, cuites en friteuse",
+     "grammes": 150
+    }
+   ]
+  },
+  {
+   "nom": "Apéro",
+   "kcal": 590,
+   "composition": [
+    {
+     "code": "5001",
+     "nom": "Bière \"coeur de marché\" (4-5° alcool)",
+     "grammes": 500
+    },
+    {
+     "code": "4004",
+     "nom": "Chips de pommes de terre nature ou aromatisées",
+     "grammes": 50
+    },
+    {
+     "code": "30300",
+     "nom": "Saucisson sec",
+     "grammes": 30
+    }
+   ]
+  },
+  {
+   "nom": "Restaurant",
+   "kcal": 840,
+   "composition": [
+    {
+     "code": "6100",
+     "nom": "Boeuf, entrecôte, partie maigre grillée/poêlée",
+     "grammes": 180
+    },
+    {
+     "code": "4032",
+     "nom": "Frites de pommes de terre, surgelées, cuites en friteuse",
+     "grammes": 150
+    },
+    {
+     "code": "5214",
+     "nom": "Vin rouge",
+     "grammes": 125
+    }
+   ]
+  },
+  {
+   "nom": "Dessert",
+   "kcal": 380,
+   "composition": [
+    {
+     "code": "24999",
+     "nom": "Dessert (aliment moyen)",
+     "grammes": 150
+    }
+   ]
+  },
+  {
+   "nom": "Grignotage",
+   "kcal": 310,
+   "composition": [
+    {
+     "code": "24036",
+     "nom": "Biscuit sec au chocolat, non enrichi",
+     "grammes": 40
+    },
+    {
+     "code": "4004",
+     "nom": "Chips de pommes de terre nature ou aromatisées",
+     "grammes": 20
+    }
+   ]
+  }
+ ],
+ "quantites": [
+  {
+   "nom": "Un peu",
+   "facteur": 0.6
+  },
+  {
+   "nom": "Normal",
+   "facteur": 1
+  },
+  {
+   "nom": "Beaucoup",
+   "facteur": 1.5
+  }
+ ]
+}

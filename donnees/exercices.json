@@ -1,0 +1,379 @@
+[
+ {
+  "nom": "Développé couché",
+  "dessinDepart": "bench-press-1.svg",
+  "dessinFin": "bench-press-3.svg",
+  "valeurParDefaut": 8,
+  "unite": "reps",
+  "poidsParDefaut": 60,
+  "zones": {
+   "pec": 3,
+   "arm": 1,
+   "sho": 1
+  },
+  "conseil": "Descends la barre jusqu’à la poitrine, puis pousse."
+ },
+ {
+  "nom": "Rowing barre",
+  "dessinDepart": "barbell-row-3.svg",
+  "dessinFin": "barbell-row-1.svg",
+  "valeurParDefaut": 10,
+  "unite": "reps",
+  "poidsParDefaut": 50,
+  "zones": {
+   "bac": 3,
+   "arm": 1,
+   "sho": 1
+  },
+  "conseil": "Dos droit, tire la barre vers le ventre."
+ },
+ {
+  "nom": "Développé militaire",
+  "dessinDepart": "overhead-press-3.svg",
+  "dessinFin": "overhead-press-1.svg",
+  "valeurParDefaut": 10,
+  "unite": "reps",
+  "poidsParDefaut": 35,
+  "zones": {
+   "sho": 3,
+   "arm": 1
+  },
+  "conseil": "Gaine les abdos et pousse à la verticale."
+ },
+ {
+  "nom": "Squat",
+  "dessinDepart": "squat-1.svg",
+  "dessinFin": "squat-3.svg",
+  "valeurParDefaut": 8,
+  "unite": "reps",
+  "poidsParDefaut": 60,
+  "zones": {
+   "thi": 3,
+   "glu": 2,
+   "abs": 1
+  },
+  "conseil": "Descends les hanches en gardant le dos droit."
+ },
+ {
+  "nom": "Soulevé de terre",
+  "dessinDepart": "deadlift-3.svg",
+  "dessinFin": "deadlift-1.svg",
+  "valeurParDefaut": 6,
+  "unite": "reps",
+  "poidsParDefaut": 80,
+  "zones": {
+   "bac": 2,
+   "glu": 2,
+   "thi": 2
+  },
+  "conseil": "Barre près des jambes, dos droit."
+ },
+ {
+  "nom": "Tractions",
+  "dessinDepart": "pull-up-3.svg",
+  "dessinFin": "pull-up-1.svg",
+  "valeurParDefaut": 8,
+  "unite": "reps",
+  "poidsParDefaut": 0,
+  "zones": {
+   "bac": 3,
+   "arm": 2
+  },
+  "conseil": "Pars bras tendus, monte le menton à la barre."
+ },
+ {
+  "nom": "Développé incliné",
+  "dessinDepart": "incline-bench-press-1.svg",
+  "dessinFin": "incline-bench-press-3.svg",
+  "valeurParDefaut": 8,
+  "unite": "reps",
+  "poidsParDefaut": 45,
+  "zones": {
+   "pec": 3,
+   "sho": 2,
+   "arm": 1
+  },
+  "conseil": "Descends la barre vers le haut de la poitrine."
+ },
+ {
+  "nom": "Développé haltères",
+  "dessinDepart": "dumbbell-bench-press-1.svg",
+  "dessinFin": "dumbbell-bench-press-3.svg",
+  "valeurParDefaut": 10,
+  "unite": "reps",
+  "poidsParDefaut": 20,
+  "zones": {
+   "pec": 3,
+   "arm": 1,
+   "sho": 1
+  },
+  "conseil": "Descends les haltères de chaque côté de la poitrine."
+ },
+ {
+  "nom": "Dips",
+  "dessinDepart": "dip-1.svg",
+  "dessinFin": "dip-3.svg",
+  "valeurParDefaut": 10,
+  "unite": "reps",
+  "poidsParDefaut": 0,
+  "zones": {
+   "pec": 2,
+   "arm": 3,
+   "sho": 1
+  },
+  "conseil": "Descends sans forcer sur les épaules, puis pousse."
+ },
+ {
+  "nom": "Pompes",
+  "dessinDepart": "push-up-1.svg",
+  "dessinFin": "push-up-3.svg",
+  "valeurParDefaut": 15,
+  "unite": "reps",
+  "poidsParDefaut": 0,
+  "zones": {
+   "pec": 3,
+   "arm": 1,
+   "abs": 1
+  },
+  "conseil": "Corps gainé de la tête aux talons."
+ },
+ {
+  "nom": "Écartés à la poulie",
+  "dessinDepart": "cable-fly-3.svg",
+  "dessinFin": "cable-fly-1.svg",
+  "valeurParDefaut": 12,
+  "unite": "reps",
+  "poidsParDefaut": 15,
+  "zones": {
+   "pec": 3,
+   "sho": 1
+  },
+  "conseil": "Rapproche les mains, coudes légèrement pliés."
+ },
+ {
+  "nom": "Tirage vertical",
+  "dessinDepart": "lat-pulldown-3.svg",
+  "dessinFin": "lat-pulldown-1.svg",
+  "valeurParDefaut": 10,
+  "unite": "reps",
+  "poidsParDefaut": 50,
+  "zones": {
+   "bac": 3,
+   "arm": 1
+  },
+  "conseil": "Tire la barre vers le haut de la poitrine."
+ },
+ {
+  "nom": "Tirage horizontal",
+  "dessinDepart": "seated-row-3.svg",
+  "dessinFin": "seated-row-1.svg",
+  "valeurParDefaut": 10,
+  "unite": "reps",
+  "poidsParDefaut": 50,
+  "zones": {
+   "bac": 3,
+   "arm": 1
+  },
+  "conseil": "Serre les omoplates, buste immobile."
+ },
+ {
+  "nom": "Face pull",
+  "dessinDepart": "face-pull-3.svg",
+  "dessinFin": "face-pull-1.svg",
+  "valeurParDefaut": 15,
+  "unite": "reps",
+  "poidsParDefaut": 20,
+  "zones": {
+   "sho": 3,
+   "bac": 1
+  },
+  "conseil": "Tire la corde vers le visage, coudes hauts."
+ },
+ {
+  "nom": "Élévations latérales",
+  "dessinDepart": "lateral-raise-3.svg",
+  "dessinFin": "lateral-raise-1.svg",
+  "valeurParDefaut": 12,
+  "unite": "reps",
+  "poidsParDefaut": 8,
+  "zones": {
+   "sho": 3
+  },
+  "conseil": "Monte jusqu’à hauteur d’épaules, sans élan."
+ },
+ {
+  "nom": "Curl biceps",
+  "dessinDepart": "bicep-curl-3.svg",
+  "dessinFin": "bicep-curl-1.svg",
+  "valeurParDefaut": 12,
+  "unite": "reps",
+  "poidsParDefaut": 12,
+  "zones": {
+   "arm": 3
+  },
+  "conseil": "Coudes fixes le long du corps."
+ },
+ {
+  "nom": "Curl marteau",
+  "dessinDepart": "hammer-curl-3.svg",
+  "dessinFin": "hammer-curl-1.svg",
+  "valeurParDefaut": 12,
+  "unite": "reps",
+  "poidsParDefaut": 12,
+  "zones": {
+   "arm": 3
+  },
+  "conseil": "Paumes face à face, coudes fixes."
+ },
+ {
+  "nom": "Extension triceps à la poulie",
+  "dessinDepart": "tricep-pushdown-3.svg",
+  "dessinFin": "tricep-pushdown-1.svg",
+  "valeurParDefaut": 12,
+  "unite": "reps",
+  "poidsParDefaut": 25,
+  "zones": {
+   "arm": 3
+  },
+  "conseil": "Pousse vers le bas, coudes collés au corps."
+ },
+ {
+  "nom": "Presse à cuisses",
+  "dessinDepart": "leg-press-1.svg",
+  "dessinFin": "leg-press-3.svg",
+  "valeurParDefaut": 10,
+  "unite": "reps",
+  "poidsParDefaut": 120,
+  "zones": {
+   "thi": 3,
+   "glu": 2
+  },
+  "conseil": "Garde le bas du dos plaqué au dossier."
+ },
+ {
+  "nom": "Soulevé de terre roumain",
+  "dessinDepart": "romanian-deadlift-1.svg",
+  "dessinFin": "romanian-deadlift-3.svg",
+  "valeurParDefaut": 10,
+  "unite": "reps",
+  "poidsParDefaut": 60,
+  "zones": {
+   "thi": 2,
+   "glu": 3,
+   "bac": 1
+  },
+  "conseil": "Recule les hanches, dos droit."
+ },
+ {
+  "nom": "Leg extension",
+  "dessinDepart": "leg-extension-3.svg",
+  "dessinFin": "leg-extension-1.svg",
+  "valeurParDefaut": 12,
+  "unite": "reps",
+  "poidsParDefaut": 40,
+  "zones": {
+   "thi": 3
+  },
+  "conseil": "Tends les jambes sans à-coup."
+ },
+ {
+  "nom": "Leg curl allongé",
+  "dessinDepart": "lying-leg-curl-3.svg",
+  "dessinFin": "lying-leg-curl-1.svg",
+  "valeurParDefaut": 12,
+  "unite": "reps",
+  "poidsParDefaut": 35,
+  "zones": {
+   "thi": 3
+  },
+  "conseil": "Ramène les talons vers les fessiers."
+ },
+ {
+  "nom": "Fentes marchées",
+  "dessinDepart": "walking-lunge-3.svg",
+  "dessinFin": "walking-lunge-1.svg",
+  "valeurParDefaut": 12,
+  "unite": "reps",
+  "poidsParDefaut": 12,
+  "zones": {
+   "thi": 3,
+   "glu": 2
+  },
+  "conseil": "Grand pas, buste droit."
+ },
+ {
+  "nom": "Hip thrust",
+  "dessinDepart": "hip-thrust-3.svg",
+  "dessinFin": "hip-thrust-1.svg",
+  "valeurParDefaut": 10,
+  "unite": "reps",
+  "poidsParDefaut": 70,
+  "zones": {
+   "glu": 3,
+   "thi": 1
+  },
+  "conseil": "Monte les hanches et serre les fessiers."
+ },
+ {
+  "nom": "Mollets debout",
+  "dessinDepart": "standing-calf-raise-1.svg",
+  "dessinFin": "standing-calf-raise-3.svg",
+  "valeurParDefaut": 15,
+  "unite": "reps",
+  "poidsParDefaut": 40,
+  "zones": {
+   "cal": 3
+  },
+  "conseil": "Monte haut sur la pointe des pieds."
+ },
+ {
+  "nom": "Planche",
+  "dessinDepart": "plank-1.svg",
+  "dessinFin": "plank-1.svg",
+  "valeurParDefaut": 45,
+  "unite": "s",
+  "poidsParDefaut": 0,
+  "zones": {
+   "abs": 3,
+   "sho": 1
+  },
+  "conseil": "Corps aligné, abdos serrés."
+ },
+ {
+  "nom": "Crunch",
+  "dessinDepart": "crunch-3.svg",
+  "dessinFin": "crunch-1.svg",
+  "valeurParDefaut": 20,
+  "unite": "reps",
+  "poidsParDefaut": 0,
+  "zones": {
+   "abs": 3
+  },
+  "conseil": "Décolle les épaules sans tirer sur la nuque."
+ },
+ {
+  "nom": "Relevés de jambes suspendu",
+  "dessinDepart": "hanging-leg-raise-3.svg",
+  "dessinFin": "hanging-leg-raise-1.svg",
+  "valeurParDefaut": 12,
+  "unite": "reps",
+  "poidsParDefaut": 0,
+  "zones": {
+   "abs": 3
+  },
+  "conseil": "Monte les jambes sans balancer."
+ },
+ {
+  "nom": "Sac de frappe",
+  "dessin": "sac.svg",
+  "valeurParDefaut": 3,
+  "unite": "min",
+  "poidsParDefaut": 0,
+  "zones": {
+   "sho": 2,
+   "arm": 2,
+   "abs": 2
+  },
+  "conseil": "1 min de repos entre les rounds."
+ }
+]

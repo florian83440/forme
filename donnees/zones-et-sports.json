@@ -1,0 +1,108 @@
+{
+ "zones": {
+  "sho": "Épaules",
+  "thi": "Cuisses",
+  "pec": "Pectoraux",
+  "glu": "Fessiers",
+  "bac": "Dos",
+  "cal": "Mollets",
+  "arm": "Bras",
+  "abs": "Abdos"
+ },
+ "sports": [
+  "Salle + sac",
+  "Karaté + boxe",
+  "Course à pied",
+  "Vélo"
+ ],
+ "ressentis": [
+  {
+   "nom": "Facile",
+   "rpe": 4
+  },
+  {
+   "nom": "Moyen",
+   "rpe": 6
+  },
+  {
+   "nom": "Dur",
+   "rpe": 8
+  },
+  {
+   "nom": "À fond",
+   "rpe": 10
+  }
+ ],
+ "partDeChargeParZone": {
+  "sho": {
+   "Salle + sac": 0.2,
+   "Karaté + boxe": 0.15,
+   "Course à pied": 0,
+   "Vélo": 0
+  },
+  "thi": {
+   "Salle + sac": 0,
+   "Karaté + boxe": 0.25,
+   "Course à pied": 0.4,
+   "Vélo": 0.55
+  },
+  "pec": {
+   "Salle + sac": 0.25,
+   "Karaté + boxe": 0,
+   "Course à pied": 0,
+   "Vélo": 0
+  },
+  "glu": {
+   "Salle + sac": 0,
+   "Karaté + boxe": 0.15,
+   "Course à pied": 0.15,
+   "Vélo": 0.25
+  },
+  "bac": {
+   "Salle + sac": 0.25,
+   "Karaté + boxe": 0,
+   "Course à pied": 0,
+   "Vélo": 0
+  },
+  "cal": {
+   "Salle + sac": 0,
+   "Karaté + boxe": 0.1,
+   "Course à pied": 0.35,
+   "Vélo": 0.2
+  },
+  "arm": {
+   "Salle + sac": 0.2,
+   "Karaté + boxe": 0.15,
+   "Course à pied": 0,
+   "Vélo": 0
+  },
+  "abs": {
+   "Salle + sac": 0.1,
+   "Karaté + boxe": 0.2,
+   "Course à pied": 0.1,
+   "Vélo": 0
+  }
+ },
+ "niveauxFatigue": [
+  {
+   "niveau": "Repos",
+   "couleur": "#c6c7c0",
+   "aPartirDe": 0
+  },
+  {
+   "niveau": "Basse",
+   "couleur": "#4a9c63",
+   "aPartirDe": 5
+  },
+  {
+   "niveau": "Moyenne",
+   "couleur": "#e9b02c",
+   "aPartirDe": 45
+  },
+  {
+   "niveau": "Haute",
+   "couleur": "#b93220",
+   "aPartirDe": 100
+  }
+ ]
+}

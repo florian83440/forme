@@ -1,0 +1,961 @@
+[
+ {
+  "nom": "Pâtes",
+  "mots": [
+   "pate",
+   "spaghetti",
+   "penne",
+   "coquillette",
+   "tagliatelle"
+  ],
+  "kcal100g": 364,
+  "proteines100g": 12,
+  "portionG": 80,
+  "compteALaPiece": false,
+  "kcal100gCuit": 167,
+  "proteines100gCuit": 6.1,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "9810",
+    "nom": "Pâtes sèches, standard, crues"
+   },
+   {
+    "code": "9811",
+    "nom": "Pâtes sèches, standard, cuites, sans sel ajouté"
+   }
+  ]
+ },
+ {
+  "nom": "Riz",
+  "mots": [
+   "riz"
+  ],
+  "kcal100g": 350,
+  "proteines100g": 7.02,
+  "portionG": 80,
+  "compteALaPiece": false,
+  "kcal100gCuit": 155,
+  "proteines100gCuit": 3.15,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "9100",
+    "nom": "Riz blanc, cru"
+   },
+   {
+    "code": "9104",
+    "nom": "Riz blanc, cuit, sans sel ajouté"
+   }
+  ]
+ },
+ {
+  "nom": "Semoule",
+  "mots": [
+   "semoule",
+   "couscous"
+  ],
+  "kcal100g": 366,
+  "proteines100g": 12.3,
+  "portionG": 80,
+  "compteALaPiece": false,
+  "kcal100gCuit": 164,
+  "proteines100gCuit": 5.81,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "9681",
+    "nom": "Graine de couscous (semoule de blé dur précuite), à cuire"
+   },
+   {
+    "code": "9683",
+    "nom": "Semoule ou graine de couscous, cuite, sans sel ajouté"
+   }
+  ]
+ },
+ {
+  "nom": "Quinoa",
+  "mots": [
+   "quinoa"
+  ],
+  "kcal100g": 358,
+  "proteines100g": 13.2,
+  "portionG": 70,
+  "compteALaPiece": false,
+  "kcal100gCuit": 149,
+  "proteines100gCuit": 4.66,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "9340",
+    "nom": "Quinoa, cru"
+   },
+   {
+    "code": "9341",
+    "nom": "Quinoa, bouilli/cuit à l'eau, sans sel ajouté"
+   }
+  ]
+ },
+ {
+  "nom": "Lentilles",
+  "mots": [
+   "lentille"
+  ],
+  "kcal100g": 327,
+  "proteines100g": 25.1,
+  "portionG": 70,
+  "compteALaPiece": false,
+  "kcal100gCuit": 125,
+  "proteines100gCuit": 10.1,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "20359",
+    "nom": "Lentille, sèche (aliment moyen)"
+   },
+   {
+    "code": "20360",
+    "nom": "Lentille, bouillie/cuite à l'eau (aliment moyen)"
+   }
+  ]
+ },
+ {
+  "nom": "Pommes de terre",
+  "mots": [
+   "pomme de terre",
+   "patate"
+  ],
+  "kcal100g": 81,
+  "proteines100g": 1.8,
+  "portionG": 200,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "4003",
+    "nom": "Pomme de terre, bouillie/cuite à l'eau"
+   }
+  ]
+ },
+ {
+  "nom": "Patate douce",
+  "mots": [
+   "patate douce"
+  ],
+  "kcal100g": 79.1,
+  "proteines100g": 1.69,
+  "portionG": 200,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "4102",
+    "nom": "Patate douce, cuite"
+   }
+  ]
+ },
+ {
+  "nom": "Flocons d’avoine",
+  "mots": [
+   "flocon d avoine",
+   "flocon",
+   "avoine"
+  ],
+  "kcal100g": 369,
+  "proteines100g": 10.6,
+  "portionG": 60,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "32140",
+    "nom": "Flocons d'avoine"
+   }
+  ]
+ },
+ {
+  "nom": "Pain",
+  "mots": [
+   "pain",
+   "baguette"
+  ],
+  "kcal100g": 287,
+  "proteines100g": 8.27,
+  "portionG": 50,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "7001",
+    "nom": "Pain blanc (par ex. : baguette, boule…)"
+   }
+  ]
+ },
+ {
+  "nom": "Pain complet",
+  "mots": [
+   "pain complet"
+  ],
+  "kcal100g": 234,
+  "proteines100g": 8.66,
+  "portionG": 50,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "7110",
+    "nom": "Pain complet ou intégral (à la farine T150)"
+   }
+  ]
+ },
+ {
+  "nom": "Poulet",
+  "mots": [
+   "poulet",
+   "blanc de poulet"
+  ],
+  "kcal100g": 110,
+  "proteines100g": 23.4,
+  "portionG": 150,
+  "compteALaPiece": false,
+  "kcal100gCuit": 141,
+  "proteines100gCuit": 30.1,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "36017",
+    "nom": "Poulet, filet sans peau cru"
+   },
+   {
+    "code": "36018",
+    "nom": "Poulet, filet sans peau grillé/poêlé"
+   }
+  ]
+ },
+ {
+  "nom": "Dinde",
+  "mots": [
+   "dinde"
+  ],
+  "kcal100g": 108,
+  "proteines100g": 23.7,
+  "portionG": 150,
+  "compteALaPiece": false,
+  "kcal100gCuit": 124,
+  "proteines100gCuit": 28.5,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "36304",
+    "nom": "Dinde, escalope crue"
+   },
+   {
+    "code": "36306",
+    "nom": "Dinde, escalope grillée/poêlée"
+   }
+  ]
+ },
+ {
+  "nom": "Bœuf haché 5 %",
+  "mots": [
+   "boeuf",
+   "steak",
+   "steak hache",
+   "boeuf hache"
+  ],
+  "kcal100g": 130,
+  "proteines100g": 21.9,
+  "portionG": 125,
+  "compteALaPiece": false,
+  "kcal100gCuit": 155,
+  "proteines100gCuit": 25.5,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "6250",
+    "nom": "Boeuf, steak haché 5% MG cru"
+   },
+   {
+    "code": "6251",
+    "nom": "Boeuf, steak haché 5% MG cuit"
+   }
+  ]
+ },
+ {
+  "nom": "Saumon",
+  "mots": [
+   "saumon"
+  ],
+  "kcal100g": 193,
+  "proteines100g": 20.5,
+  "portionG": 130,
+  "compteALaPiece": false,
+  "kcal100gCuit": 205,
+  "proteines100gCuit": 23.2,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "26036",
+    "nom": "Saumon, élevage, cru"
+   },
+   {
+    "code": "25996",
+    "nom": "Saumon, cuit, sans précision (aliment moyen)"
+   }
+  ]
+ },
+ {
+  "nom": "Thon en boîte",
+  "mots": [
+   "thon"
+  ],
+  "kcal100g": 143,
+  "proteines100g": 26.8,
+  "portionG": 100,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "26039",
+    "nom": "Thon, au naturel, appertisé, égoutté"
+   }
+  ]
+ },
+ {
+  "nom": "Cabillaud",
+  "mots": [
+   "cabillaud",
+   "poisson blanc",
+   "colin"
+  ],
+  "kcal100g": 77.4,
+  "proteines100g": 18.1,
+  "portionG": 150,
+  "compteALaPiece": false,
+  "kcal100gCuit": 100,
+  "proteines100gCuit": 23.3,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "26043",
+    "nom": "Cabillaud, cru"
+   },
+   {
+    "code": "25997",
+    "nom": "Cabillaud, cuit, sans précision (aliment moyen)"
+   }
+  ]
+ },
+ {
+  "nom": "Jambon blanc",
+  "mots": [
+   "jambon"
+  ],
+  "kcal100g": 115,
+  "proteines100g": 20.3,
+  "portionG": 40,
+  "compteALaPiece": true,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "28906",
+    "nom": "Jambon cuit, supérieur, découenné dégraissé"
+   }
+  ]
+ },
+ {
+  "nom": "Œuf",
+  "mots": [
+   "oeuf"
+  ],
+  "kcal100g": 140,
+  "proteines100g": 12.8,
+  "portionG": 55,
+  "compteALaPiece": true,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "22000",
+    "nom": "Oeuf cru"
+   }
+  ]
+ },
+ {
+  "nom": "Tofu",
+  "mots": [
+   "tofu"
+  ],
+  "kcal100g": 147,
+  "proteines100g": 13.4,
+  "portionG": 120,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "20904",
+    "nom": "Tofu nature, préemballé"
+   }
+  ]
+ },
+ {
+  "nom": "Skyr",
+  "mots": [
+   "skyr"
+  ],
+  "kcal100g": 60,
+  "proteines100g": 10,
+  "portionG": 150,
+  "compteALaPiece": true,
+  "source": "valeur moyenne, absent de Ciqual"
+ },
+ {
+  "nom": "Yaourt nature",
+  "mots": [
+   "yaourt"
+  ],
+  "kcal100g": 50.1,
+  "proteines100g": 3.83,
+  "portionG": 125,
+  "compteALaPiece": true,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "19593",
+    "nom": "Yaourt ou lait fermenté, nature"
+   }
+  ]
+ },
+ {
+  "nom": "Fromage blanc",
+  "mots": [
+   "fromage blanc"
+  ],
+  "kcal100g": 75.7,
+  "proteines100g": 7.28,
+  "portionG": 150,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "19646",
+    "nom": "Fromage blanc, nature, 2-3% MG"
+   }
+  ]
+ },
+ {
+  "nom": "Fromage",
+  "mots": [
+   "fromage"
+  ],
+  "kcal100g": 324,
+  "proteines100g": 21.1,
+  "portionG": 30,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "12999",
+    "nom": "Fromage (aliment moyen)"
+   }
+  ]
+ },
+ {
+  "nom": "Emmental",
+  "mots": [
+   "emmental"
+  ],
+  "kcal100g": 373,
+  "proteines100g": 27.9,
+  "portionG": 30,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "12115",
+    "nom": "Emmental ou emmenthal"
+   }
+  ]
+ },
+ {
+  "nom": "Comté",
+  "mots": [
+   "comte"
+  ],
+  "kcal100g": 413,
+  "proteines100g": 27.8,
+  "portionG": 30,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "12110",
+    "nom": "Comté"
+   }
+  ]
+ },
+ {
+  "nom": "Gruyère",
+  "mots": [
+   "gruyere"
+  ],
+  "kcal100g": 408,
+  "proteines100g": 26.3,
+  "portionG": 30,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "12114",
+    "nom": "Gruyère, sans précision (origine France ou Suisse)"
+   }
+  ]
+ },
+ {
+  "nom": "Mozzarella",
+  "mots": [
+   "mozzarella"
+  ],
+  "kcal100g": 227,
+  "proteines100g": 16.5,
+  "portionG": 125,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "19590",
+    "nom": "Mozzarella au lait de vache"
+   }
+  ]
+ },
+ {
+  "nom": "Feta",
+  "mots": [
+   "feta"
+  ],
+  "kcal100g": 284,
+  "proteines100g": 15.1,
+  "portionG": 40,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "12066",
+    "nom": "Feta, au lait de brebis 70% minimum et lait de chèvre 30% maximum"
+   }
+  ]
+ },
+ {
+  "nom": "Lait demi-écrémé",
+  "mots": [
+   "lait"
+  ],
+  "kcal100g": 47.7,
+  "proteines100g": 3.48,
+  "portionG": 200,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "19041",
+    "nom": "Lait demi-écrémé, UHT"
+   }
+  ]
+ },
+ {
+  "nom": "Whey",
+  "mots": [
+   "whey",
+   "proteine en poudre"
+  ],
+  "kcal100g": 390,
+  "proteines100g": 78,
+  "portionG": 30,
+  "compteALaPiece": true,
+  "source": "valeur moyenne, absent de Ciqual"
+ },
+ {
+  "nom": "Banane",
+  "mots": [
+   "banane"
+  ],
+  "kcal100g": 87.6,
+  "proteines100g": 1.06,
+  "portionG": 120,
+  "compteALaPiece": true,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "13005",
+    "nom": "Banane, chair sans peau, crue"
+   }
+  ]
+ },
+ {
+  "nom": "Pomme",
+  "mots": [
+   "pomme"
+  ],
+  "kcal100g": 54,
+  "proteines100g": 0.25,
+  "portionG": 150,
+  "compteALaPiece": true,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "13039",
+    "nom": "Pomme, chair et peau, crue"
+   }
+  ]
+ },
+ {
+  "nom": "Orange",
+  "mots": [
+   "orange"
+  ],
+  "kcal100g": 42,
+  "proteines100g": 0.75,
+  "portionG": 150,
+  "compteALaPiece": true,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "13034",
+    "nom": "Orange, chair sans peau, sans pépins, crue"
+   }
+  ]
+ },
+ {
+  "nom": "Fruits rouges",
+  "mots": [
+   "fruit rouge"
+  ],
+  "kcal100g": 46.9,
+  "proteines100g": 0.9,
+  "portionG": 125,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "13014",
+    "nom": "Fraise, crue"
+   },
+   {
+    "code": "13015",
+    "nom": "Framboise, crue"
+   },
+   {
+    "code": "13028",
+    "nom": "Myrtille, crue"
+   }
+  ]
+ },
+ {
+  "nom": "Fraises",
+  "mots": [
+   "fraise"
+  ],
+  "kcal100g": 35.1,
+  "proteines100g": 0.63,
+  "portionG": 125,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "13014",
+    "nom": "Fraise, crue"
+   }
+  ]
+ },
+ {
+  "nom": "Framboises",
+  "mots": [
+   "framboise"
+  ],
+  "kcal100g": 47.9,
+  "proteines100g": 1.19,
+  "portionG": 125,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "13015",
+    "nom": "Framboise, crue"
+   }
+  ]
+ },
+ {
+  "nom": "Myrtilles",
+  "mots": [
+   "myrtille"
+  ],
+  "kcal100g": 57.7,
+  "proteines100g": 0.87,
+  "portionG": 125,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "13028",
+    "nom": "Myrtille, crue"
+   }
+  ]
+ },
+ {
+  "nom": "Avocat",
+  "mots": [
+   "avocat"
+  ],
+  "kcal100g": 203,
+  "proteines100g": 1.56,
+  "portionG": 140,
+  "compteALaPiece": true,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "13004",
+    "nom": "Avocat, chair sans peau, sans noyau, cru"
+   }
+  ]
+ },
+ {
+  "nom": "Brocoli",
+  "mots": [
+   "brocoli"
+  ],
+  "kcal100g": 31.9,
+  "proteines100g": 2.9,
+  "portionG": 150,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "20057",
+    "nom": "Brocoli, cru"
+   }
+  ]
+ },
+ {
+  "nom": "Haricots verts",
+  "mots": [
+   "haricot vert"
+  ],
+  "kcal100g": 31.9,
+  "proteines100g": 1.83,
+  "portionG": 150,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "20061",
+    "nom": "Haricot vert, cru"
+   }
+  ]
+ },
+ {
+  "nom": "Haricots rouges",
+  "mots": [
+   "haricot rouge"
+  ],
+  "kcal100g": 116,
+  "proteines100g": 9.63,
+  "portionG": 120,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "20503",
+    "nom": "Haricot rouge, bouilli/cuit à l'eau"
+   }
+  ]
+ },
+ {
+  "nom": "Courgette",
+  "mots": [
+   "courgette"
+  ],
+  "kcal100g": 16.7,
+  "proteines100g": 1.21,
+  "portionG": 150,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "20020",
+    "nom": "Courgette, chair et peau, crue"
+   }
+  ]
+ },
+ {
+  "nom": "Carottes",
+  "mots": [
+   "carotte"
+  ],
+  "kcal100g": 30.2,
+  "proteines100g": 0.78,
+  "portionG": 100,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "20009",
+    "nom": "Carotte, crue"
+   }
+  ]
+ },
+ {
+  "nom": "Tomate",
+  "mots": [
+   "tomate"
+  ],
+  "kcal100g": 19.2,
+  "proteines100g": 0.6,
+  "portionG": 120,
+  "compteALaPiece": true,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "20385",
+    "nom": "Tomate sans précision, crue (aliment moyen)"
+   }
+  ]
+ },
+ {
+  "nom": "Salade verte",
+  "mots": [
+   "salade"
+  ],
+  "kcal100g": 13.5,
+  "proteines100g": 1.01,
+  "portionG": 50,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "25604",
+    "nom": "Salade verte, crue, sans assaisonnement"
+   }
+  ]
+ },
+ {
+  "nom": "Huile d’olive",
+  "mots": [
+   "huile d olive",
+   "huile"
+  ],
+  "kcal100g": 899,
+  "proteines100g": 0.25,
+  "portionG": 10,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "17270",
+    "nom": "Huile d'olive vierge extra"
+   }
+  ]
+ },
+ {
+  "nom": "Beurre",
+  "mots": [
+   "beurre"
+  ],
+  "kcal100g": 753,
+  "proteines100g": 0.64,
+  "portionG": 10,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "16400",
+    "nom": "Beurre à 80% MG minimum, doux"
+   }
+  ]
+ },
+ {
+  "nom": "Beurre de cacahuète",
+  "mots": [
+   "beurre de cacahuete"
+  ],
+  "kcal100g": 643,
+  "proteines100g": 22.2,
+  "portionG": 20,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "15202",
+    "nom": "Beurre de cacahuète ou pâte d'arachide"
+   }
+  ]
+ },
+ {
+  "nom": "Amandes",
+  "mots": [
+   "amande"
+  ],
+  "kcal100g": 615,
+  "proteines100g": 18.8,
+  "portionG": 30,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "15000",
+    "nom": "Amande, avec peau, sans sel ajouté"
+   }
+  ]
+ },
+ {
+  "nom": "Sauce tomate",
+  "mots": [
+   "sauce tomate"
+  ],
+  "kcal100g": 78.8,
+  "proteines100g": 1.52,
+  "portionG": 100,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "11107",
+    "nom": "Sauce tomate aux oignons, préemballée"
+   }
+  ]
+ },
+ {
+  "nom": "Crème fraîche",
+  "mots": [
+   "creme fraiche",
+   "creme"
+  ],
+  "kcal100g": 285,
+  "proteines100g": 2.32,
+  "portionG": 30,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "19410",
+    "nom": "Crème 30% MG, épaisse, rayon frais"
+   }
+  ]
+ },
+ {
+  "nom": "Chocolat noir",
+  "mots": [
+   "chocolat noir",
+   "chocolat"
+  ],
+  "kcal100g": 591,
+  "proteines100g": 10.4,
+  "portionG": 20,
+  "compteALaPiece": false,
+  "source": "Ciqual 2025",
+  "ciqual": [
+   {
+    "code": "31074",
+    "nom": "Chocolat noir 70 % de cacao environ, de dégustation, tablette"
+   }
+  ]
+ }
+]

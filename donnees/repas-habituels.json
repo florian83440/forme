@@ -1,0 +1,407 @@
+[
+ {
+  "repas": "Petit-déjeuner",
+  "habituels": [
+   {
+    "nom": "Avoine, lait et banane",
+    "kcal": 420,
+    "proteines": 15,
+    "composition": [
+     {
+      "code": "32140",
+      "nom": "Flocons d'avoine",
+      "grammes": 60
+     },
+     {
+      "code": "19041",
+      "nom": "Lait demi-écrémé, UHT",
+      "grammes": 200
+     },
+     {
+      "code": "13005",
+      "nom": "Banane, chair sans peau, crue",
+      "grammes": 120
+     }
+    ]
+   },
+   {
+    "nom": "Œufs brouillés, pain complet",
+    "kcal": 340,
+    "proteines": 19,
+    "composition": [
+     {
+      "code": "22502",
+      "nom": "Oeuf brouillé, avec matière grasse",
+      "grammes": 120
+     },
+     {
+      "code": "7110",
+      "nom": "Pain complet ou intégral (à la farine T150)",
+      "grammes": 60
+     }
+    ]
+   },
+   {
+    "nom": "Skyr et granola",
+    "kcal": 345,
+    "proteines": 25,
+    "composition": [
+     {
+      "code": null,
+      "nom": "Skyr (valeur moyenne)",
+      "grammes": 200
+     },
+     {
+      "code": "32145",
+      "nom": "Muesli croustillant aux fruits à coque et/ou graines uniquement, non enrichi en vitamines et minéraux",
+      "grammes": 50
+     }
+    ]
+   },
+   {
+    "nom": "Café au lait",
+    "kcal": 55,
+    "proteines": 3,
+    "composition": [
+     {
+      "code": "18151",
+      "nom": "Café au lait, café crème ou cappuccino, instantané ou non, sans sucres ajoutés, prêt à boire",
+      "grammes": 250
+     }
+    ]
+   }
+  ],
+  "estimations": [
+   {
+    "taille": "Léger",
+    "kcal": 350,
+    "proteines": 12
+   },
+   {
+    "taille": "Normal",
+    "kcal": 500,
+    "proteines": 20
+   },
+   {
+    "taille": "Copieux",
+    "kcal": 750,
+    "proteines": 28
+   }
+  ]
+ },
+ {
+  "repas": "Déjeuner",
+  "habituels": [
+   {
+    "nom": "Poulet, riz et brocoli",
+    "kcal": 585,
+    "proteines": 45,
+    "composition": [
+     {
+      "code": "36017",
+      "nom": "Poulet, filet sans peau cru",
+      "grammes": 150
+     },
+     {
+      "code": "9100",
+      "nom": "Riz blanc, cru",
+      "grammes": 80
+     },
+     {
+      "code": "20057",
+      "nom": "Brocoli, cru",
+      "grammes": 150
+     },
+     {
+      "code": "17270",
+      "nom": "Huile d'olive vierge extra",
+      "grammes": 10
+     }
+    ]
+   },
+   {
+    "nom": "Wrap thon et crudités",
+    "kcal": 485,
+    "proteines": 36,
+    "composition": [
+     {
+      "code": "7815",
+      "nom": "Tortilla souple (à garnir), à base de blé",
+      "grammes": 100
+     },
+     {
+      "code": "26039",
+      "nom": "Thon, au naturel, appertisé, égoutté",
+      "grammes": 100
+     },
+     {
+      "code": "25616",
+      "nom": "Crudité, sans assaisonnement (aliment moyen)",
+      "grammes": 80
+     }
+    ]
+   },
+   {
+    "nom": "Salade de lentilles et feta",
+    "kcal": 500,
+    "proteines": 28,
+    "composition": [
+     {
+      "code": "20360",
+      "nom": "Lentille, bouillie/cuite à l'eau (aliment moyen)",
+      "grammes": 200
+     },
+     {
+      "code": "12066",
+      "nom": "Feta, au lait de brebis 70% minimum et lait de chèvre 30% maximum",
+      "grammes": 50
+     },
+     {
+      "code": "20385",
+      "nom": "Tomate sans précision, crue (aliment moyen)",
+      "grammes": 100
+     },
+     {
+      "code": "17270",
+      "nom": "Huile d'olive vierge extra",
+      "grammes": 10
+     }
+    ]
+   },
+   {
+    "nom": "Pomme",
+    "kcal": 80,
+    "proteines": 0,
+    "composition": [
+     {
+      "code": "13039",
+      "nom": "Pomme, chair et peau, crue",
+      "grammes": 150
+     }
+    ]
+   }
+  ],
+  "estimations": [
+   {
+    "taille": "Léger",
+    "kcal": 400,
+    "proteines": 20
+   },
+   {
+    "taille": "Normal",
+    "kcal": 650,
+    "proteines": 32
+   },
+   {
+    "taille": "Copieux",
+    "kcal": 950,
+    "proteines": 45
+   }
+  ]
+ },
+ {
+  "repas": "Collation",
+  "habituels": [
+   {
+    "nom": "Skyr et fruits rouges",
+    "kcal": 165,
+    "proteines": 21,
+    "composition": [
+     {
+      "code": null,
+      "nom": "Skyr (valeur moyenne)",
+      "grammes": 200
+     },
+     {
+      "code": "13014",
+      "nom": "Fraise, crue",
+      "grammes": 34
+     },
+     {
+      "code": "13015",
+      "nom": "Framboise, crue",
+      "grammes": 33
+     },
+     {
+      "code": "13028",
+      "nom": "Myrtille, crue",
+      "grammes": 33
+     }
+    ]
+   },
+   {
+    "nom": "Shaker de whey",
+    "kcal": 115,
+    "proteines": 23,
+    "composition": [
+     {
+      "code": null,
+      "nom": "Whey (valeur moyenne)",
+      "grammes": 30
+     }
+    ]
+   },
+   {
+    "nom": "Banane",
+    "kcal": 105,
+    "proteines": 1,
+    "composition": [
+     {
+      "code": "13005",
+      "nom": "Banane, chair sans peau, crue",
+      "grammes": 120
+     }
+    ]
+   },
+   {
+    "nom": "Amandes, une poignée",
+    "kcal": 185,
+    "proteines": 6,
+    "composition": [
+     {
+      "code": "15000",
+      "nom": "Amande, avec peau, sans sel ajouté",
+      "grammes": 30
+     }
+    ]
+   }
+  ],
+  "estimations": [
+   {
+    "taille": "Léger",
+    "kcal": 100,
+    "proteines": 4
+   },
+   {
+    "taille": "Normal",
+    "kcal": 200,
+    "proteines": 10
+   },
+   {
+    "taille": "Copieux",
+    "kcal": 350,
+    "proteines": 16
+   }
+  ]
+ },
+ {
+  "repas": "Dîner",
+  "habituels": [
+   {
+    "nom": "Saumon et patates douces",
+    "kcal": 540,
+    "proteines": 31,
+    "composition": [
+     {
+      "code": "26036",
+      "nom": "Saumon, élevage, cru",
+      "grammes": 130
+     },
+     {
+      "code": "4102",
+      "nom": "Patate douce, cuite",
+      "grammes": 250
+     },
+     {
+      "code": "17270",
+      "nom": "Huile d'olive vierge extra",
+      "grammes": 10
+     }
+    ]
+   },
+   {
+    "nom": "Omelette, salade et pain",
+    "kcal": 535,
+    "proteines": 26,
+    "composition": [
+     {
+      "code": "22500",
+      "nom": "Omelette nature, faite maison",
+      "grammes": 145
+     },
+     {
+      "code": "25604",
+      "nom": "Salade verte, crue, sans assaisonnement",
+      "grammes": 50
+     },
+     {
+      "code": "11110",
+      "nom": "Sauce vinaigrette (50 à 75% d'huile), préemballée",
+      "grammes": 15
+     },
+     {
+      "code": "7001",
+      "nom": "Pain blanc (par ex. : baguette, boule…)",
+      "grammes": 60
+     }
+    ]
+   },
+   {
+    "nom": "Pâtes bolognaise",
+    "kcal": 650,
+    "proteines": 40,
+    "composition": [
+     {
+      "code": "9810",
+      "nom": "Pâtes sèches, standard, crues",
+      "grammes": 100
+     },
+     {
+      "code": "6250",
+      "nom": "Boeuf, steak haché 5% MG cru",
+      "grammes": 100
+     },
+     {
+      "code": "11107",
+      "nom": "Sauce tomate aux oignons, préemballée",
+      "grammes": 120
+     },
+     {
+      "code": "12120",
+      "nom": "Parmesan",
+      "grammes": 15
+     }
+    ]
+   },
+   {
+    "nom": "Soupe et tartine de chèvre",
+    "kcal": 405,
+    "proteines": 16,
+    "composition": [
+     {
+      "code": "25903",
+      "nom": "Soupe aux légumes variés, préemballée à réchauffer",
+      "grammes": 300
+     },
+     {
+      "code": "7001",
+      "nom": "Pain blanc (par ex. : baguette, boule…)",
+      "grammes": 60
+     },
+     {
+      "code": "12803",
+      "nom": "Fromage de chèvre lactique affiné, type palet, crottin ou bûchette",
+      "grammes": 40
+     }
+    ]
+   }
+  ],
+  "estimations": [
+   {
+    "taille": "Léger",
+    "kcal": 400,
+    "proteines": 20
+   },
+   {
+    "taille": "Normal",
+    "kcal": 650,
+    "proteines": 32
+   },
+   {
+    "taille": "Copieux",
+    "kcal": 950,
+    "proteines": 45
+   }
+  ]
+ }
+]
