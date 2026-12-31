@@ -7,7 +7,7 @@ App personnelle pour téléphone et ordinateur, en français, pour une seule per
 1. `docs/01-produit.md` : pour qui, pourquoi, priorités
 2. `docs/02-ecrans.md` : chaque écran, avec son image dans `images/`
 3. `docs/03-donnees-et-calculs.md` : données à enregistrer et formules exactes
-4. `docs/charte/charte.md` et `docs/charte/tokens.json` : charte Granit
+4. `docs/charte/charte.md` et `docs/charte/tokens.json` : charte Granit, version 2 (elle passe avant la maquette et les images pour le rendu)
 5. `docs/04-technique.md` : stack proposée et ordre de construction
 6. `docs/05-a-decider.md` : ce qui n'est pas tranché, à demander
 

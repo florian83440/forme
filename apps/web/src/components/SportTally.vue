@@ -41,11 +41,11 @@ ul {
 }
 .marks > span {
   flex: 1 1 0;
-  height: 10px;
-  border-radius: 5px;
+  height: 6px;
+  border-radius: var(--rayon-jauge);
   background: var(--sport-profond);
 }
 .marks > .done {
-  background: var(--blanc);
+  background: var(--sport-vif);
 }
 </style>

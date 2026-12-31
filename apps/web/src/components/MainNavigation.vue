@@ -59,7 +59,7 @@ a {
   font-weight: 500;
 }
 a[aria-current] {
-  font-weight: 700;
+  font-weight: 600;
 }
 .bottom {
   flex: none;
@@ -84,7 +84,7 @@ a[aria-current] {
   flex: none;
   width: 212px;
   padding: 26px 14px 18px;
-  background: var(--vif-navigation);
+  border-right: 1px solid var(--ligne);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -92,13 +92,17 @@ a[aria-current] {
 .side a {
   min-height: 48px;
   padding: 0 12px;
-  border-radius: 24px;
+  border-radius: var(--rayon-bouton);
   gap: 12px;
 }
 .side a[aria-current] {
-  background: var(--sport);
+  background: var(--fond-doux);
+}
+a[aria-current] :deep(svg) {
+  color: var(--sport-accent);
 }
 .brand {
+  letter-spacing: -0.03em;
   padding: 0 12px 22px;
   font-weight: 600;
   font-size: 22px;

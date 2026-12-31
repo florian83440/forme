@@ -138,11 +138,13 @@ header {
   color: var(--sport-texte);
 }
 .score {
-  font-size: 60px;
+  font-size: 56px;
+  letter-spacing: -0.05em;
   font-weight: 600;
   line-height: 0.95;
 }
 .score span {
+  letter-spacing: -0.02em;
   font-size: 28px;
 }
 .results {
@@ -176,7 +178,7 @@ header {
 }
 .switch[aria-checked='true'] > span {
   justify-content: flex-end;
-  background: var(--charbon);
+  background: var(--nutrition-accent);
 }
 @media (min-width: 1180px) {
   header,

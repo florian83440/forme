@@ -100,7 +100,7 @@ onBeforeUnmount(clearEntryMessage)
         <div v-for="tile in tiles" :key="tile.label" class="tile" :class="tile.look">
           <h2>{{ tile.label }}</h2>
           <strong>{{ tile.value }}</strong>
-          <ProgressBar :percent="tile.percent" color="var(--jauge)" track="var(--blanc)" />
+          <ProgressBar :percent="tile.percent" color="var(--jauge)" />
           <span>{{ tile.detail }}</span>
         </div>
       </div>
@@ -156,7 +156,7 @@ ul {
 }
 li {
   min-height: 44px;
-  border-bottom: 1px solid var(--nutrition-ombre);
+  border-bottom: 1px solid var(--contour);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -207,7 +207,7 @@ li strong {
   background: var(--charbon);
   color: var(--blanc);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .message {
   max-width: 480px;
@@ -220,43 +220,48 @@ li strong {
   gap: 16px;
 }
 .tiles {
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-carte);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
 }
 .tile {
-  padding: 12px 14px 11px;
-  border-radius: var(--rayon-champ);
+  min-width: 0;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   font-size: 14px;
 }
+.tile + .tile {
+  border-left: 1px solid var(--ligne);
+}
 .tile h2 {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 400;
+  letter-spacing: 0;
+}
+.tile h2,
+.tile > span:last-child {
+  color: var(--texte-doux);
 }
 .tile strong {
   font-size: 25px;
   font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.035em;
   white-space: nowrap;
 }
-.energy {
+.energy,
+.deficit {
   --jauge: var(--jauge-energie);
-  background: var(--vif-soleil-pale);
 }
 .protein {
   --jauge: var(--jauge-proteines);
-  background: var(--vif-orange-pale);
 }
 .weight {
-  --jauge: var(--vif-bleu);
-  background: var(--vif-bleu-pale);
-}
-.deficit {
-  --jauge: var(--vif-vert);
-  background: var(--vif-vert-pale);
+  --jauge: var(--jauge-poids);
 }
 .actions {
   display: grid;
@@ -265,7 +270,6 @@ li strong {
 }
 .slip {
   border-radius: var(--rayon-carte);
-  background: var(--vif-orange-pale);
 }
 .charts {
   display: grid;
@@ -278,7 +282,7 @@ li strong {
 .more {
   flex: none;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   text-underline-offset: 3px;
 }
 </style>

@@ -298,9 +298,9 @@ async function save() {
                 r="15.5"
                 fill="var(--blanc)"
                 stroke="var(--charbon)"
-                stroke-width="2"
+                stroke-width="1.5"
               />
-              <circle cx="17" cy="17" :r="ESTIMATE_RADII[index]" fill="var(--nutrition-ombre)" />
+              <circle cx="17" cy="17" :r="ESTIMATE_RADII[index]" fill="var(--nutrition-accent)" />
             </svg>
             {{ estimate.label }}
             <span class="small">≈ {{ formatKcal(estimate.kcal) }}</span>
@@ -343,14 +343,15 @@ textarea {
   flex: none;
   width: 36px;
   height: 36px;
-  border: 2px solid var(--contour-fort);
+  border: var(--trait) solid var(--contour-fort);
   border-radius: 50%;
   display: grid;
   place-items: center;
 }
 .dot.chosen {
-  border-color: var(--charbon);
-  background: var(--nutrition);
+  border-color: var(--nutrition-accent);
+  background: var(--nutrition-accent);
+  color: var(--blanc);
 }
 .estimate {
   min-height: 92px;

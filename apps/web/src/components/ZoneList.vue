@@ -35,6 +35,6 @@ button {
   font-weight: 500;
 }
 button[aria-pressed='true'] {
-  font-weight: 700;
+  font-weight: 600;
 }
 </style>

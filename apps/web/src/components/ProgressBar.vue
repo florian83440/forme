@@ -12,7 +12,7 @@ defineProps<{ percent: number; color: string; track?: string }>()
 .track,
 .track > span {
   display: block;
-  height: 8px;
+  height: 6px;
   border-radius: var(--rayon-jauge);
 }
 .track {

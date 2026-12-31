@@ -41,7 +41,7 @@ li {
   font-weight: 500;
 }
 .current {
-  font-weight: 700;
+  font-weight: 600;
 }
 .total {
   height: 20px;

@@ -48,7 +48,7 @@ function submitCode() {
       <path
         d="M4 40V20A16 16 0 0 1 20 4h20M230 4h20a16 16 0 0 1 16 16v20M266 150v20a16 16 0 0 1-16 16h-20M40 186H20a16 16 0 0 1-16-16v-20"
         fill="none"
-        stroke="var(--ocre)"
+        stroke="var(--sport-vif)"
         stroke-width="5"
         stroke-linecap="round"
       />

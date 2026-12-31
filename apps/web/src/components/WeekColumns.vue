@@ -96,39 +96,35 @@ const state = (session: SavedSession) => [
 </template>
 
 <style scoped>
-/* Une couleur par sport : pleine si la séance est faite, pâle si elle est prévue. */
+/* Une couleur par sport : un point si la séance est prévue, une teinte et une coche si elle est faite. */
 .gym {
-  --plein: var(--vif-orange);
-  --pale: var(--vif-orange-pale);
-  --texte-plein: var(--charbon);
+  --plein: var(--orange-fonce);
+  --pale: var(--orange-pale);
 }
 .combat {
-  --plein: var(--vif-prune);
-  --pale: var(--vif-prune-pale);
-  --texte-plein: var(--blanc);
+  --plein: var(--violet);
+  --pale: var(--violet-pale);
 }
 .run {
-  --plein: var(--vif-bleu);
-  --pale: var(--vif-bleu-pale);
-  --texte-plein: var(--blanc);
+  --plein: var(--bleu);
+  --pale: var(--bleu-pale);
 }
 .ride {
-  --plein: var(--vif-vert);
-  --pale: var(--vif-vert-pale);
-  --texte-plein: var(--blanc);
+  --plein: var(--sapin);
+  --pale: var(--vert-pale);
 }
 .day {
   min-width: 0;
   min-height: 252px;
   padding: 12px 6px 6px;
   border-radius: var(--rayon-champ);
-  background: var(--vif-navigation);
+  border: 1px solid var(--ligne);
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 .day.today {
-  background: var(--vif-soleil-pale);
+  border-color: var(--charbon);
 }
 .day > p {
   padding: 0 6px;
@@ -144,7 +140,6 @@ const state = (session: SavedSession) => [
 .compact .day {
   min-height: 0;
   padding: 8px 6px;
-  border-radius: 16px;
   gap: 6px;
 }
 .compact .day > p {
@@ -153,9 +148,8 @@ const state = (session: SavedSession) => [
 }
 .session,
 .tag {
-  border: 2px solid var(--pale);
-  background: var(--pale);
-  color: var(--charbon);
+  border: 1px solid var(--contour);
+  border-radius: var(--rayon-champ);
 }
 .session.now,
 .tag.now {
@@ -163,19 +157,26 @@ const state = (session: SavedSession) => [
 }
 .session.done,
 .tag.done {
-  border-color: var(--plein);
+  border-color: var(--pale);
+  background: var(--pale);
+}
+.edit > strong::before,
+.tag::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
   background: var(--plein);
-  color: var(--texte-plein);
 }
 .tag {
   padding: 5px 7px;
-  border-radius: 10px;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
 }
 .session {
-  border-radius: 16px;
   display: flex;
   flex-direction: column;
 }
@@ -199,19 +200,19 @@ const state = (session: SavedSession) => [
   height: 26px;
   margin-top: auto;
   border-radius: 50%;
-  background: var(--blanc);
-  color: var(--charbon);
+  background: var(--plein);
+  color: var(--blanc);
   display: grid;
   place-items: center;
 }
 .log {
   min-height: 44px;
   margin: 0 4px 4px;
-  border-radius: 22px;
-  background: var(--plein);
-  color: var(--texte-plein);
+  border-radius: var(--rayon-champ);
+  background: var(--charbon);
+  color: var(--blanc);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .add {
   min-height: 44px;

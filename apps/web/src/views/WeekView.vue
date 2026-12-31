@@ -62,7 +62,7 @@ header strong {
 }
 .more {
   flex: none;
-  font-weight: 700;
+  font-weight: 600;
   text-underline-offset: 3px;
 }
 </style>

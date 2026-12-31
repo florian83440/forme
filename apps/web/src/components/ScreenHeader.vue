@@ -47,6 +47,7 @@ header {
 h1,
 h2 {
   font-size: 28px;
+  letter-spacing: -0.03em;
   line-height: 1;
   overflow-wrap: anywhere;
 }

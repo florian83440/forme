@@ -142,7 +142,7 @@ li.wide {
 .record {
   padding: 6px 14px;
   border-radius: var(--rayon-bouton);
-  background: var(--ocre);
+  background: var(--sport-vif);
 }
 .chart {
   position: relative;

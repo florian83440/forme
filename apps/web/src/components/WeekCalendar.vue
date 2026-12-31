@@ -100,7 +100,7 @@ const weeks = computed(() =>
   font-weight: 500;
 }
 .label.current {
-  font-weight: 700;
+  font-weight: 600;
 }
 button {
   min-height: 44px;
@@ -113,7 +113,7 @@ button {
 .circle {
   width: 22px;
   height: 22px;
-  border: 2px solid var(--contour-fort);
+  border: var(--trait) solid var(--contour-fort);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -125,13 +125,14 @@ button {
   border-color: var(--ligne);
 }
 .circle.counted {
-  border-color: var(--nutrition);
-  background: var(--nutrition);
+  border-color: var(--nutrition-accent);
+  background: var(--nutrition-accent);
+  color: var(--blanc);
 }
 .bar {
   width: 22px;
-  height: 5px;
-  border-radius: 3px;
+  height: 3px;
+  border-radius: 2px;
 }
 .bar.sport {
   background: var(--sport-accent);

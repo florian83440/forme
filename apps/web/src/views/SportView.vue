@@ -158,7 +158,7 @@ li {
 }
 .edit strong {
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .done {
   flex: none;
@@ -175,9 +175,9 @@ li {
   min-height: 46px;
   padding: 0 18px;
   border-radius: var(--rayon-bouton);
-  background: var(--sport);
-  color: var(--sport-texte);
-  font-weight: 700;
+  background: var(--sport-vif);
+  color: var(--charbon);
+  font-weight: 600;
 }
 .main {
   margin-top: 16px;

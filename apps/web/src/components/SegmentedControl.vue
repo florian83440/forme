@@ -34,12 +34,12 @@ const selected = defineModel<Value>({ required: true })
 button {
   min-height: 44px;
   padding: 0 4px;
-  border-radius: var(--rayon-bouton);
+  border-radius: 9px;
   font-weight: 500;
 }
 button[aria-pressed='true'] {
   background: var(--blanc);
-  font-weight: 700;
+  font-weight: 600;
 }
 .sport {
   flex: none;
@@ -48,7 +48,7 @@ button[aria-pressed='true'] {
 }
 .sport button {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sport button[aria-pressed='true'] {
   background: var(--sport);
@@ -58,7 +58,7 @@ button[aria-pressed='true'] {
   background: var(--sport-profond);
 }
 .on-sport button {
-  font-weight: 700;
+  font-weight: 600;
 }
 .on-sport button[aria-pressed='true'] {
   color: var(--charbon);

@@ -169,7 +169,7 @@ section {
 }
 .set {
   min-height: 54px;
-  border: 2px solid var(--contour-fort);
+  border: var(--trait) solid var(--contour-fort);
   border-radius: var(--rayon-champ);
   font-size: 14px;
   font-weight: 600;
@@ -185,8 +185,8 @@ section {
   font-weight: 500;
 }
 .set.current {
-  border-color: var(--ocre);
-  background: var(--ocre);
+  border-color: var(--sport-vif);
+  background: var(--sport-vif);
 }
 .set[aria-pressed='true'] {
   border-color: var(--sport);
@@ -196,14 +196,14 @@ section {
 .add {
   border-style: dashed;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .detail {
   order: 1;
   flex: 1 1 100%;
   padding: 14px 16px 16px;
   border-radius: var(--rayon-carte);
-  background: var(--sport-accent);
+  background: var(--sport);
   color: var(--blanc);
   display: flex;
   flex-direction: column;

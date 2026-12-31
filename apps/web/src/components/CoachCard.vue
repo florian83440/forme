@@ -31,8 +31,8 @@ button {
   min-height: 48px;
   padding: 0 18px;
   border-radius: var(--rayon-bouton);
-  background: var(--blanc);
+  background: var(--sport-vif);
   color: var(--charbon);
-  font-weight: 700;
+  font-weight: 600;
 }
 </style>

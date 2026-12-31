@@ -20,7 +20,7 @@ defineEmits<{ less: []; more: [] }>()
 button {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--rayon-bouton);
   background: var(--fond-doux);
   font-size: 22px;
   line-height: 1;
@@ -33,7 +33,7 @@ span {
   min-width: 62px;
   padding: 0 2px;
   text-align: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
   white-space: nowrap;
 }

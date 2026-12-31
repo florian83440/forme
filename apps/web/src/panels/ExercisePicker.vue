@@ -113,7 +113,7 @@ async function add(name: string, zone: ZoneId | null) {
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--rayon-champ);
   background: var(--fond-doux);
   display: grid;
   place-items: center;

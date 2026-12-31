@@ -123,7 +123,7 @@ onBeforeUnmount(clearEntryMessage)
   top: max(18px, env(safe-area-inset-top));
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--rayon-bouton);
   background: var(--blanc);
   display: grid;
   place-items: center;
@@ -184,7 +184,7 @@ li {
   background: var(--charbon);
   color: var(--blanc);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 .below {

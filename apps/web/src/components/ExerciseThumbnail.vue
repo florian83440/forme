@@ -22,7 +22,7 @@ const drawing = computed(() => findInLibrary(props.name)?.endDrawing)
   height: 60px;
   padding: 3px;
   border-radius: var(--rayon-champ);
-  background: var(--sport-accent);
+  background: var(--sport);
   color: var(--blanc);
   display: grid;
   place-items: center;

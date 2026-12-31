@@ -176,7 +176,6 @@ async function finish(effort: number) {
 header {
   flex: none;
   padding: max(26px, env(safe-area-inset-top)) var(--marge) 24px;
-  border-radius: 0 0 var(--rayon-aplat) var(--rayon-aplat);
   background: var(--sport);
   color: var(--sport-texte);
   display: flex;
@@ -196,15 +195,15 @@ header {
 }
 .track,
 .track > div {
-  height: 10px;
-  border-radius: 5px;
+  height: 6px;
+  border-radius: var(--rayon-jauge);
 }
 .track {
   background: var(--sport-profond);
   overflow: hidden;
 }
 .track > div {
-  background: var(--blanc);
+  background: var(--sport-vif);
   transition: width 0.3s;
 }
 .exercises {
@@ -229,7 +228,6 @@ header {
   header {
     padding-left: 32px;
     padding-right: 32px;
-    border-radius: 0;
   }
   .exercises {
     padding: 8px 32px 16px;

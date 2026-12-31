@@ -26,7 +26,7 @@ async function undo() {
 }
 p {
   font-weight: 600;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.15;
   text-wrap: balance;
 }

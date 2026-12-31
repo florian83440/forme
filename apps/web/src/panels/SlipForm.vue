@@ -160,15 +160,16 @@ async function save() {
   color: var(--charbon);
 }
 .bar {
-  height: 14px;
-  border-radius: 7px;
+  height: 8px;
+  border-radius: var(--rayon-jauge);
   transition: width 0.4s;
 }
 .planned {
   background: var(--charbon);
 }
 .track {
-  background: var(--nutrition);
+  background: var(--contour);
+  border-radius: var(--rayon-jauge);
 }
 .effect {
   background: var(--effet-ecart);
