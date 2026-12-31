@@ -124,7 +124,7 @@ const state = (session: SavedSession) => [
   gap: 8px;
 }
 .day.today {
-  border-color: var(--charbon);
+  border-color: var(--sport-accent);
 }
 .day > p {
   padding: 0 6px;
@@ -209,8 +209,8 @@ const state = (session: SavedSession) => [
   min-height: 44px;
   margin: 0 4px 4px;
   border-radius: var(--rayon-champ);
-  background: var(--charbon);
-  color: var(--blanc);
+  background: var(--action);
+  color: var(--action-texte);
   font-size: 14px;
   font-weight: 600;
 }

@@ -1,8 +1,7 @@
 :root {
-  --pierre: #f1f3ee;
-  --pierre-ombre: #8b938b;
-  --charbon: #141a17;
-  --charbon-moyen: #39423d;
+  --pierre-ombre: #a07f6b;
+  --charbon: #1f1511;
+  --charbon-moyen: #4a3931;
   --sapin: #2b7a51;
   --orange: #f47a32;
   --orange-fonce: #c04a0b;
@@ -16,10 +15,10 @@
   --bleu-pale: #e6f0f7;
   --vert-pale: #e5f2ea;
   --blanc: #ffffff;
-  --texte-doux: #59615c;
-  --piste: #e9ece6;
-  --ligne: #e1e5de;
-  --contour: #cdd3ca;
+  --texte-doux: #6b584c;
+  --piste: #fbecdf;
+  --ligne: #f3dfd0;
+  --contour: #e3c7b3;
   --repas-matin: #dfa43a;
   --repas-midi: #2b7a51;
   --repas-collation: #b23a5b;

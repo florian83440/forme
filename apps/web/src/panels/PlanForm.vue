@@ -144,8 +144,8 @@ const open = (slot: number) =>
   line-height: 1;
 }
 .day[aria-pressed='true'] {
-  background: var(--charbon);
-  color: var(--blanc);
+  background: var(--action);
+  color: var(--action-texte);
 }
 .filling {
   width: 28px;
@@ -158,13 +158,13 @@ const open = (slot: number) =>
 .filling > span {
   display: block;
   height: 4px;
-  background: var(--charbon);
+  background: var(--sport-accent);
 }
 .day[aria-pressed='true'] .filling {
-  background: var(--texte-doux);
+  background: var(--orange-doux);
 }
 .day[aria-pressed='true'] .filling > span {
-  background: var(--blanc);
+  background: var(--action-texte);
 }
 .list-row {
   min-height: 74px;

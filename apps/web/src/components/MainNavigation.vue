@@ -96,9 +96,10 @@ a[aria-current] {
   gap: 12px;
 }
 .side a[aria-current] {
-  background: var(--fond-doux);
+  background: var(--action);
+  color: var(--action-texte);
 }
-a[aria-current] :deep(svg) {
+.bottom a[aria-current] :deep(svg) {
   color: var(--sport-accent);
 }
 .brand {

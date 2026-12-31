@@ -82,7 +82,7 @@ const title = computed(() => {
   font-weight: 600;
 }
 .slot[aria-pressed='true'] {
-  background: var(--charbon);
-  color: var(--blanc);
+  background: var(--action);
+  color: var(--action-texte);
 }
 </style>

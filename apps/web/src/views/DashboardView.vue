@@ -72,7 +72,7 @@ onBeforeUnmount(clearEntryMessage)
 
 <template>
   <div class="scroll">
-    <section class="top">
+    <section class="top on-orange">
       <MealPlate class="plate" :filled="todayMeals.map((meal) => meal.isLogged)" />
       <p class="date">{{ upperFirst(formatLongDate(today)) }}</p>
       <h1 class="page-title">Salut {{ accountName }}</h1>
@@ -137,7 +137,6 @@ onBeforeUnmount(clearEntryMessage)
   position: relative;
   overflow: hidden;
   padding: 22px 32px 8px;
-  background: var(--nutrition);
 }
 .plate {
   position: absolute;
@@ -204,8 +203,8 @@ li strong {
   min-height: 36px;
   padding: 0 18px;
   border-radius: var(--rayon-bouton);
-  background: var(--charbon);
-  color: var(--blanc);
+  background: var(--action);
+  color: var(--action-texte);
   font-size: 15px;
   font-weight: 600;
 }

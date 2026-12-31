@@ -8,7 +8,7 @@ defineEmits<{ back: [] }>()
 </script>
 
 <template>
-  <header :class="[tone, { 'with-back': hasBack }]">
+  <header :class="[tone === 'sport' ? 'sport' : 'on-orange', { 'with-back': hasBack }]">
     <div class="line">
       <button v-if="hasBack" class="back" type="button" aria-label="Retour" @click="$emit('back')">
         <AppIcon name="back" :stroke="2.6" />
@@ -31,9 +31,6 @@ header {
 .with-back {
   padding-top: max(18px, env(safe-area-inset-top));
   padding-left: 12px;
-}
-.nutrition {
-  background: var(--nutrition);
 }
 .sport {
   background: var(--sport);

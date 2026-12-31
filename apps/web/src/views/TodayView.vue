@@ -35,7 +35,7 @@ onBeforeUnmount(clearEntryMessage)
 
 <template>
   <div class="scroll">
-    <section class="top">
+    <section class="top on-orange">
       <div>
         <p class="date">{{ upperFirst(formatLongDate(today)) }}</p>
         <h1 class="page-title">Salut {{ accountName }}</h1>
@@ -103,7 +103,6 @@ onBeforeUnmount(clearEntryMessage)
   position: relative;
   overflow: hidden;
   padding: max(26px, env(safe-area-inset-top)) var(--marge) 18px;
-  background: var(--nutrition);
   display: flex;
   flex-direction: column;
   gap: var(--espace-7);
@@ -181,8 +180,8 @@ li {
   min-height: 44px;
   padding: 0 14px;
   border-radius: var(--rayon-bouton);
-  background: var(--charbon);
-  color: var(--blanc);
+  background: var(--action);
+  color: var(--action-texte);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;

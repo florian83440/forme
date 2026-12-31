@@ -4,16 +4,16 @@ Charte de Forme. À la demande de Florian, elle remplace la première version, j
 
 ## Principes
 
-- **Le neutre d'abord.** `blanc` et `pierre` occupent l'écran, `charbon` porte le texte et les actions.
-- **Une couleur, un sens.** Le vert `sapin` dit la nutrition, l'`orange` dit l'effort. Pas de couleur décorative.
-- **Deux mondes.** En-tête clair `pierre` pour la nutrition, en-tête `charbon` pour le sport.
+- **L'orange d'abord.** À la demande de Florian, `orange` est la couleur principale : en-têtes, boutons, choix sélectionnés, page active. Aucun gris froid : fonds, filets et textes secondaires sont chauds.
+- **Une couleur, un sens.** L'`orange` dit l'action et l'effort, le vert `sapin` dit les repas notés. Pas de couleur décorative.
+- **Deux mondes.** En-tête `orange` pour la nutrition, en-tête `charbon` pour le sport, avec ses actions en `orange`.
 - **L'assiette est la signature.** Elle reste à droite de l'accueil, coupée par le bord, et se remplit repas après repas. C'est un cadran de quatre parts, sans aliments dessinés.
 - **Une seule charte** sur téléphone et ordinateur.
 
 ## Couleurs
 
-- Texte sur `orange` : `charbon`, jamais `blanc`. Texte sur `charbon` et `sapin` : `blanc`.
-- `orange` : série en cours, séance à lancer, record, avancement. `orange-fonce` : courbes et barres sur fond clair.
+- Texte sur `orange` : `charbon`, jamais `blanc`. Un bouton posé sur l'`orange` passe en `charbon`, texte `blanc`. Texte sur `charbon` et `sapin` : `blanc`.
+- `orange` sert aussi à la série en cours, à la séance à lancer, au record et à l'avancement. `orange-fonce` : courbes et barres sur fond clair.
 - Jauges : `sapin` pour l'énergie, `ocre-fonce` pour les protéines, `bleu` pour le poids. Toujours un libellé à côté.
 - Une couleur par sport : salle `orange-fonce`, karaté et boxe `violet`, course `bleu`, vélo `sapin`. Un point si la séance est prévue, un fond `-pale` et une coche si elle est faite. Le nom est toujours écrit.
 - Fatigue : `fatigue-repos`, `fatigue-basse`, `fatigue-moyenne`, `fatigue-haute`, toujours avec le mot à côté.

@@ -2,7 +2,7 @@
 defineProps<{
   options: readonly { value: Value; label: string }[]
   label: string
-  /** « raised » : pastille blanche. « sport » : pastille à la couleur du sport. */
+  /** « raised » : pastille blanche. « sport » : pastille orange. « on-sport » : pour un en-tête charbon. */
   look?: 'raised' | 'sport' | 'on-sport'
 }>()
 const selected = defineModel<Value>({ required: true })
@@ -51,8 +51,8 @@ button[aria-pressed='true'] {
   font-weight: 600;
 }
 .sport button[aria-pressed='true'] {
-  background: var(--sport);
-  color: var(--sport-texte);
+  background: var(--action);
+  color: var(--action-texte);
 }
 .on-sport {
   background: var(--sport-profond);
@@ -61,6 +61,7 @@ button[aria-pressed='true'] {
   font-weight: 600;
 }
 .on-sport button[aria-pressed='true'] {
+  background: var(--sport-vif);
   color: var(--charbon);
 }
 </style>

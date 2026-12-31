@@ -5,8 +5,9 @@
 :root {
   --police: 'Lexend Variable', Lexend, system-ui, sans-serif;
 
-  /* Vert pour la nutrition, orange pour l'effort, le reste est neutre. */
-  --nutrition: var(--pierre);
+  /* Orange pour la marque, les actions et l'effort, vert pour les repas notés. */
+  --action: var(--orange);
+  --action-texte: var(--charbon);
   --nutrition-accent: var(--sapin);
   --sport: var(--charbon);
   --sport-texte: var(--blanc);
@@ -28,6 +29,17 @@
   --trait: 1.5px;
   --silhouette-peau: var(--piste);
   --silhouette-contour: var(--ligne);
+}
+
+/* Aplat orange : les actions passent en charbon, les fonds et filets restent dans la teinte. */
+.on-orange {
+  --action: var(--charbon);
+  --action-texte: var(--blanc);
+  --fond-doux: var(--orange-doux);
+  --ligne: var(--orange-fonce);
+  --contour: var(--orange-fonce);
+  --texte-doux: var(--charbon);
+  background: var(--orange);
 }
 
 /* Même seuil que composables/useLayout.ts. */
@@ -210,8 +222,9 @@ a {
   font-weight: 600;
 }
 .button.primary {
-  background: var(--charbon);
-  color: var(--blanc);
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--action-texte);
 }
 .button.main {
   width: 100%;
@@ -265,17 +278,12 @@ a {
   font-size: 14px;
 }
 .option[aria-pressed='true'] {
-  border-color: var(--charbon);
-  background: var(--charbon);
-  color: var(--blanc);
-}
-.option.sport[aria-pressed='true'] {
-  border-color: var(--sport);
-  background: var(--sport);
-  color: var(--sport-texte);
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--action-texte);
 }
 .option.light[aria-pressed='true'] {
-  border-color: var(--charbon);
+  border-color: var(--sport-accent);
   background: var(--fond-doux);
   color: var(--charbon);
 }

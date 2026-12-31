@@ -41,14 +41,14 @@ svg {
 }
 .rim {
   fill: var(--blanc);
-  stroke: var(--contour);
+  stroke: none;
 }
 .well {
   fill: none;
-  stroke: var(--ligne);
+  stroke: var(--orange-doux);
 }
 .empty {
-  fill: var(--nutrition);
+  fill: var(--piste);
 }
 .meal {
   opacity: 0;

@@ -34,7 +34,7 @@ function switchForm() {
 </script>
 
 <template>
-  <main>
+  <main class="on-orange">
     <div class="box">
       <h1 class="page-title">Forme</h1>
       <p v-if="accountState === 'loading'" role="status">Ouverture…</p>
@@ -99,7 +99,6 @@ main {
   height: 100%;
   overflow-y: auto;
   padding: max(26px, env(safe-area-inset-top)) var(--marge) 24px;
-  background: var(--nutrition);
   display: grid;
 }
 .box {

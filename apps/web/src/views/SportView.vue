@@ -165,8 +165,8 @@ li {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--sport);
-  color: var(--sport-texte);
+  background: var(--sport-vif);
+  color: var(--charbon);
   display: grid;
   place-items: center;
 }
