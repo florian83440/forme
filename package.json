@@ -1,0 +1,31 @@
+{
+  "name": "forme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @forme/api",
+    "dev:web": "npm run dev -w @forme/web",
+    "build": "npm run build -w @forme/web",
+    "test": "npm run test -w @forme/web",
+    "test:api": "npm run test -w @forme/api",
+    "typecheck": "npm run typecheck -w @forme/api && npm run typecheck -w @forme/web",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "playwright": "^1.66.1",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  }
+}

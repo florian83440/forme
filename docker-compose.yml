@@ -1,0 +1,47 @@
+# Environnement local uniquement. En production, Quai construit le Dockerfile
+# et fournit la base : voir DEPLOY.md.
+#
+#   docker compose up -d db          base seule, pour « npm run dev:api » et « npm run dev:web »
+#   docker compose --profile app up  base et app, comme en production, sur http://localhost:3000
+
+services:
+  db:
+    # Même version majeure que le serveur PostgreSQL de Quai.
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: forme
+      POSTGRES_PASSWORD: forme
+      POSTGRES_DB: forme
+    ports:
+      # 5432 et 5433 servent déjà à d'autres projets.
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - forme_pgdata:/var/lib/postgresql
+      - ./deploy/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forme -d forme"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    profiles: [app]
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # « development » permet le cookie de connexion en HTTP, sur localhost seulement.
+      NODE_ENV: development
+      DATABASE_URL: postgres://forme:forme@db:5432/forme
+      SETUP_CODE: ${SETUP_CODE:-forme-local}
+    ports:
+      - "127.0.0.1:3000:3000"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    read_only: true
+
+volumes:
+  forme_pgdata:

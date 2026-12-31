@@ -1,0 +1,183 @@
+import { z } from 'zod'
+
+/** Schémas des données de Forme, validés par le navigateur et par l'API. */
+
+export const SLOT_COUNT = 4
+export const SPORT_IDS = ['gym', 'combat', 'run', 'ride'] as const
+export const ZONE_IDS = ['sho', 'thi', 'pec', 'glu', 'bac', 'cal', 'arm', 'abs'] as const
+export const MAX_CHANGES_PER_SYNC = 500
+export const MIN_PASSWORD_LENGTH = 12
+
+const isoDate = z.iso.date()
+const name = z.string().trim().min(1).max(200)
+const kcal = z.number().min(0).max(20_000)
+const protein = z.number().min(0).max(2_000)
+const slot = z.number().int().min(0).max(SLOT_COUNT - 1)
+const zoneId = z.enum(ZONE_IDS)
+const weightKg = z.number().min(25).max(400)
+
+const profileSchema = z.object({
+  goalKg: weightKg.nullable(),
+  heightCm: z.number().min(100).max(250).nullable(),
+  ageYears: z.number().int().min(10).max(120).nullable(),
+  sex: z.enum(['h', 'f']).nullable(),
+  ratePerWeekKg: z.number().min(0.1).max(1),
+  targetKcal: z.number().min(1200).max(5000).nullable(),
+  targetProtein: z.number().min(40).max(300).nullable(),
+  targetDays: z.number().int().min(1).max(7),
+  targetSessions: z.number().int().min(1).max(14),
+  isWeekendLight: z.boolean(),
+})
+
+const weighInSchema = z.object({ date: isoDate, kg: weightKg })
+
+const mealItemSchema = z.object({ usualId: z.string().max(64), name, kcal, protein })
+
+const mealSchema = z.object({
+  date: isoDate,
+  slot,
+  items: z.array(mealItemSchema).max(30),
+  text: z.string().max(1000),
+  /** Choix « cuit » (true) ou « cru » (false), par nom d'aliment. */
+  cookedChoices: z.record(z.string().max(100), z.boolean()),
+  estimate: z.number().int().min(0).max(2).nullable(),
+  /** Total figé à la saisie : il ne bouge plus si un habituel ou une valeur change. */
+  kcal,
+  protein,
+})
+
+const usualSchema = z.object({ slot, name, kcal, protein, createdAt: z.number() })
+
+const slipSchema = z.object({
+  date: isoDate,
+  type: name,
+  amount: name,
+  kcal,
+  createdAt: z.number(),
+})
+
+const exerciseSchema = z.object({
+  name,
+  /** Zone choisie pour un exercice créé à la main, null pour ceux de la bibliothèque. */
+  zone: zoneId.nullable(),
+  reps: z.number().int().min(1).max(3600),
+  loadKg: z.number().min(0).max(1000),
+  sets: z.array(z.boolean()).max(50),
+})
+
+const sessionSchema = z.object({
+  date: isoDate,
+  sport: z.enum(SPORT_IDS),
+  minutes: z.number().int().min(1).max(1440),
+  effort: z.number().min(1).max(10),
+  km: z.number().min(0).max(1000),
+  isDone: z.boolean(),
+  exercises: z.array(exerciseSchema).max(60),
+  /** Heure de la première série cochée, pour mesurer la durée réelle. */
+  startedAt: z.number().nullable(),
+  createdAt: z.number(),
+})
+
+const productSchema = z.object({
+  barcode: z.string().regex(/^\d{8,14}$/),
+  name,
+  kcal100g: kcal,
+  protein100g: protein,
+  portionG: z.number().min(0).max(10_000),
+})
+
+export const recordSchemas = {
+  profile: profileSchema,
+  weighIn: weighInSchema,
+  meal: mealSchema,
+  plannedMeal: mealSchema,
+  usual: usualSchema,
+  slip: slipSchema,
+  session: sessionSchema,
+  product: productSchema,
+} as const
+
+export type RecordType = keyof typeof recordSchemas
+export type RecordDataMap = { [T in RecordType]: z.infer<(typeof recordSchemas)[T]> }
+
+export type Profile = RecordDataMap['profile']
+export type WeighIn = RecordDataMap['weighIn']
+export type Meal = RecordDataMap['meal']
+export type MealItem = z.infer<typeof mealItemSchema>
+export type Usual = RecordDataMap['usual']
+export type Slip = RecordDataMap['slip']
+export type Exercise = z.infer<typeof exerciseSchema>
+export type Session = RecordDataMap['session']
+export type Product = RecordDataMap['product']
+export type SportId = (typeof SPORT_IDS)[number]
+export type ZoneId = (typeof ZONE_IDS)[number]
+
+export const RECORD_TYPES = Object.keys(recordSchemas) as RecordType[]
+
+const recordTypeSchema = z.enum(RECORD_TYPES as [RecordType, ...RecordType[]])
+const recordKey = {
+  type: recordTypeSchema,
+  id: z.string().min(1).max(64),
+  updatedAt: z.number().int().positive(),
+}
+
+/** Un changement : la donnée complète, ou null si elle est supprimée. */
+export const changeSchema = z
+  .object({ ...recordKey, data: z.unknown() })
+  .transform((change, context) => {
+    if (change.data === null) return { ...change, data: null }
+    const parsed = recordSchemas[change.type].safeParse(change.data)
+    if (!parsed.success) {
+      context.addIssue({ code: 'custom', message: `Donnée invalide : ${change.type}` })
+      return z.NEVER
+    }
+    return { ...change, data: parsed.data }
+  })
+
+export type Change = z.infer<typeof changeSchema>
+
+export const syncRequestSchema = z.object({
+  cursor: z.number().int().min(0),
+  changes: z.array(changeSchema).max(MAX_CHANGES_PER_SYNC),
+})
+
+export interface SyncResponse {
+  cursor: number
+  hasMore: boolean
+  changes: Change[]
+}
+
+export const EXPORT_FORMAT = 'forme-export'
+
+export const exportSchema = z.object({
+  format: z.literal(EXPORT_FORMAT),
+  version: z.literal(1),
+  exportedAt: z.string(),
+  records: z.array(changeSchema).max(200_000),
+})
+
+const password = z.string().min(MIN_PASSWORD_LENGTH).max(200)
+export const setupRequestSchema = z.object({
+  setupCode: z.string().min(1).max(200),
+  name: z.string().trim().min(1).max(50),
+  password,
+})
+export const loginRequestSchema = z.object({ password: z.string().min(1).max(200) })
+export const passwordChangeSchema = z.object({
+  currentPassword: z.string().min(1).max(200),
+  newPassword: password,
+})
+
+export interface AccountStatus {
+  hasAccount: boolean
+  account: { id: string; name: string } | null
+}
+
+export interface ProductLookup {
+  barcode: string
+  name: string
+  /** null : valeur absente de la base, à lire sur l'étiquette. Jamais zéro par défaut. */
+  kcal100g: number | null
+  protein100g: number | null
+  portionG: number | null
+}
