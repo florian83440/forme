@@ -72,7 +72,7 @@ onBeforeUnmount(clearEntryMessage)
 
 <template>
   <div class="scroll">
-    <section class="top on-orange">
+    <section class="top on-brand">
       <MealPlate class="plate" :filled="todayMeals.map((meal) => meal.isLogged)" />
       <p class="date">{{ upperFirst(formatLongDate(today)) }}</p>
       <h1 class="page-title">Salut {{ accountName }}</h1>

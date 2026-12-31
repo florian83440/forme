@@ -1,4 +1,6 @@
 import type { Exercise, Meal, Profile, SavedSport, Session } from '@forme/shared'
+import tokensCss from '@root/docs/charte/tokens.css?raw'
+import tokens from '@root/docs/charte/tokens.json'
 import examples from '@root/donnees/exemples-de-calcul.json'
 import { describe, expect, it } from 'vitest'
 import { addDays, daysBetween, startOfWeek, weekdayIndex } from '@/domain/dates'
@@ -24,6 +26,7 @@ import {
 } from '@/domain/setup'
 import { SPORT_PRESETS } from '@/domain/sportPresets'
 import { buildSports, describePace, parseSessionText, pickColor } from '@/domain/sports'
+import { isThemeId } from '@/domain/themes'
 import { placeBubble, TOUR_STEPS } from '@/domain/tour'
 import { computeZones, FATIGUE_LEVELS, recoveryDays, zoneShares } from '@/domain/zones'
 
@@ -63,6 +66,7 @@ const profile: Profile = {
   targetDays: 5,
   targetSessions: 7,
   isWeekendLight: false,
+  theme: 'orange',
 }
 
 describe('texte vers calories', () => {
@@ -372,6 +376,56 @@ describe('sports choisis', () => {
   })
 })
 
+describe('thèmes', () => {
+  const MIN_TEXT_CONTRAST = 4.5
+  const colorOf = (name: string, theme: string) => {
+    const values: Record<string, string | undefined> = tokens.color.tokens.find((token) => token.name === name)!.value
+    return (values[theme] ?? values.clair)!
+  }
+  const luminance = (hex: string) => {
+    const [red, green, blue] = [1, 3, 5].map((start) => {
+      const channel = parseInt(hex.slice(start, start + 2), 16) / 255
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * red! + 0.7152 * green! + 0.0722 * blue!
+  }
+  const contrast = (first: string, second: string) => {
+    const [dark, light] = [luminance(first), luminance(second)].sort((a, b) => a - b)
+    return (light! + 0.05) / (dark! + 0.05)
+  }
+
+  for (const { id, name } of tokens.color.themes) {
+    it(`${name} : les textes restent lisibles`, () => {
+      const pairs = [
+        ['charbon', 'marque'],
+        ['marque-fonce', 'blanc'],
+        ['texte-doux', 'piste'],
+        ['texte-doux', 'blanc'],
+        ['blanc', 'charbon-moyen'],
+      ] as const
+      for (const [text, background] of pairs) {
+        expect(contrast(colorOf(text, id), colorOf(background, id))).toBeGreaterThanOrEqual(
+          MIN_TEXT_CONTRAST,
+        )
+      }
+    })
+
+    it(`${name} : le CSS reprend les couleurs de la charte`, () => {
+      const cssId = id === 'clair' ? 'orange' : id
+      expect(isThemeId(cssId)).toBe(true)
+      const block = tokensCss.split(`[data-theme='${cssId}'] {`)[1]!.split('}')[0]!
+      const themed = tokens.color.tokens.filter(({ value }) => 'blue' in value)
+      expect(themed).toHaveLength(block.trim().split('\n').length)
+      for (const token of themed) expect(block).toContain(`--${token.name}: ${colorOf(token.name, id)};`)
+    })
+  }
+
+  it('refuse un thème inconnu', () => {
+    expect(isThemeId('rouge')).toBe(false)
+    expect(isThemeId(null)).toBe(false)
+  })
+})
+
 describe('questionnaire', () => {
   it('ne demande pas de rythme pour rester stable', () => {
     expect(askedQuestions(true).some(({ id }) => id === 'rate')).toBe(true)
@@ -380,7 +434,7 @@ describe('questionnaire', () => {
 
   it('reprend à la première question sans réponse et remplit l’assiette par chapitre', () => {
     const asked = askedQuestions(true)
-    const answered = ['sports', 'sessions', 'weight']
+    const answered = ['theme', 'sports', 'sessions', 'weight']
     expect(pendingQuestions(asked, answered)[0]!.id).toBe('goal')
     expect(filledChapters(asked, answered)).toEqual([true, false, false, false])
   })

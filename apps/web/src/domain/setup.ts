@@ -1,7 +1,8 @@
-export const SETUP_CHAPTERS = ['Tes sports', 'Ton objectif', 'Toi', 'Ta semaine'] as const
+export const SETUP_CHAPTERS = ['Tes envies', 'Ton objectif', 'Toi', 'Ta semaine'] as const
 
 /** Une question par écran. Le numéro est celui du chapitre. */
 const SETUP_QUESTIONS = [
+  { id: 'theme', chapter: 0 },
   { id: 'sports', chapter: 0 },
   { id: 'sessions', chapter: 0 },
   { id: 'weight', chapter: 1 },

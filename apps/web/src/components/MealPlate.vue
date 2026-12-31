@@ -45,7 +45,7 @@ svg {
 }
 .well {
   fill: none;
-  stroke: var(--orange-doux);
+  stroke: var(--marque-doux);
 }
 .empty {
   fill: var(--piste);

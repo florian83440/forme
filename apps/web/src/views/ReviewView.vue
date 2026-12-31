@@ -64,7 +64,7 @@ const toggleLightWeekend = () =>
       </RouterLink>
     </header>
     <div class="goals" data-tour="goals">
-      <section class="on-orange">
+      <section class="on-brand">
         <h2>Nutrition</h2>
         <p class="score">
           {{ countedDays }}<span> / {{ profile.targetDays }}</span>

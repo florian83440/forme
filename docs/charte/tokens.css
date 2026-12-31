@@ -1,12 +1,6 @@
 :root {
-  --pierre-ombre: #a07f6b;
-  --charbon: #1f1511;
-  --charbon-moyen: #4a3931;
   --sapin: #2b7a51;
-  --orange: #f47a32;
   --orange-fonce: #c04a0b;
-  --orange-moyen: #e58f58;
-  --orange-doux: #f4c9ab;
   --orange-pale: #fdeee4;
   --ocre-fonce: #ab7410;
   --violet: #67508f;
@@ -15,10 +9,6 @@
   --bleu-pale: #e6f0f7;
   --vert-pale: #e5f2ea;
   --blanc: #ffffff;
-  --texte-doux: #6b584c;
-  --piste: #fbecdf;
-  --ligne: #f3dfd0;
-  --contour: #e3c7b3;
   --repas-matin: #dfa43a;
   --repas-midi: #2b7a51;
   --repas-collation: #b23a5b;
@@ -38,4 +28,72 @@
   --rayon-bouton: 12px;
   --rayon-carte: 14px;
   --police: Lexend, system-ui, sans-serif;
+}
+
+/* Couleurs qui changent avec le thème. Les autres gardent leur sens dans tous les thèmes. */
+:root,
+[data-theme='orange'] {
+  --marque: #f47a32;
+  --marque-fonce: #c04a0b;
+  --marque-moyen: #e58f58;
+  --marque-doux: #f4c9ab;
+  --piste: #fbecdf;
+  --ligne: #f3dfd0;
+  --contour: #e3c7b3;
+  --pierre-ombre: #a07f6b;
+  --texte-doux: #6b584c;
+  --charbon: #1f1511;
+  --charbon-moyen: #4a3931;
+}
+[data-theme='blue'] {
+  --marque: #5fa8e0;
+  --marque-fonce: #1f65a0;
+  --marque-moyen: #6f9fcb;
+  --marque-doux: #bcd9f0;
+  --piste: #e8f1f9;
+  --ligne: #d3e3f0;
+  --contour: #b3cbde;
+  --pierre-ombre: #6b8499;
+  --texte-doux: #4c5c6b;
+  --charbon: #111a24;
+  --charbon-moyen: #33424f;
+}
+[data-theme='green'] {
+  --marque: #5dba84;
+  --marque-fonce: #1f7048;
+  --marque-moyen: #6fae8a;
+  --marque-doux: #bfe3cd;
+  --piste: #e8f5ed;
+  --ligne: #d2e6da;
+  --contour: #b0cfbd;
+  --pierre-ombre: #6a8a78;
+  --texte-doux: #4a5f53;
+  --charbon: #111c16;
+  --charbon-moyen: #33453b;
+}
+[data-theme='violet'] {
+  --marque: #ab92e6;
+  --marque-fonce: #6546a8;
+  --marque-moyen: #9d8ac9;
+  --marque-doux: #d9cdf4;
+  --piste: #f1ecfb;
+  --ligne: #e1d8f1;
+  --contour: #c7b9df;
+  --pierre-ombre: #83759c;
+  --texte-doux: #5a4f6d;
+  --charbon: #191325;
+  --charbon-moyen: #3f3653;
+}
+[data-theme='pink'] {
+  --marque: #f0879f;
+  --marque-fonce: #b2325c;
+  --marque-moyen: #d97f97;
+  --marque-doux: #f7cbd6;
+  --piste: #fdedf1;
+  --ligne: #f3d9e0;
+  --contour: #e2bac6;
+  --pierre-ombre: #a07582;
+  --texte-doux: #6b4f58;
+  --charbon: #211217;
+  --charbon-moyen: #4b353c;
 }

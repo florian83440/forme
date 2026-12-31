@@ -2,7 +2,7 @@
 defineProps<{
   options: readonly { value: Value; label: string }[]
   label: string
-  /** « raised » : pastille blanche. « sport » : pastille orange. « on-sport » : pour un en-tête charbon. */
+  /** « raised » : pastille blanche. « sport » : pastille de la marque. « on-sport » : pour un en-tête charbon. */
   look?: 'raised' | 'sport' | 'on-sport'
 }>()
 const selected = defineModel<Value>({ required: true })

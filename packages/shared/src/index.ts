@@ -4,6 +4,7 @@ import { z } from 'zod'
 
 export const SLOT_COUNT = 4
 export const SPORT_COLORS = ['orange', 'violet', 'blue', 'green'] as const
+export const THEME_IDS = ['orange', 'blue', 'green', 'violet', 'pink'] as const
 export const MAX_SPORT_NAME_LENGTH = 30
 export const ZONE_IDS = ['sho', 'thi', 'pec', 'glu', 'bac', 'cal', 'arm', 'abs'] as const
 export const MAX_CHANGES_PER_SYNC = 500
@@ -29,6 +30,8 @@ const profileSchema = z.object({
   targetDays: z.number().int().min(1).max(7),
   targetSessions: z.number().int().min(1).max(14),
   isWeekendLight: z.boolean(),
+  /** Absent des profils créés avant les thèmes. */
+  theme: z.enum(THEME_IDS).default('orange'),
 })
 
 const weighInSchema = z.object({ date: isoDate, kg: weightKg })
@@ -128,6 +131,7 @@ export type RecordType = keyof typeof recordSchemas
 export type RecordDataMap = { [T in RecordType]: z.infer<(typeof recordSchemas)[T]> }
 
 export type Profile = RecordDataMap['profile']
+export type ThemeId = Profile['theme']
 export type WeighIn = RecordDataMap['weighIn']
 export type Meal = RecordDataMap['meal']
 export type MealItem = z.infer<typeof mealItemSchema>

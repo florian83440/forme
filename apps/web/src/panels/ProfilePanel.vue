@@ -6,6 +6,7 @@ import NumberStepper from '@/components/NumberStepper.vue'
 import ProgressBar from '@/components/ProgressBar.vue'
 import ScreenHeader from '@/components/ScreenHeader.vue'
 import SportPicker from '@/components/SportPicker.vue'
+import ThemePicker from '@/components/ThemePicker.vue'
 import { canTakeAdvice, goalExplanation, goalWarning, takeAdvice } from '@/composables/useGoal'
 import { isWide } from '@/composables/useLayout'
 import {
@@ -223,6 +224,10 @@ function changeTarget(target: (typeof targets.value)[number], direction: 1 | -1)
         Conseils estimés avec la formule de Mifflin-St Jeor et ton nombre de séances. Ajuste-les
         selon ta balance au bout de deux ou trois semaines.
       </p>
+      <section class="stack">
+        <h2 class="section-title">Couleur de l’app</h2>
+        <ThemePicker />
+      </section>
       <section class="stack">
         <h2 class="section-title">Démarrage</h2>
         <p class="note">Tes réglages en quelques questions, ou le tour de l’app en une minute.</p>

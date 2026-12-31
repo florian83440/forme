@@ -5,6 +5,7 @@ import AppIcon from '@/components/AppIcon.vue'
 import BigNumberField from '@/components/BigNumberField.vue'
 import MealPlate from '@/components/MealPlate.vue'
 import SportPicker from '@/components/SportPicker.vue'
+import ThemePicker from '@/components/ThemePicker.vue'
 import { canTakeAdvice, goalExplanation, goalWarning, takeAdvice } from '@/composables/useGoal'
 import { currentWeight, needs, profile, recordWeight, updateProfile } from '@/composables/useProfile'
 import {
@@ -16,7 +17,6 @@ import {
   weightGoal,
 } from '@/composables/useSetup'
 import { activeSports } from '@/composables/useSports'
-import ProfileField from '@/panels/ProfileField.vue'
 import { accountName } from '@/data/account'
 import { errorMessage } from '@/data/api'
 import {
@@ -34,6 +34,8 @@ import {
   type SetupQuestionId,
   type WeightGoal,
 } from '@/domain/setup'
+import { THEME_NAMES } from '@/domain/themes'
+import ProfileField from '@/panels/ProfileField.vue'
 
 const emit = defineEmits<{ close: [] }>()
 
@@ -47,6 +49,7 @@ const SESSION_COUNTS = [1, 2, 3, 4, 5, 6, 7]
 const DAY_COUNTS = [3, 4, 5, 6, 7]
 
 const TITLES: Record<SetupQuestionId, string> = {
+  theme: 'Quelle couleur te ressemble ?',
   sports: 'Tu bouges comment ?',
   sessions: 'Combien de séances par semaine ?',
   weight: 'Tu pèses combien aujourd’hui ?',
@@ -60,6 +63,7 @@ const TITLES: Record<SetupQuestionId, string> = {
   plan: 'Ton plan est prêt',
 }
 const HINTS: Partial<Record<SetupQuestionId, string>> = {
+  theme: 'Elle habille toute l’app. Tu pourras la changer dans ton profil.',
   sports: 'Choisis un ou plusieurs sports. Le tien manque ? Crée-le.',
   sessions: 'Vise ce que tu tiens une semaine normale.',
   weight: 'C’est ton point de départ. Une estimation suffit.',
@@ -70,7 +74,7 @@ const HINTS: Partial<Record<SetupQuestionId, string>> = {
 }
 
 const firstPending = isSetupComplete.value ? undefined : pending.value[0]?.id
-const id = ref<SetupQuestionId>(firstPending ?? 'sports')
+const id = ref<SetupQuestionId>(firstPending ?? 'theme')
 const index = computed(() => questions.value.findIndex((question) => question.id === id.value))
 const question = computed(() => questions.value[index.value]!)
 const plate = computed(() => filledChapters(questions.value, answered.value))
@@ -176,6 +180,8 @@ function react(): string {
   const { targetSessions, targetDays, goalKg } = profile.value
   const count = activeSports.value.length
   switch (id.value) {
+    case 'theme':
+      return `${THEME_NAMES[profile.value.theme]}, c’est noté.`
     case 'sports':
       return count > 1 ? `${count} sports, beau mélange.` : `${activeSports.value[0]!.name}, c’est noté.`
     case 'sessions':
@@ -204,7 +210,7 @@ const canContinue = computed(() => {
   if (id.value === 'sports') return activeSports.value.length > 0 && !isEditingSport.value
   if (id.value === 'goal') return pickedGoal.value === 'keep' || (pickedGoal.value !== null && typed.value !== '')
   if (numberField.value) return typed.value !== ''
-  return id.value === 'plan' || choices.value.some(({ isChosen }) => isChosen)
+  return id.value === 'theme' || id.value === 'plan' || choices.value.some(({ isChosen }) => isChosen)
 })
 
 function findProblem(value: number): string {
@@ -270,7 +276,7 @@ function goBack() {
 
 <template>
   <main class="setup">
-    <header class="on-orange">
+    <header class="on-brand">
       <MealPlate class="plate" :filled="plate" />
       <div class="line">
         <button v-if="index" type="button" class="back" aria-label="Question précédente" @click="goBack">
@@ -286,7 +292,8 @@ function goBack() {
     <form class="screen" novalidate @submit.prevent="answer()">
       <div class="scroll content">
         <p v-if="HINTS[id]" class="note">{{ HINTS[id] }}</p>
-        <SportPicker v-if="id === 'sports'" v-model:is-editing="isEditingSport" />
+        <ThemePicker v-if="id === 'theme'" />
+        <SportPicker v-else-if="id === 'sports'" v-model:is-editing="isEditingSport" />
         <BigNumberField v-else-if="numberField" v-model="typed" v-bind="numberField" :problem="problem" />
         <template v-else-if="id === 'goal'">
           <div class="stack" role="group" aria-label="Ton objectif">

@@ -47,5 +47,6 @@ export default defineConfig({
     proxy: { '/api': { target: API_URL, changeOrigin: false } },
     fs: { allow: ['../..'] },
   },
-  test: { include: ['test/**/*.test.ts'] },
+  // Sans « css », Vitest vide les fichiers CSS : un test compare ceux de la charte.
+  test: { include: ['test/**/*.test.ts'], css: true },
 })

@@ -8,7 +8,7 @@ defineEmits<{ back: [] }>()
 </script>
 
 <template>
-  <header :class="[tone === 'sport' ? 'sport' : 'on-orange', { 'with-back': hasBack }]">
+  <header :class="[tone === 'sport' ? 'sport' : 'on-brand', { 'with-back': hasBack }]">
     <div class="line">
       <button v-if="hasBack" class="back" type="button" aria-label="Retour" @click="$emit('back')">
         <AppIcon name="back" :stroke="2.6" />

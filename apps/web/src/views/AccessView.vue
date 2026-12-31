@@ -34,7 +34,7 @@ function switchForm() {
 </script>
 
 <template>
-  <main class="on-orange">
+  <main class="on-brand">
     <div class="box">
       <h1 class="page-title">Forme</h1>
       <p v-if="accountState === 'loading'" role="status">Ouverture…</p>

@@ -5,14 +5,14 @@
 :root {
   --police: 'Lexend Variable', Lexend, system-ui, sans-serif;
 
-  /* Orange pour la marque, les actions et l'effort, vert pour les repas notés. */
-  --action: var(--orange);
+  /* La marque suit le thème choisi : actions et effort. Vert pour les repas notés. */
+  --action: var(--marque);
   --action-texte: var(--charbon);
   --nutrition-accent: var(--sapin);
   --sport: var(--charbon);
   --sport-texte: var(--blanc);
-  --sport-vif: var(--orange);
-  --sport-accent: var(--orange-fonce);
+  --sport-vif: var(--marque);
+  --sport-accent: var(--marque-fonce);
   --sport-profond: var(--charbon-moyen);
   --fond-doux: var(--piste);
   --contour-fort: var(--pierre-ombre);
@@ -21,9 +21,9 @@
   --jauge-poids: var(--bleu);
   --effet-ecart: var(--ocre-fonce);
   --charge-0: var(--piste);
-  --charge-1: var(--orange-doux);
-  --charge-2: var(--orange-moyen);
-  --charge-3: var(--orange-fonce);
+  --charge-1: var(--marque-doux);
+  --charge-2: var(--marque-moyen);
+  --charge-3: var(--marque-fonce);
   --voile: color-mix(in srgb, var(--charbon) 65%, transparent);
   --marge: var(--espace-5);
   --titre: 30px;
@@ -32,15 +32,15 @@
   --silhouette-contour: var(--ligne);
 }
 
-/* Aplat orange : les actions passent en charbon, les fonds et filets restent dans la teinte. */
-.on-orange {
+/* Aplat de la marque : les actions passent en charbon, les fonds et filets restent dans la teinte. */
+.on-brand {
   --action: var(--charbon);
   --action-texte: var(--blanc);
-  --fond-doux: var(--orange-doux);
-  --ligne: var(--orange-fonce);
-  --contour: var(--orange-fonce);
+  --fond-doux: var(--marque-doux);
+  --ligne: var(--marque-fonce);
+  --contour: var(--marque-fonce);
   --texte-doux: var(--charbon);
-  background: var(--orange);
+  background: var(--marque);
 }
 
 /* Même seuil que composables/useLayout.ts. */

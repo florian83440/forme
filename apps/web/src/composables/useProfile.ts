@@ -16,12 +16,13 @@ const DEFAULT_PROFILE: Profile = {
   targetDays: 5,
   targetSessions: 4,
   isWeekendLight: false,
+  theme: 'orange',
 }
 
 const profiles = listOf('profile')
 const weighIns = listOf('weighIn')
 
-export const profile = computed<Profile>(() => profiles.value[0] ?? DEFAULT_PROFILE)
+export const profile = computed<Profile>(() => ({ ...DEFAULT_PROFILE, ...profiles.value[0] }))
 export const sortedWeighIns = computed(() =>
   [...weighIns.value].sort((a, b) => a.date.localeCompare(b.date)),
 )

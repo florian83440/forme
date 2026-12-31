@@ -70,7 +70,7 @@ label {
   gap: 8px;
 }
 label:focus-within {
-  border-color: var(--orange-fonce);
+  border-color: var(--marque-fonce);
 }
 input {
   flex: 1 1 0;

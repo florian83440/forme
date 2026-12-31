@@ -161,7 +161,7 @@ const open = (slot: number) =>
   background: var(--sport-accent);
 }
 .day[aria-pressed='true'] .filling {
-  background: var(--orange-doux);
+  background: var(--marque-doux);
 }
 .day[aria-pressed='true'] .filling > span {
   background: var(--action-texte);
