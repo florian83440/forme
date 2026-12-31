@@ -54,7 +54,7 @@ watch(accountState, (state) => {
       <MainNavigation />
       <main class="page"><RouterView name="page" /></main>
       <aside
-        v-if="$route.matched[0]?.components?.panel && ($route.meta.section !== 'gym' || gymSession)"
+        v-if="$route.matched[0]?.components?.panel && (!$route.meta.needsGymSession || gymSession)"
         class="panel"
         aria-label="Saisie"
       >

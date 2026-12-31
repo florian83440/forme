@@ -1,10 +1,26 @@
-import type { Exercise, Meal, Profile, SavedSport, Session } from '@forme/shared'
+import {
+  recordSchemas,
+  type Exercise,
+  type Meal,
+  type Profile,
+  type SavedSport,
+  type Session,
+} from '@forme/shared'
 import tokensCss from '@root/docs/charte/tokens.css?raw'
 import tokens from '@root/docs/charte/tokens.json'
 import examples from '@root/donnees/exemples-de-calcul.json'
 import { describe, expect, it } from 'vitest'
 import { addDays, daysBetween, startOfWeek, weekdayIndex } from '@/domain/dates'
-import { matchesExercise, measureMinutes, startExercise } from '@/domain/exercises'
+import {
+  completeExercises,
+  customExercises,
+  matchesExercise,
+  measureMinutes,
+  startExercise,
+  stepLoad,
+  stepReps,
+  withAllSets,
+} from '@/domain/exercises'
 import { parseMealText } from '@/domain/foodParser'
 import { formatDecimal, formatDuration, formatNumber, parsePositive } from '@/domain/format'
 import { fitnessBetween, fitnessCurve, formLevel } from '@/domain/load'
@@ -444,6 +460,46 @@ describe('questionnaire', () => {
     expect(weightGoalOf(75, 75)).toBe('keep')
     expect(weightGoalOf(80, 75)).toBe('gain')
     expect(weightGoalOf(null, 75)).toBeNull()
+  })
+})
+
+describe('séances types et séances notées après coup', () => {
+  const squat = exercise({ name: 'Squat', sets: [false, false, false] })
+  const custom = exercise({ name: 'Tirage maison', zone: 'bac', sets: [true, false] })
+
+  it('remet toutes les séries à faire, sans modifier la séance type', () => {
+    const source = [custom]
+    expect(withAllSets(source, false)[0]!.sets).toEqual([false, false])
+    expect(source[0]!.sets).toEqual([true, false])
+  })
+
+  it('compte tout ce qui était prévu si rien n’est coché', () => {
+    expect(completeExercises([squat])[0]!.sets).toEqual([true, true, true])
+  })
+
+  it('garde seulement les exercices commencés s’il y en a', () => {
+    expect(completeExercises([squat, custom])).toEqual([custom])
+    expect(completeExercises([])).toEqual([])
+  })
+
+  it('garde le poids et les répétitions dans les limites', () => {
+    expect(stepLoad({ ...squat, loadKg: 60 }, 1)).toBe(62.5)
+    expect(stepLoad({ ...squat, loadKg: 0 }, -1)).toBe(0)
+    expect(stepLoad({ ...squat, loadKg: 1000 }, 1)).toBe(1000)
+    expect(stepReps({ ...squat, reps: 1 }, -1)).toBe(1)
+    expect(stepReps({ ...squat, reps: 3600 }, 1)).toBe(3600)
+  })
+
+  it('retrouve un exercice créé dans une séance type', () => {
+    expect(customExercises([{ exercises: [squat, custom] }])).toEqual([
+      { name: 'Tirage maison', zone: 'bac' },
+    ])
+  })
+
+  it('valide une séance type et refuse un nom vide', () => {
+    const template = { name: 'Haut du corps', exercises: [squat], createdAt: 1 }
+    expect(recordSchemas.sessionTemplate.safeParse(template).success).toBe(true)
+    expect(recordSchemas.sessionTemplate.safeParse({ ...template, name: ' ' }).success).toBe(false)
   })
 })
 

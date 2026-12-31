@@ -3,7 +3,7 @@ import type { Exercise, ZoneId } from '@forme/shared'
 import { computed } from 'vue'
 import { previousExercise, removeExercise, toggleSet, updateExercise } from '@/composables/useTraining'
 import { drawingUrl } from '@/domain/drawings'
-import { findInLibrary, unitOf, zonesOf } from '@/domain/exercises'
+import { findInLibrary, MAX_SETS, stepLoad, stepReps, unitOf, zonesOf } from '@/domain/exercises'
 import { formatKg, joinNames, upperFirst } from '@/domain/format'
 import { ZONE_NAMES } from '@/domain/zones'
 import ExerciseThumbnail from './ExerciseThumbnail.vue'
@@ -16,10 +16,6 @@ const props = defineProps<{
   currentSet: number
 }>()
 const isOpen = defineModel<boolean>('open', { required: true })
-
-const LOAD_STEP_KG = 2.5
-const MAX_SETS = 50
-const REPS_STEPS = { reps: 1, min: 1, s: 5 } as const
 
 const known = computed(() => findInLibrary(props.exercise.name))
 const unit = computed(() => unitOf(props.exercise))
@@ -36,14 +32,10 @@ const muscles = computed(() =>
 )
 const hasFreeDrawing = computed(() => known.value && known.value.endDrawing !== 'sac.svg')
 
-const changeLoad = (step: number) =>
-  updateExercise(props.index, { loadKg: Math.max(0, props.exercise.loadKg + step) })
-function changeReps(direction: 1 | -1) {
-  const step = REPS_STEPS[unit.value]
-  return updateExercise(props.index, {
-    reps: Math.max(step, props.exercise.reps + direction * step),
-  })
-}
+const changeLoad = (direction: 1 | -1) =>
+  updateExercise(props.index, { loadKg: stepLoad(props.exercise, direction) })
+const changeReps = (direction: 1 | -1) =>
+  updateExercise(props.index, { reps: stepReps(props.exercise, direction) })
 const setState = (isDone: boolean, position: number) => {
   if (isDone) return 'Faite'
   return position === props.currentSet ? 'En cours' : ''
@@ -72,8 +64,8 @@ const setHint = (isDone: boolean, position: number) =>
         v-if="unit === 'reps'"
         :value="formatKg(exercise.loadKg, 2)"
         :label="`charge, ${exercise.name}`"
-        @less="changeLoad(-LOAD_STEP_KG)"
-        @more="changeLoad(LOAD_STEP_KG)"
+        @less="changeLoad(-1)"
+        @more="changeLoad(1)"
       />
     </div>
     <div class="sets">

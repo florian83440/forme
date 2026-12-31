@@ -5,8 +5,10 @@ import { useRouter } from 'vue-router'
 import AppIcon from '@/components/AppIcon.vue'
 import ExerciseThumbnail from '@/components/ExerciseThumbnail.vue'
 import ScreenHeader from '@/components/ScreenHeader.vue'
+import { useExerciseTarget } from '@/composables/useExerciseTarget'
 import { isWide } from '@/composables/useLayout'
-import { addExercise, sessions, startGymSession } from '@/composables/useTraining'
+import { templates } from '@/composables/useTemplates'
+import { sessions } from '@/composables/useTraining'
 import { customExercises, LIBRARY, matchesExercise } from '@/domain/exercises'
 import { joinNames, normalizeText, upperFirst } from '@/domain/format'
 import { ZONE_NAMES } from '@/domain/zones'
@@ -14,10 +16,11 @@ import { ZONE_NAMES } from '@/domain/zones'
 const MIN_NAME_LENGTH = 2
 
 const router = useRouter()
+const target = useExerciseTarget()
 const query = ref('')
 
 const all = computed(() => [
-  ...customExercises(sessions.value).map(({ name, zone }) => ({
+  ...customExercises([...sessions.value, ...templates.value]).map(({ name, zone }) => ({
     name,
     zones: { [zone]: 3 },
     zone: zone as ZoneId | null,
@@ -37,11 +40,10 @@ const zoneNames = (zones: object) =>
   joinNames((Object.keys(zones) as ZoneId[]).map((zone) => ZONE_NAMES[zone]))
 
 async function add(name: string, zone: ZoneId | null) {
-  // Choisir un exercice sans séance en cours en démarre une.
-  await startGymSession()
-  await addExercise(name, zone)
+  const { add: addToTarget, path } = target.value
+  await addToTarget(name, zone)
   query.value = ''
-  if (!isWide.value) await router.push('/seance')
+  if (!isWide.value) await router.push(path)
 }
 </script>
 
@@ -51,7 +53,7 @@ async function add(name: string, zone: ZoneId | null) {
       title="Ajouter un exercice"
       tone="sport"
       :has-back="!isWide"
-      @back="router.push('/seance')"
+      @back="router.push(target.path)"
     />
     <div class="search">
       <label for="exercise-search" class="sr-only">Chercher un exercice ou un muscle</label>

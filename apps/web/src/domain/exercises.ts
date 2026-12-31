@@ -46,6 +46,11 @@ export const findInLibrary = (name: string) => libraryByName.get(name) ?? null
 
 const DEFAULT_REPS = 10
 const DEFAULT_SET_COUNT = 3
+const LOAD_STEP_KG = 2.5
+const MAX_LOAD_KG = 1000
+const REPS_STEPS: Record<ExerciseUnit, number> = { reps: 1, min: 1, s: 5 }
+const MAX_REPS = 3600
+export const MAX_SETS = 50
 const MINUTES_PER_SET = 4
 const MIN_MEASURED_MINUTES = 5
 const MAX_MEASURED_MINUTES = 240
@@ -55,6 +60,24 @@ export const unitOf = (exercise: Exercise): ExerciseUnit =>
   findInLibrary(exercise.name)?.unit ?? 'reps'
 export const zonesOf = (exercise: Exercise): ZoneWeights =>
   findInLibrary(exercise.name)?.zones ?? (exercise.zone ? { [exercise.zone]: 1 } : {})
+
+export const makeSets = (count: number, isDone: boolean) => Array<boolean>(count).fill(isDone)
+/** Mêmes exercices, avec toutes les séries faites ou toutes à faire. */
+export const withAllSets = (exercises: Exercise[], isDone: boolean): Exercise[] =>
+  exercises.map((exercise) => ({ ...exercise, sets: makeSets(exercise.sets.length, isDone) }))
+
+/** Exercices d'une séance notée après coup : ceux déjà cochés, sinon tout ce qui était prévu. */
+export function completeExercises(exercises: Exercise[]): Exercise[] {
+  const started = exercises.filter((exercise) => countDoneSets(exercise))
+  return started.length ? started : withAllSets(exercises, true)
+}
+
+export const stepLoad = ({ loadKg }: Exercise, direction: 1 | -1) =>
+  Math.min(MAX_LOAD_KG, Math.max(0, loadKg + direction * LOAD_STEP_KG))
+export function stepReps(exercise: Exercise, direction: 1 | -1): number {
+  const step = REPS_STEPS[unitOf(exercise)]
+  return Math.min(MAX_REPS, Math.max(step, exercise.reps + direction * step))
+}
 
 /** Reprend le poids et les répétitions de la dernière fois, sinon les valeurs de départ. */
 export function startExercise(
@@ -68,7 +91,7 @@ export function startExercise(
     zone,
     reps: previous?.reps ?? known?.defaultReps ?? DEFAULT_REPS,
     loadKg: previous?.loadKg ?? known?.defaultLoadKg ?? 0,
-    sets: Array<boolean>(previous?.sets.length || DEFAULT_SET_COUNT).fill(false),
+    sets: makeSets(previous?.sets.length || DEFAULT_SET_COUNT, false),
   }
 }
 
@@ -88,8 +111,10 @@ export function measureMinutes(exercises: Exercise[], startedAt: number | null, 
   return Math.max(1, setCount * MINUTES_PER_SET)
 }
 
-/** Exercices créés à la main dans les séances passées, pour les retrouver dans la liste. */
-export function customExercises(sessions: Session[]): { name: string; zone: ZoneId }[] {
+/** Exercices créés à la main dans les séances et les séances types, pour les retrouver dans la liste. */
+export function customExercises(
+  sessions: Pick<Session, 'exercises'>[],
+): { name: string; zone: ZoneId }[] {
   const found = new Map<string, { name: string; zone: ZoneId }>()
   for (const { exercises } of sessions) {
     for (const { name, zone } of exercises) {

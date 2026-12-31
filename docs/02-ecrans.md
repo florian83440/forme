@@ -54,12 +54,16 @@ Navigation en bas : Aujourd'hui, Noter, Sport, Bilan. Format de référence : 39
 
 - Séances de la semaine, faites ou prévues, et décompte par sport. Toucher une séance la modifie
 - Ajout en texte (« course 6 km 32 min dur ») ou par boutons : sport, jour, durée, distance, ressenti. Allure ou vitesse calculée. Suppression possible
+- Une séance de salle déjà faite se détaille après coup : « Noter les exercices faits » enregistre la séance, puis ouvre ses exercices, à remplir un par un ou avec une séance type
+- « Mes séances types » ouvre l'onglet du même nom, si la salle fait partie des sports choisis
 
 ## Séance en cours (`07-seance`, `08-detail-exercice`, `09-choisir-un-exercice`)
 
 - Liste d'exercices : poids réglable par 2,5 kg, une case par série (Faite, En cours, à venir), « + » pour une série de plus
 - Toucher le dessin ouvre le départ et la fin du mouvement, les muscles, un conseil, le réglage des répétitions et « Retirer »
 - « Ajouter un exercice » : recherche par nom ou muscle, création d'un exercice absent avec sa zone
+- Deux onglets : « En cours » et « Séances types »
+- « Séances types » : créer, renommer, modifier ou supprimer une séance type, sans séance en cours. Démarrer avec elle remplit la séance du jour. Les séances déjà faites ne changent pas
 - « Terminer la séance » demande le ressenti : Facile, Moyen, Dur, À fond
 
 ## Sport, Charge (`11-charge-et-fatigue`, `12-progressions`)

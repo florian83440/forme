@@ -1,8 +1,8 @@
 import type { Exercise, Session, ZoneId } from '@forme/shared'
 import { computed, ref } from 'vue'
-import { deleteRecord, saveRecord, type WithId } from '@/data/records'
+import { deleteRecord, findRecord, saveRecord, type WithId } from '@/data/records'
 import { addDays, DAYS_PER_WEEK, startOfWeek, weekDates } from '@/domain/dates'
-import { measureMinutes, startExercise } from '@/domain/exercises'
+import { completeExercises, makeSets, measureMinutes, startExercise, withAllSets } from '@/domain/exercises'
 import { lastDetailedSession, lastExercise } from '@/domain/progress'
 import { activateSport, sessions } from './useSports'
 import { today } from './useToday'
@@ -94,6 +94,35 @@ export const repeatPreviousSession = () =>
       startExercise(exercise.name, exercise.zone, exercise),
     ),
   })
+
+/** Remplit la séance du jour, sans toucher à une séance qui a déjà des exercices. */
+export async function startFromTemplate(exercises: Exercise[]): Promise<void> {
+  await startGymSession()
+  if (!gymSession.value?.exercises.length) {
+    await updateGym({ exercises: withAllSets(exercises, false) })
+  }
+}
+
+export async function updatePastExercises(id: string, exercises: Exercise[]): Promise<void> {
+  const session = findRecord('session', id)
+  if (session) await saveSession({ ...session, exercises }, id)
+}
+
+export async function addPastExercise(
+  id: string,
+  name: string,
+  zone: ZoneId | null,
+): Promise<void> {
+  const added = startExercise(name, zone, previousExercise(name))
+  await updatePastExercises(id, [
+    ...(findRecord('session', id)?.exercises ?? []),
+    { ...added, sets: makeSets(added.sets.length, true) },
+  ])
+}
+
+/** Prépare une séance enregistrée comme faite pour le détail de ses exercices. */
+export const completePastExercises = (id: string) =>
+  updatePastExercises(id, completeExercises(findRecord('session', id)?.exercises ?? []))
 
 export const updateExercise = (index: number, changes: Partial<Exercise>) =>
   updateGym({

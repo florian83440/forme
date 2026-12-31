@@ -2,8 +2,16 @@
 import { isWide } from '@/composables/useLayout'
 import AppIcon from './AppIcon.vue'
 
-/** En-tête des panneaux : titre principal sur téléphone, titre secondaire sur ordinateur. */
-defineProps<{ title: string; tone: 'nutrition' | 'sport'; hasBack?: boolean }>()
+/**
+ * En-tête des panneaux : titre principal sur téléphone, titre secondaire sur ordinateur.
+ * « isMain » : l'écran occupe la page, son titre reste le principal partout.
+ */
+defineProps<{
+  title: string
+  tone: 'nutrition' | 'sport'
+  hasBack?: boolean
+  isMain?: boolean
+}>()
 defineEmits<{ back: [] }>()
 </script>
 
@@ -13,7 +21,7 @@ defineEmits<{ back: [] }>()
       <button v-if="hasBack" class="back" type="button" aria-label="Retour" @click="$emit('back')">
         <AppIcon name="back" :stroke="2.6" />
       </button>
-      <component :is="isWide ? 'h2' : 'h1'">{{ title }}</component>
+      <component :is="isWide && !isMain ? 'h2' : 'h1'">{{ title }}</component>
       <slot name="action" />
     </div>
     <slot />

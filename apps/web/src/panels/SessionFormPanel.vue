@@ -17,7 +17,7 @@ import {
 } from '@/composables/useSessionForm'
 import { allSports } from '@/composables/useSports'
 import { today } from '@/composables/useToday'
-import { gymSession, startGymSession } from '@/composables/useTraining'
+import { completePastExercises, gymSession, startGymSession } from '@/composables/useTraining'
 import {
   formatLongDate,
   formatShortDate,
@@ -64,6 +64,9 @@ const canDetail = computed(
     (sessionForm.id === null || sessionForm.id === gymSession.value?.id),
 )
 
+/** Une séance de salle déjà faite se détaille après coup, quel que soit le jour. */
+const canDetailLater = computed(() => sport.value.id === 'gym' && !isFormAhead.value)
+
 const close = () => {
   resetSessionForm()
   return router.push('/sport')
@@ -74,6 +77,18 @@ async function save() {
   try {
     await submitSessionForm()
     await close()
+  } finally {
+    isSaving.value = false
+  }
+}
+async function saveAndDetail() {
+  if (isSaving.value) return
+  isSaving.value = true
+  try {
+    const id = await submitSessionForm()
+    if (!id) return
+    await completePastExercises(id)
+    await router.push(`/sport/seance/${id}`)
   } finally {
     isSaving.value = false
   }
@@ -178,7 +193,16 @@ onBeforeUnmount(() => resetSessionForm())
       </div>
       <p class="info" aria-live="polite">{{ summary }}</p>
       <button v-if="canDetail" type="button" class="button" @click="detail">
-        Remplir exercice par exercice
+        Faire la séance en direct
+      </button>
+      <button
+        v-if="canDetailLater"
+        type="button"
+        class="button"
+        :disabled="!formMinutes || isSaving"
+        @click="saveAndDetail"
+      >
+        {{ formMinutes ? 'Noter les exercices faits' : 'Indique la durée pour noter les exercices' }}
       </button>
       <button v-if="sessionForm.id" type="button" class="link-button" @click="drop">
         {{ isConfirmingDrop ? 'Confirmer la suppression' : 'Supprimer cette séance' }}

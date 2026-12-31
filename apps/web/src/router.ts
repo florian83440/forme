@@ -5,8 +5,10 @@ import SessionFormPanel from './panels/SessionFormPanel.vue'
 import AccountView from './views/AccountView.vue'
 import DashboardView from './views/DashboardView.vue'
 import GymView from './views/GymView.vue'
+import PastSessionView from './views/PastSessionView.vue'
 import ReviewView from './views/ReviewView.vue'
 import SportView from './views/SportView.vue'
+import TemplateView from './views/TemplateView.vue'
 import TodayView from './views/TodayView.vue'
 import TrackView from './views/TrackView.vue'
 import WeekView from './views/WeekView.vue'
@@ -67,13 +69,43 @@ export const router = createRouter({
       path: '/seance',
       name: 'gym',
       components: { default: GymView, page: GymView, panel: ExercisePicker },
-      meta: { title: 'Séance en cours', tab: 'sport', section: 'gym' },
+      meta: { title: 'Séance en cours', tab: 'sport', section: 'gym', needsGymSession: true },
     },
     {
       path: '/seance/exercices',
       name: 'exercise-picker',
       components: { default: ExercisePicker, page: GymView, panel: ExercisePicker },
-      meta: { title: 'Ajouter un exercice', tab: 'sport', section: 'gym' },
+      meta: { title: 'Ajouter un exercice', tab: 'sport', section: 'gym', needsGymSession: true },
+    },
+    {
+      path: '/seance/types',
+      name: 'templates',
+      components: { default: GymView, page: GymView },
+      meta: { title: 'Séances types', tab: 'sport', section: 'gym' },
+    },
+    {
+      path: '/seance/types/:id',
+      name: 'template',
+      components: { default: TemplateView, page: TemplateView, panel: ExercisePicker },
+      meta: { title: 'Séance type', tab: 'sport', section: 'gym', edits: 'template' },
+    },
+    {
+      path: '/seance/types/:id/exercices',
+      name: 'template-exercises',
+      components: { default: ExercisePicker, page: TemplateView, panel: ExercisePicker },
+      meta: { title: 'Ajouter un exercice', tab: 'sport', section: 'gym', edits: 'template' },
+    },
+    {
+      path: '/sport/seance/:id',
+      name: 'past-session',
+      components: { default: PastSessionView, page: PastSessionView, panel: ExercisePicker },
+      meta: { title: 'Séance faite', tab: 'sport', section: 'week', edits: 'past-session' },
+    },
+    {
+      path: '/sport/seance/:id/exercices',
+      name: 'past-session-exercises',
+      components: { default: ExercisePicker, page: PastSessionView, panel: ExercisePicker },
+      meta: { title: 'Ajouter un exercice', tab: 'sport', section: 'week', edits: 'past-session' },
     },
     {
       path: '/bilan',

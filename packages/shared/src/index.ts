@@ -6,6 +6,7 @@ export const SLOT_COUNT = 4
 export const SPORT_COLORS = ['orange', 'violet', 'blue', 'green'] as const
 export const THEME_IDS = ['orange', 'blue', 'green', 'violet', 'pink'] as const
 export const MAX_SPORT_NAME_LENGTH = 30
+export const MAX_TEMPLATE_NAME_LENGTH = 40
 export const ZONE_IDS = ['sho', 'thi', 'pec', 'glu', 'bac', 'cal', 'arm', 'abs'] as const
 export const MAX_CHANGES_PER_SYNC = 500
 export const MIN_PASSWORD_LENGTH = 12
@@ -70,6 +71,8 @@ const exerciseSchema = z.object({
   sets: z.array(z.boolean()).max(50),
 })
 
+const exercisesSchema = z.array(exerciseSchema).max(60)
+
 const sessionSchema = z.object({
   date: isoDate,
   /** Sport du catalogue (« run ») ou créé par la personne (uuid). */
@@ -78,9 +81,16 @@ const sessionSchema = z.object({
   effort: z.number().min(1).max(10),
   km: z.number().min(0).max(1000),
   isDone: z.boolean(),
-  exercises: z.array(exerciseSchema).max(60),
+  exercises: exercisesSchema,
   /** Heure de la première série cochée, pour mesurer la durée réelle. */
   startedAt: z.number().nullable(),
+  createdAt: z.number(),
+})
+
+/** Une séance de salle préparée à l'avance. Ses séries restent toutes à faire. */
+const sessionTemplateSchema = z.object({
+  name: z.string().trim().min(1).max(MAX_TEMPLATE_NAME_LENGTH),
+  exercises: exercisesSchema,
   createdAt: z.number(),
 })
 
@@ -121,6 +131,7 @@ export const recordSchemas = {
   usual: usualSchema,
   slip: slipSchema,
   session: sessionSchema,
+  sessionTemplate: sessionTemplateSchema,
   product: productSchema,
   tour: tourSchema,
   sport: sportSchema,
@@ -139,6 +150,7 @@ export type Usual = RecordDataMap['usual']
 export type Slip = RecordDataMap['slip']
 export type Exercise = z.infer<typeof exerciseSchema>
 export type Session = RecordDataMap['session']
+export type SessionTemplate = RecordDataMap['sessionTemplate']
 export type Product = RecordDataMap['product']
 export type SavedSport = RecordDataMap['sport']
 export type SportColor = (typeof SPORT_COLORS)[number]

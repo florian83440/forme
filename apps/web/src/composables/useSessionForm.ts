@@ -75,11 +75,12 @@ export function writeSessionText(text: string): void {
   Object.assign(sessionForm, { ...parseSessionText(text, activeSports.value), text })
 }
 
-export async function submitSessionForm(): Promise<void> {
+/** Renvoie l'id de la séance, ou null si le formulaire est incomplet. */
+export async function submitSessionForm(): Promise<string | null> {
   const sport = formSport.value.id
-  if (!formMinutes.value || !sport) return
+  if (!formMinutes.value || !sport) return null
   const { id, original, date, effort } = sessionForm
-  await saveSession(
+  return saveSession(
     {
       date,
       sport,

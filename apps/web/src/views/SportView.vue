@@ -101,6 +101,14 @@ onBeforeUnmount(() => {
       >
         Ajouter une séance
       </button>
+      <button
+        v-if="findSport('gym').isActive"
+        type="button"
+        class="button templates"
+        @click="router.push('/seance/types')"
+      >
+        Mes séances types
+      </button>
     </div>
     <div v-else-if="tab === 'load'" class="scroll sections">
       <FitnessSection :height="150" />
@@ -182,6 +190,10 @@ li {
 }
 .main {
   margin-top: 16px;
+}
+.templates {
+  width: 100%;
+  margin-top: 8px;
 }
 .sections > * {
   padding: 18px var(--marge);
