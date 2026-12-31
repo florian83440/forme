@@ -1,0 +1,382 @@
+/*
+ * Rôles de couleur de la charte Granit. Les composants n'utilisent que ces rôles
+ * ou les jetons de docs/charte/tokens.css, jamais une couleur en dur.
+ */
+:root {
+  --police: 'Lexend Variable', Lexend, system-ui, sans-serif;
+
+  --nutrition: var(--pierre);
+  --nutrition-ombre: var(--pierre-ombre);
+  --sport: var(--sapin);
+  --sport-texte: var(--blanc);
+  --sport-accent: var(--sapin);
+  --sport-profond: var(--sapin-profond);
+  --fond-doux: var(--piste);
+  --contour: var(--pierre);
+  --contour-fort: var(--pierre-ombre);
+  --jauge-energie: var(--sapin);
+  --jauge-proteines: var(--ocre-fonce);
+  --effet-ecart: var(--ocre-fonce);
+  --charge-0: var(--piste);
+  --charge-1: var(--sapin-pale);
+  --charge-2: var(--sapin-moyen);
+  --charge-3: var(--sapin);
+  --marge: var(--espace-5);
+  --titre: 30px;
+
+  /* Assiette et silhouette : dessins, couleurs reprises de la maquette. */
+  --assiette-bord: #d5e2d3;
+  --assiette-fond: #e6eee1;
+  --assiette-parts: #9fb8a6;
+  --silhouette-peau: #e9e9e4;
+  --silhouette-contour: #e2e2dc;
+  --aliment-cereale: #e2b778;
+  --aliment-banane: #fff0b8;
+  --aliment-banane-vive: #ffe99a;
+  --aliment-banane-coeur: #d9b25a;
+  --aliment-myrtille: #4c4aa8;
+  --aliment-riz: #fffdf4;
+  --aliment-poulet: #c9793a;
+  --aliment-poulet-grille: #8a4a1c;
+  --aliment-brocoli: #2f8f4e;
+  --aliment-brocoli-clair: #3da65f;
+  --aliment-yaourt: #ffd9e4;
+  --aliment-framboise: #c8204f;
+  --aliment-fraise: #e23b69;
+  --aliment-salade: #bfe0a4;
+  --aliment-saumon: #ff7466;
+  --aliment-saumon-clair: #ffd0c4;
+}
+
+/* Version vive, sur ordinateur. Même seuil que composables/useLayout.ts. */
+@media (min-width: 1180px) {
+  :root {
+    --nutrition: var(--vif-soleil);
+    --nutrition-ombre: var(--vif-soleil-ombre);
+    --sport: var(--vif-orange);
+    --sport-texte: var(--charbon);
+    --sport-accent: var(--vif-orange-fonce);
+    --sport-profond: var(--vif-orange-profond);
+    --fond-doux: var(--vif-creme);
+    --contour: var(--vif-contour);
+    --contour-fort: var(--vif-soleil-ombre);
+    --jauge-energie: var(--vif-energie);
+    --jauge-proteines: var(--vif-proteines);
+    --effet-ecart: var(--vif-energie);
+    --charge-0: var(--vif-creme);
+    --charge-1: var(--vif-orange-doux);
+    --charge-2: var(--vif-orange-moyen);
+    --charge-3: var(--vif-orange-fonce);
+    --titre: 36px;
+    --assiette-bord: #f6e2c0;
+    --assiette-fond: #fdf5e6;
+    --assiette-parts: #d9b98c;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--blanc);
+  color: var(--charbon);
+  color-scheme: light;
+  font: 400 16px/1.35 var(--police);
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.15;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--charbon);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Structure d'un écran : en-tête, contenu qui défile, action en bas */
+.screen {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.content {
+  padding: 18px var(--marge) 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.footer {
+  flex: none;
+  padding: 10px var(--marge) 12px;
+  border-top: 1px solid var(--ligne);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stack.tight {
+  gap: var(--espace-1);
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.columns {
+  display: grid;
+  gap: 6px;
+}
+.columns.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.columns.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.columns.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.columns.seven {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* Textes */
+.page-title {
+  font-size: var(--titre);
+  line-height: 1;
+}
+.section-title {
+  font-size: 19px;
+}
+.muted {
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+.small {
+  font-size: 13px;
+  color: var(--texte-doux);
+}
+.note {
+  font-size: 15px;
+}
+.big-number {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.error {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Boutons */
+.button {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 2px solid var(--charbon);
+  border-radius: var(--rayon-bouton);
+  font-weight: 700;
+}
+.button.primary {
+  background: var(--charbon);
+  color: var(--blanc);
+}
+.button.main {
+  width: 100%;
+  min-height: 54px;
+  font-size: 17px;
+}
+.button.compact {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+.button.soft {
+  border-color: var(--fond-doux);
+  background: var(--fond-doux);
+}
+.button.primary:disabled {
+  border-color: var(--fond-doux);
+  background: var(--fond-doux);
+  color: var(--texte-doux);
+}
+.link-button {
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.round-button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--fond-doux);
+  display: grid;
+  place-items: center;
+}
+
+/* Choix dans une grille */
+.option {
+  min-height: 46px;
+  padding: 0 2px;
+  border: 2px solid var(--contour);
+  border-radius: var(--rayon-champ);
+  background: var(--blanc);
+  font-size: 15px;
+  font-weight: 600;
+}
+.seven > .option {
+  padding: 0;
+  font-size: 14px;
+}
+.option[aria-pressed='true'] {
+  border-color: var(--charbon);
+  background: var(--charbon);
+  color: var(--blanc);
+}
+.option.sport[aria-pressed='true'] {
+  border-color: var(--sport);
+  background: var(--sport);
+  color: var(--sport-texte);
+}
+.option.light[aria-pressed='true'] {
+  border-color: var(--charbon);
+  background: var(--fond-doux);
+  color: var(--charbon);
+}
+
+/* Champs */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+.input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--rayon-champ);
+  background: var(--fond-doux);
+  font-size: 17px;
+  font-weight: 400;
+}
+.input::placeholder {
+  color: var(--texte-doux);
+}
+.card {
+  padding: 16px 18px;
+  border-radius: var(--rayon-carte);
+  background: var(--fond-doux);
+}
+.info {
+  padding: 14px 16px;
+  border-radius: var(--rayon-champ);
+  background: var(--fond-doux);
+  font-size: 15px;
+}
+.list-row {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ligne);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.list-row > .texts {
+  flex: 1 1 0;
+}
+.texts {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow-wrap: anywhere;
+}
+.texts > strong {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (min-width: 1180px) {
+  .page .content,
+  .page .footer {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .page .section-title {
+    font-size: 21px;
+  }
+}

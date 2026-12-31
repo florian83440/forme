@@ -1,0 +1,327 @@
+import type { Exercise, Meal, Profile, Session, SportId } from '@forme/shared'
+import examples from '@root/donnees/exemples-de-calcul.json'
+import { describe, expect, it } from 'vitest'
+import { addDays, daysBetween, startOfWeek, weekdayIndex } from '@/domain/dates'
+import { matchesExercise, measureMinutes, startExercise } from '@/domain/exercises'
+import { parseMealText } from '@/domain/foodParser'
+import { formatDecimal, formatDuration, formatNumber, parsePositive } from '@/domain/format'
+import { fitnessBetween, fitnessCurve, formLevel } from '@/domain/load'
+import { computeNeeds, forecastGoal, isBelowResting, isGoalVeryLow } from '@/domain/needs'
+import {
+  describeMeal,
+  draftTotals,
+  emptyDraft,
+  favoriteUsual,
+  requiredMeals,
+  slipKcal,
+} from '@/domain/nutrition'
+import { exerciseProgress, fiveKmChange, mainLiftChange, weightTrend } from '@/domain/progress'
+import { describePace, parseSessionText } from '@/domain/sports'
+import { computeZones, FATIGUE_LEVELS, recoveryDays, zoneShares } from '@/domain/zones'
+
+const SPORT_BY_INDEX: SportId[] = ['gym', 'combat', 'run', 'ride']
+const MONDAY = '2026-12-28'
+const WEDNESDAY = '2026-12-30'
+
+const session = (values: Partial<Session>): Session => ({
+  date: MONDAY,
+  sport: 'gym',
+  minutes: 60,
+  effort: 6,
+  km: 0,
+  isDone: true,
+  exercises: [],
+  startedAt: null,
+  createdAt: 0,
+  ...values,
+})
+const exercise = (values: Partial<Exercise>): Exercise => ({
+  name: 'Développé couché',
+  zone: null,
+  reps: 8,
+  loadKg: 60,
+  sets: [true, true, true],
+  ...values,
+})
+const profile: Profile = {
+  goalKg: 74,
+  heightCm: 178,
+  ageYears: 32,
+  sex: null,
+  ratePerWeekKg: 0.5,
+  targetKcal: 2300,
+  targetProtein: 160,
+  targetDays: 5,
+  targetSessions: 7,
+  isWeekendLight: false,
+}
+
+describe('texte vers calories', () => {
+  for (const [text, expected] of Object.entries(examples.repasEnTexte)) {
+    it(text, () => {
+      const lines = parseMealText(text).map((line) => ({
+        nom: line.name,
+        grammes: line.name ? line.grams : null,
+        kcal: line.kcal,
+        proteines: line.protein,
+        cuit: line.isCooked,
+        portionSupposee: line.isPortionGuessed,
+      }))
+      expect(lines).toEqual(expected)
+    })
+  }
+
+  it('donne 456 kcal et 45 g de protéines pour l’exemple de référence', () => {
+    const draft = { ...emptyDraft(), text: '80g pates, 150 poulet' }
+    expect(draftTotals(1, draft)).toEqual({ kcal: 456, protein: 45 })
+    expect(describeMeal(1, draft)).toBe('Pâtes 80 g, poulet 150 g')
+  })
+
+  it('le bouton cru ou cuit passe avant le texte', () => {
+    expect(parseMealText('100 g riz cuit', { Riz: false })[0]).toMatchObject({
+      isCooked: false,
+      kcal: 350,
+    })
+  })
+
+  it('accepte un texte vide ou fait de séparateurs', () => {
+    expect(parseMealText('')).toEqual([])
+    expect(parseMealText(' , ;\n+ ')).toEqual([])
+  })
+})
+
+describe('repas', () => {
+  it('une estimation remplace le reste', () => {
+    expect(draftTotals(0, { ...emptyDraft(), estimate: 1 })).toEqual({ kcal: 500, protein: 20 })
+  })
+
+  it('le mode léger demande deux repas le week-end seulement', () => {
+    expect(requiredMeals('2027-01-02', true)).toBe(2)
+    expect(requiredMeals('2027-01-02', false)).toBe(3)
+    expect(requiredMeals(WEDNESDAY, true)).toBe(3)
+  })
+
+  it('propose l’habituel le plus noté', () => {
+    const usual = (id: string, createdAt: number) => ({
+      id, slot: 0, name: id, kcal: 100, protein: 1, createdAt,
+    })
+    const meal = (date: string, usualId: string): Meal => ({
+      ...emptyDraft(), date, slot: 0, kcal: 100, protein: 1,
+      items: [{ usualId, name: usualId, kcal: 100, protein: 1 }],
+    })
+    const usuals = [usual('a', 1), usual('b', 2)]
+    expect(favoriteUsual(usuals, [])?.id).toBe('a')
+    expect(favoriteUsual(usuals, [meal('2026-01-01', 'b')])?.id).toBe('b')
+    expect(favoriteUsual([], [])).toBeNull()
+  })
+
+  it('arrondit un écart à la dizaine', () => {
+    expect(slipKcal(590, 0.6)).toBe(350)
+  })
+})
+
+describe('séances en texte', () => {
+  for (const [text, { k, km, min, rpe }] of Object.entries<{
+    k: number
+    km?: string
+    min: string
+    rpe?: number
+  }>(examples.seancesEnTexte)) {
+    it(text, () => {
+      expect(parseSessionText(text)).toEqual({
+        sport: SPORT_BY_INDEX[k],
+        minutes: min,
+        ...(km && { km }),
+        ...(rpe && { effort: rpe }),
+      })
+    })
+  }
+
+  it('calcule l’allure ou la vitesse', () => {
+    expect(describePace('run', 32, 6)).toBe('5 min 20 au km')
+    expect(describePace('ride', 45, 18)).toBe('24 km/h de moyenne')
+    expect(describePace('run', 32, 0)).toBe('')
+  })
+})
+
+describe('besoins', () => {
+  const expected = examples.profilExemple.besoins
+  const needs = computeNeeds(profile, expected.w)!
+
+  it('reprend les valeurs de la maquette', () => {
+    expect(needs.resting).toBeCloseTo(expected.base)
+    expect(needs.total).toBeCloseTo(expected.burn)
+    expect(needs.direction).toBe(expected.way)
+    expect(needs.advisedProtein).toBe(expected.prot)
+    expect(needs.weeklyDeficit).toBe(expected.deficit)
+  })
+
+  it('annonce la date du poids visé', () => {
+    const forecast = forecastGoal(needs, 78, 74)!
+    expect(formatDecimal(forecast.pacePerWeekKg)).toBe('0,5')
+    expect(addDays(WEDNESDAY, forecast.weeks * 7)).toBe('2027-02-24')
+  })
+
+  it('n’annonce rien si les calories ne mènent pas à l’objectif', () => {
+    const tooMuch = computeNeeds({ ...profile, targetKcal: 4000 }, 78)!
+    expect(forecastGoal(tooMuch, 78, 74)).toBeNull()
+  })
+
+  it('ne conseille jamais moins que la dépense au repos', () => {
+    const fast = { ...profile, targetSessions: 1, ratePerWeekKg: 1 }
+    const result = computeNeeds(fast, 78)!
+    expect(result.advisedKcal).toBeGreaterThanOrEqual(Math.floor(result.resting / 50) * 50)
+  })
+
+  it('attend un profil complet', () => {
+    expect(computeNeeds(profile, null)).toBeNull()
+    expect(computeNeeds({ ...profile, ageYears: null }, 78)).toBeNull()
+  })
+
+  it('signale un objectif trop bas', () => {
+    expect(isGoalVeryLow(55, 178)).toBe(true)
+    expect(isGoalVeryLow(74, 178)).toBe(false)
+    expect(isBelowResting(1500, needs)).toBe(true)
+    expect(isBelowResting(2300, needs)).toBe(false)
+  })
+})
+
+describe('charge et fatigue', () => {
+  const week = [
+    session({ date: MONDAY, sport: 'gym', minutes: 62, effort: 7 }),
+    session({ date: '2026-12-29', sport: 'combat', minutes: 90, effort: 8 }),
+  ]
+
+  it('donne la fatigue par zone de la maquette', () => {
+    const zones = computeZones(week, WEDNESDAY)
+    expect(zones.map(({ name, level }) => ({ zone: name, niveau: FATIGUE_LEVELS[level] }))).toEqual(
+      examples.fatigueParZoneMercredi,
+    )
+    const shoulders = zones.find(({ id }) => id === 'sho')!
+    expect(shoulders.loadBySport.map(({ load }) => load)).toEqual([87, 108])
+    expect(recoveryDays(shoulders.fatigue)).toBe(2)
+  })
+
+  it('compte les séances de la semaine passée, pas celles à venir', () => {
+    const zones = computeZones(week, addDays(MONDAY, 7))
+    expect(zones.some(({ fatigue }) => fatigue > 5)).toBe(true)
+    expect(computeZones(week, addDays(MONDAY, -1)).every(({ fatigue }) => !fatigue)).toBe(true)
+  })
+
+  it('répartit une séance détaillée selon les séries faites', () => {
+    const shares = zoneShares(
+      session({
+        exercises: [
+          exercise({ sets: [true, true, false] }),
+          exercise({ name: 'Mollets debout', sets: [true, true] }),
+          exercise({ name: 'Squat', sets: [false] }),
+        ],
+      }),
+    )
+    expect(shares.cal).toBeCloseTo(0.5)
+    expect(shares.pec).toBeCloseTo(0.3)
+    expect(shares.thi).toBe(0)
+  })
+
+  it('reprend la courbe de la maquette', () => {
+    const base = [434, 720, 385, 720, 420, 196, 225]
+    const weeks: [string, number][] = [
+      ['1111011', 2850], ['1111011', 2700], ['1101011', 2550], ['1111011', 2980], ['1111111', 3050],
+    ]
+    const daily = weeks.flatMap(([days, total]) => {
+      const loads = base.map((load, index) => (days[index] === '1' ? load : 0))
+      const sum = loads.reduce((a, b) => a + b, 0)
+      return loads.map((load) => (load / sum) * total)
+    })
+    const last = fitnessCurve([...daily, 434, 720], 340).at(-1)!
+    expect([Math.round(last.fitness), Math.round(last.fatigue)]).toEqual([384, 439])
+    expect(formLevel(last)).toBe(2)
+  })
+
+  it('n’annonce pas une fatigue haute dès les premiers jours', () => {
+    const regular = [0, 2, 4].map((day) => session({ date: addDays(MONDAY, day) }))
+    const curve = fitnessBetween(regular, MONDAY, addDays(MONDAY, 6), addDays(MONDAY, 6))
+    expect(curve).toHaveLength(7)
+    expect(Math.max(...curve.map(formLevel))).toBeLessThan(3)
+  })
+
+  it('reste à zéro sans séance', () => {
+    const curve = fitnessBetween([], MONDAY, addDays(MONDAY, 6), MONDAY)
+    expect(curve).toHaveLength(7)
+    expect(curve.every(({ fitness }) => fitness === 0)).toBe(true)
+    expect(formLevel(curve[0]!)).toBe(0)
+  })
+})
+
+describe('exercices et progressions', () => {
+  it('mesure la durée réelle, ou compte 4 min par série', () => {
+    const work = [exercise({})]
+    const now = Date.UTC(2026, 0, 5, 12)
+    expect(measureMinutes(work, now - 55 * 60_000, now)).toBe(55)
+    expect(measureMinutes(work, now - 60_000, now)).toBe(12)
+    expect(measureMinutes(work, now - 10 * 3_600_000, now)).toBe(12)
+    expect(measureMinutes(work, null, now)).toBe(12)
+  })
+
+  it('reprend le dernier poids utilisé', () => {
+    expect(startExercise('Squat', null, null)).toMatchObject({ loadKg: 60, reps: 8 })
+    expect(
+      startExercise('Squat', null, exercise({ name: 'Squat', loadKg: 82.5 })),
+    ).toMatchObject({ loadKg: 82.5, sets: [false, false, false] })
+  })
+
+  it('cherche par nom ou par muscle', () => {
+    expect(matchesExercise('Squat', { thi: 3 }, 'cuisse')).toBe(true)
+    expect(matchesExercise('Curl marteau', { arm: 3 }, 'biceps')).toBe(true)
+    expect(matchesExercise('Tractions', { bac: 3, arm: 2 }, 'biceps')).toBe(false)
+  })
+
+  const history = [55, 57.5, 60].map((loadKg, index) =>
+    session({ date: addDays(MONDAY, index * 7), exercises: [exercise({ loadKg })] }),
+  )
+
+  it('repère un record', () => {
+    const [progress] = exerciseProgress(history, 'load')
+    expect(progress).toMatchObject({ name: 'Développé couché', gain: 5, isRecord: true })
+    expect(exerciseProgress(history, 'sets')[0]).toMatchObject({ gain: 0, isRecord: false })
+    expect(mainLiftChange(history)).toEqual({ name: 'Développé couché', gainKg: 5 })
+  })
+
+  it('compare les courses sur 5 km', () => {
+    const run = (date: string, minutes: number) => session({ date, sport: 'run', minutes, km: 5 })
+    expect(fiveKmChange([run('2026-01-10', 27), run('2026-01-01', 28)])).toBe(-60)
+    expect(fiveKmChange([run('2026-01-01', 28)])).toBeNull()
+  })
+
+  it('lisse le poids', () => {
+    const trend = weightTrend([
+      { date: '2026-01-02', kg: 82 },
+      { date: '2026-01-01', kg: 80 },
+    ])
+    expect(trend.map(({ trendKg }) => trendKg)).toEqual([80, 80.5])
+  })
+})
+
+describe('formats et dates', () => {
+  it('écrit les nombres à la française', () => {
+    expect(formatNumber(1400)).toBe('1\u00a0400')
+    expect(formatDecimal(62.5)).toBe('62,5')
+    expect(formatDuration(75)).toBe('1\u00a0h\u00a015')
+    expect(formatDuration(45)).toBe('45\u00a0min')
+  })
+
+  it('lit une saisie', () => {
+    expect(parsePositive('62,5')).toBe(62.5)
+    expect(parsePositive('1 400')).toBe(1400)
+    expect(parsePositive('abc')).toBe(0)
+    expect(parsePositive('-3')).toBe(0)
+  })
+
+  it('compte les jours malgré les changements d’heure et d’année', () => {
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01')
+    expect(addDays('2026-03-28', 2)).toBe('2026-03-30')
+    expect(daysBetween('2026-10-24', '2026-10-26')).toBe(2)
+    expect(weekdayIndex(MONDAY)).toBe(0)
+    expect(startOfWeek('2027-01-03')).toBe(MONDAY)
+  })
+})
