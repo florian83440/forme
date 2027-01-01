@@ -1,6 +1,6 @@
 import type { Session, WeighIn } from '@forme/shared'
 import type { IsoDate } from './dates'
-import { countDoneSets, unitOf } from './exercises'
+import { countDoneSets, topLoadKg, unitOf } from './exercises'
 
 export type ProgressMetric = 'load' | 'sets'
 
@@ -31,9 +31,9 @@ export function exerciseProgress(sessions: Session[], metric: ProgressMetric): E
   const history = new Map<string, ProgressPoint[]>()
   for (const { date, exercises } of detailedSessions(sessions)) {
     for (const exercise of exercises) {
-      const hasLoad = unitOf(exercise) === 'reps' && exercise.loadKg > 0
+      const hasLoad = unitOf(exercise) === 'reps' && topLoadKg(exercise) > 0
       if (!countDoneSets(exercise) || (metric === 'load' && !hasLoad)) continue
-      const value = metric === 'load' ? exercise.loadKg : countDoneSets(exercise)
+      const value = metric === 'load' ? topLoadKg(exercise) : countDoneSets(exercise)
       history.set(exercise.name, [...(history.get(exercise.name) ?? []), { date, value }])
     }
   }
@@ -74,8 +74,8 @@ export function mainLiftChange(sessions: Session[]): { name: string; gainKg: num
   const loads = new Map<string, number[]>()
   for (const { exercises } of detailedSessions(sessions)) {
     for (const exercise of exercises) {
-      if (unitOf(exercise) !== 'reps' || !exercise.loadKg || !countDoneSets(exercise)) continue
-      loads.set(exercise.name, [...(loads.get(exercise.name) ?? []), exercise.loadKg])
+      if (unitOf(exercise) !== 'reps' || !topLoadKg(exercise)) continue
+      loads.set(exercise.name, [...(loads.get(exercise.name) ?? []), topLoadKg(exercise)])
     }
   }
   const [main] = [...loads].sort((a, b) => b[1].length - a[1].length)

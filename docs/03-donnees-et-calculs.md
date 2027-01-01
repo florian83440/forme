@@ -12,8 +12,8 @@ Les règles ci-dessous sont celles de la maquette. Les seuils et répartitions m
 - **Écart** : date, type, quantité, calories
 - **Sport** : nom, distance ou non, couleur, zones travaillées, retiré ou non. Chacun choisit les siens dans un catalogue ou les crée. Un sport retiré garde ses séances
 - **Séance** : date, sport, durée, ressenti, distance, faite ou prévue, exercices
-- **Séance type** : nom, exercices avec séries, répétitions et poids. Salle uniquement
-- **Exercice de séance** : nom, zone, répétitions, poids, état de chaque série
+- **Séance type** : nom, exercices et leurs séries. Salle uniquement
+- **Exercice de séance** : nom, zone, séries. Chaque série a ses répétitions, son poids et son état. La progression suit la série faite la plus lourde
 
 ## Texte vers calories
 

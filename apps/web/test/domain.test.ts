@@ -5,6 +5,7 @@ import {
   type Profile,
   type SavedSport,
   type Session,
+  type ZoneId,
 } from '@forme/shared'
 import tokensCss from '@root/docs/charte/tokens.css?raw'
 import tokens from '@root/docs/charte/tokens.json'
@@ -12,13 +13,17 @@ import examples from '@root/donnees/exemples-de-calcul.json'
 import { describe, expect, it } from 'vitest'
 import { addDays, daysBetween, startOfWeek, weekdayIndex } from '@/domain/dates'
 import {
+  addSet,
+  changeSet,
   completeExercises,
   customExercises,
+  liftedKg,
+  loadRange,
   matchesExercise,
   measureMinutes,
+  repsRange,
   startExercise,
-  stepLoad,
-  stepReps,
+  stepSets,
   withAllSets,
 } from '@/domain/exercises'
 import { parseMealText } from '@/domain/foodParser'
@@ -63,13 +68,24 @@ const session = (values: Partial<Session>): Session => ({
   createdAt: 0,
   ...values,
 })
-const exercise = (values: Partial<Exercise>): Exercise => ({
-  name: 'Développé couché',
-  zone: null,
-  reps: 8,
-  loadKg: 60,
-  sets: [true, true, true],
-  ...values,
+interface ExerciseValues {
+  name?: string
+  zone?: ZoneId | null
+  reps?: number
+  loadKg?: number
+  /** Une entrée par série : faite ou non. */
+  sets?: boolean[]
+}
+const exercise = ({
+  name = 'Développé couché',
+  zone = null,
+  reps = 8,
+  loadKg = 60,
+  sets = [true, true, true],
+}: ExerciseValues): Exercise => ({
+  name,
+  zone,
+  sets: sets.map((isDone) => ({ reps, loadKg, isDone })),
 })
 const profile: Profile = {
   goalKg: 74,
@@ -302,10 +318,11 @@ describe('exercices et progressions', () => {
   })
 
   it('reprend le dernier poids utilisé', () => {
-    expect(startExercise('Squat', null, null)).toMatchObject({ loadKg: 60, reps: 8 })
+    const first = { loadKg: 60, reps: 8, isDone: false }
+    expect(startExercise('Squat', null, null).sets).toEqual([first, first, first])
     expect(
-      startExercise('Squat', null, exercise({ name: 'Squat', loadKg: 82.5 })),
-    ).toMatchObject({ loadKg: 82.5, sets: [false, false, false] })
+      startExercise('Squat', null, exercise({ name: 'Squat', loadKg: 82.5, sets: [true] })).sets,
+    ).toEqual([{ loadKg: 82.5, reps: 8, isDone: false }])
   })
 
   it('cherche par nom ou par muscle', () => {
@@ -467,27 +484,21 @@ describe('séances types et séances notées après coup', () => {
   const squat = exercise({ name: 'Squat', sets: [false, false, false] })
   const custom = exercise({ name: 'Tirage maison', zone: 'bac', sets: [true, false] })
 
+  const doneStates = (item: Exercise) => item.sets.map(({ isDone }) => isDone)
+
   it('remet toutes les séries à faire, sans modifier la séance type', () => {
     const source = [custom]
-    expect(withAllSets(source, false)[0]!.sets).toEqual([false, false])
-    expect(source[0]!.sets).toEqual([true, false])
+    expect(doneStates(withAllSets(source, false)[0]!)).toEqual([false, false])
+    expect(doneStates(source[0]!)).toEqual([true, false])
   })
 
   it('compte tout ce qui était prévu si rien n’est coché', () => {
-    expect(completeExercises([squat])[0]!.sets).toEqual([true, true, true])
+    expect(doneStates(completeExercises([squat])[0]!)).toEqual([true, true, true])
   })
 
-  it('garde seulement les exercices commencés s’il y en a', () => {
-    expect(completeExercises([squat, custom])).toEqual([custom])
+  it('garde seulement les séries faites s’il y en a', () => {
+    expect(completeExercises([squat, custom])).toEqual([{ ...custom, sets: [custom.sets[0]] }])
     expect(completeExercises([])).toEqual([])
-  })
-
-  it('garde le poids et les répétitions dans les limites', () => {
-    expect(stepLoad({ ...squat, loadKg: 60 }, 1)).toBe(62.5)
-    expect(stepLoad({ ...squat, loadKg: 0 }, -1)).toBe(0)
-    expect(stepLoad({ ...squat, loadKg: 1000 }, 1)).toBe(1000)
-    expect(stepReps({ ...squat, reps: 1 }, -1)).toBe(1)
-    expect(stepReps({ ...squat, reps: 3600 }, 1)).toBe(3600)
   })
 
   it('retrouve un exercice créé dans une séance type', () => {
@@ -500,6 +511,64 @@ describe('séances types et séances notées après coup', () => {
     const template = { name: 'Haut du corps', exercises: [squat], createdAt: 1 }
     expect(recordSchemas.sessionTemplate.safeParse(template).success).toBe(true)
     expect(recordSchemas.sessionTemplate.safeParse({ ...template, name: ' ' }).success).toBe(false)
+  })
+})
+
+describe('séries de charges et de répétitions différentes', () => {
+  const pyramid: Exercise = {
+    name: 'Squat',
+    zone: null,
+    sets: [
+      { reps: 10, loadKg: 60, isDone: true },
+      { reps: 8, loadKg: 70, isDone: true },
+      { reps: 6, loadKg: 80, isDone: false },
+    ],
+  }
+
+  it('calcule le total soulevé série par série', () => {
+    expect(liftedKg([pyramid])).toBe(10 * 60 + 8 * 70)
+  })
+
+  it('suit la série faite la plus lourde', () => {
+    const done = session({ exercises: [pyramid] })
+    expect(exerciseProgress([done], 'load')[0]!.points[0]!.value).toBe(70)
+  })
+
+  it('reprend chaque série la fois suivante', () => {
+    const next = startExercise('Squat', null, pyramid)
+    expect(next.sets.map(({ reps, loadKg }) => [reps, loadKg])).toEqual([[10, 60], [8, 70], [6, 80]])
+    expect(next.sets.some(({ isDone }) => isDone)).toBe(false)
+  })
+
+  it('change une seule série, et copie la dernière pour en ajouter une', () => {
+    const changed = changeSet(pyramid, 1, { loadKg: 72.5 })
+    expect(changed.sets.map(({ loadKg }) => loadKg)).toEqual([60, 72.5, 80])
+    expect(addSet(pyramid).sets.at(-1)).toEqual(pyramid.sets[2])
+  })
+
+  it('règle ensemble les séries à faire, sans toucher celles déjà faites', () => {
+    expect(stepSets(pyramid, 'loadKg', 1).sets.map(({ loadKg }) => loadKg)).toEqual([60, 70, 82.5])
+  })
+
+  it('garde les écarts et les limites en réglant toutes les séries', () => {
+    const [template] = withAllSets([pyramid], false)
+    expect(stepSets(template!, 'reps', 1).sets.map(({ reps }) => reps)).toEqual([11, 9, 7])
+    const light = exercise({ reps: 1, loadKg: 0, sets: [false] })
+    expect(stepSets(light, 'loadKg', -1).sets[0]!.loadKg).toBe(0)
+    expect(stepSets(light, 'reps', -1).sets[0]!.reps).toBe(1)
+  })
+
+  it('résume les valeurs', () => {
+    expect(loadRange(pyramid.sets)).toBe('60–80\u00a0kg')
+    expect(loadRange([pyramid.sets[0]!])).toBe('60\u00a0kg')
+    expect(repsRange(pyramid, pyramid.sets)).toBe('6–10 reps')
+  })
+
+  it('convertit une séance enregistrée avant les charges par série', () => {
+    const old = { name: 'Squat', zone: null, reps: 8, loadKg: 60, sets: [true, false] }
+    const parsed = recordSchemas.session.parse({ ...session({}), exercises: [old] })
+    expect(parsed.exercises).toEqual([exercise({ name: 'Squat', sets: [true, false] })])
+    expect(recordSchemas.session.parse(parsed)).toEqual(parsed)
   })
 })
 

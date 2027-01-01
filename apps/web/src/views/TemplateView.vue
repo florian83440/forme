@@ -90,7 +90,6 @@ async function handleStart() {
         </div>
         <ExerciseListEditor
           :exercises="template.exercises"
-          :has-done-sets="false"
           @change="updateTemplate(template.id, { exercises: $event })"
         />
         <p class="small">

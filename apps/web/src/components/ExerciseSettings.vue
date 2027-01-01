@@ -1,54 +1,65 @@
 <script setup lang="ts">
 import type { Exercise } from '@forme/shared'
 import { computed } from 'vue'
-import { makeSets, MAX_SETS, stepLoad, stepReps, unitOf } from '@/domain/exercises'
-import { formatKg, plural } from '@/domain/format'
+import { addSet, changeSet, loadRange, MAX_SETS, stepSets, unitOf } from '@/domain/exercises'
 import ExerciseThumbnail from './ExerciseThumbnail.vue'
 import NumberStepper from './NumberStepper.vue'
+import SetRow from './SetRow.vue'
 
-const props = defineProps<{
-  exercise: Exercise
-  /** true : les séries sont déjà faites. false : elles restent à faire. */
-  hasDoneSets: boolean
-}>()
-const emit = defineEmits<{ change: [changes: Partial<Exercise>]; remove: [] }>()
+const props = defineProps<{ exercise: Exercise }>()
+defineEmits<{ change: [exercise: Exercise]; remove: [] }>()
 
-const unit = computed(() => unitOf(props.exercise))
-const setCount = computed(
-  () => props.exercise.sets.filter((isDone) => isDone === props.hasDoneSets).length,
-)
-function changeSets(step: number) {
-  const count = Math.min(MAX_SETS, Math.max(1, setCount.value + step))
-  emit('change', { sets: makeSets(count, props.hasDoneSets) })
-}
+const hasLoad = computed(() => unitOf(props.exercise) === 'reps')
+const withoutSet = (position: number): Exercise => ({
+  ...props.exercise,
+  sets: props.exercise.sets.filter((_, index) => index !== position),
+})
 </script>
 
 <template>
-  <li>
-    <div class="title">
-      <ExerciseThumbnail :name="exercise.name" />
-      <strong>{{ exercise.name }}</strong>
+  <li class="exercise">
+    <div class="between">
+      <div class="title">
+        <ExerciseThumbnail :name="exercise.name" />
+        <strong>{{ exercise.name }}</strong>
+      </div>
+      <NumberStepper
+        v-if="hasLoad"
+        :value="loadRange(exercise.sets)"
+        :label="`charge de toutes les séries, ${exercise.name}`"
+        @less="$emit('change', stepSets(exercise, 'loadKg', -1))"
+        @more="$emit('change', stepSets(exercise, 'loadKg', 1))"
+      />
     </div>
-    <div class="settings">
-      <NumberStepper
-        :value="plural(setCount, 'série')"
-        :label="`séries, ${exercise.name}`"
-        @less="changeSets(-1)"
-        @more="changeSets(1)"
-      />
-      <NumberStepper
-        :value="`${exercise.reps} ${unit}`"
-        :label="`par série, ${exercise.name}`"
-        @less="$emit('change', { reps: stepReps(exercise, -1) })"
-        @more="$emit('change', { reps: stepReps(exercise, 1) })"
-      />
-      <NumberStepper
-        v-if="unit === 'reps'"
-        :value="formatKg(exercise.loadKg, 2)"
-        :label="`charge, ${exercise.name}`"
-        @less="$emit('change', { loadKg: stepLoad(exercise, -1) })"
-        @more="$emit('change', { loadKg: stepLoad(exercise, 1) })"
-      />
+    <ul>
+      <SetRow
+        v-for="(_, position) in exercise.sets"
+        :key="position"
+        :exercise="exercise"
+        :position="position"
+        @change="$emit('change', changeSet(exercise, position, $event))"
+      >
+        <button
+          type="button"
+          class="remove"
+          :disabled="exercise.sets.length === 1"
+          :aria-label="`Retirer la série ${position + 1}, ${exercise.name}`"
+          @click="$emit('change', withoutSet(position))"
+        >
+          ×
+        </button>
+      </SetRow>
+    </ul>
+    <div class="between">
+      <button
+        type="button"
+        class="button compact"
+        :disabled="exercise.sets.length >= MAX_SETS"
+        :aria-label="`Ajouter une série, ${exercise.name}`"
+        @click="$emit('change', addSet(exercise))"
+      >
+        Ajouter une série
+      </button>
       <button
         type="button"
         class="link-button"
@@ -62,7 +73,7 @@ function changeSets(step: number) {
 </template>
 
 <style scoped>
-li {
+.exercise {
   padding: 12px 0;
   border-bottom: 1px solid var(--ligne);
   display: flex;
@@ -70,6 +81,7 @@ li {
   gap: 8px;
 }
 .title {
+  flex: 1 1 0;
   min-width: 0;
   display: flex;
   align-items: center;
@@ -81,15 +93,13 @@ li {
   font-size: 18px;
   line-height: 1.15;
 }
-.settings {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 8px 4px;
+.remove {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
 }
-.settings > * {
-  justify-self: start;
-}
-.link-button {
-  padding: 0 12px;
+.remove:disabled {
+  visibility: hidden;
 }
 </style>

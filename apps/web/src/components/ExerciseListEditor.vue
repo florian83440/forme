@@ -5,18 +5,16 @@ import { useExerciseTarget } from '@/composables/useExerciseTarget'
 import { isWide } from '@/composables/useLayout'
 import ExerciseSettings from './ExerciseSettings.vue'
 
-const props = defineProps<{ exercises: Exercise[]; hasDoneSets: boolean }>()
+const props = defineProps<{ exercises: Exercise[] }>()
 const emit = defineEmits<{ change: [exercises: Exercise[]] }>()
 
 const router = useRouter()
 const target = useExerciseTarget()
 
-const change = (index: number, changes: Partial<Exercise>) =>
+const change = (index: number, changed: Exercise) =>
   emit(
     'change',
-    props.exercises.map((exercise, position) =>
-      position === index ? { ...exercise, ...changes } : exercise,
-    ),
+    props.exercises.map((exercise, position) => (position === index ? changed : exercise)),
   )
 const remove = (index: number) =>
   emit(
@@ -40,7 +38,6 @@ const remove = (index: number) =>
         v-for="(exercise, index) in exercises"
         :key="`${index}-${exercise.name}`"
         :exercise="exercise"
-        :has-done-sets="hasDoneSets"
         @change="change(index, $event)"
         @remove="remove(index)"
       />

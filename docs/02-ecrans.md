@@ -59,7 +59,8 @@ Navigation en bas : Aujourd'hui, Noter, Sport, Bilan. Format de référence : 39
 
 ## Séance en cours (`07-seance`, `08-detail-exercice`, `09-choisir-un-exercice`)
 
-- Liste d'exercices : poids réglable par 2,5 kg, une case par série (Faite, En cours, à venir), « + » pour une série de plus
+- Liste d'exercices : une ligne par série, avec ses répétitions, son poids et son état (Faite, En cours, À venir). Une série ajoutée copie la dernière
+- Le réglage en haut de l'exercice change le poids de toutes les séries à faire, par 2,5 kg
 - Toucher le dessin ouvre le départ et la fin du mouvement, les muscles, un conseil, le réglage des répétitions et « Retirer »
 - « Ajouter un exercice » : recherche par nom ou muscle, création d'un exercice absent avec sa zone
 - Deux onglets : « En cours » et « Séances types »

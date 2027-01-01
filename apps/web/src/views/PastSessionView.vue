@@ -62,7 +62,6 @@ const choices = computed(() => templates.value.filter(({ exercises }) => exercis
         </section>
         <ExerciseListEditor
           :exercises="session.exercises"
-          has-done-sets
           @change="updatePastExercises(session.id, $event)"
         />
         <p class="small">Tes changements s’enregistrent tout seuls.</p>

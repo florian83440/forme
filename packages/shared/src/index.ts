@@ -7,6 +7,9 @@ export const SPORT_COLORS = ['orange', 'violet', 'blue', 'green'] as const
 export const THEME_IDS = ['orange', 'blue', 'green', 'violet', 'pink'] as const
 export const MAX_SPORT_NAME_LENGTH = 30
 export const MAX_TEMPLATE_NAME_LENGTH = 40
+export const MAX_SETS = 50
+export const MAX_REPS = 3600
+export const MAX_LOAD_KG = 1000
 export const ZONE_IDS = ['sho', 'thi', 'pec', 'glu', 'bac', 'cal', 'arm', 'abs'] as const
 export const MAX_CHANGES_PER_SYNC = 500
 export const MIN_PASSWORD_LENGTH = 12
@@ -62,14 +65,25 @@ const slipSchema = z.object({
   createdAt: z.number(),
 })
 
-const exerciseSchema = z.object({
-  name,
-  /** Zone choisie pour un exercice créé à la main, null pour ceux de la bibliothèque. */
-  zone: zoneId.nullable(),
-  reps: z.number().int().min(1).max(3600),
-  loadKg: z.number().min(0).max(1000),
-  sets: z.array(z.boolean()).max(50),
+const reps = z.number().int().min(1).max(MAX_REPS)
+const loadKg = z.number().min(0).max(MAX_LOAD_KG)
+/** Zone choisie pour un exercice créé à la main, null pour ceux de la bibliothèque. */
+const exerciseKey = { name, zone: zoneId.nullable() }
+
+const exerciseSetSchema = z.object({ reps, loadKg, isDone: z.boolean() })
+const currentExerciseSchema = z.object({
+  ...exerciseKey,
+  sets: z.array(exerciseSetSchema).max(MAX_SETS),
 })
+/** Avant janvier 2027, les répétitions et la charge étaient communes à toutes les séries. */
+const uniformExerciseSchema = z
+  .object({ ...exerciseKey, reps, loadKg, sets: z.array(z.boolean()).max(MAX_SETS) })
+  .transform(({ name, zone, reps, loadKg, sets }) => ({
+    name,
+    zone,
+    sets: sets.map((isDone) => ({ reps, loadKg, isDone })),
+  }))
+const exerciseSchema = z.union([currentExerciseSchema, uniformExerciseSchema])
 
 const exercisesSchema = z.array(exerciseSchema).max(60)
 
@@ -149,6 +163,7 @@ export type MealItem = z.infer<typeof mealItemSchema>
 export type Usual = RecordDataMap['usual']
 export type Slip = RecordDataMap['slip']
 export type Exercise = z.infer<typeof exerciseSchema>
+export type ExerciseSet = z.infer<typeof exerciseSetSchema>
 export type Session = RecordDataMap['session']
 export type SessionTemplate = RecordDataMap['sessionTemplate']
 export type Product = RecordDataMap['product']

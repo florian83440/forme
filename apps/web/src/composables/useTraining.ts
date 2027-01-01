@@ -2,7 +2,7 @@ import type { Exercise, Session, ZoneId } from '@forme/shared'
 import { computed, ref } from 'vue'
 import { deleteRecord, findRecord, saveRecord, type WithId } from '@/data/records'
 import { addDays, DAYS_PER_WEEK, startOfWeek, weekDates } from '@/domain/dates'
-import { completeExercises, makeSets, measureMinutes, startExercise, withAllSets } from '@/domain/exercises'
+import { changeSet, completeExercises, countDoneSets, measureMinutes, startExercise, withAllSets } from '@/domain/exercises'
 import { lastDetailedSession, lastExercise } from '@/domain/progress'
 import { activateSport, sessions } from './useSports'
 import { today } from './useToday'
@@ -36,7 +36,7 @@ export const expectedSessions = computed(() =>
 )
 
 const hasStarted = (session: Session) =>
-  session.exercises.some((exercise) => exercise.sets.some(Boolean))
+  session.exercises.some((exercise) => countDoneSets(exercise) > 0)
 
 /** Séance de salle à remplir : celle du jour, ou celle commencée hier soir. */
 export const gymSession = computed<SavedSession | null>(() => {
@@ -116,7 +116,7 @@ export async function addPastExercise(
   const added = startExercise(name, zone, previousExercise(name))
   await updatePastExercises(id, [
     ...(findRecord('session', id)?.exercises ?? []),
-    { ...added, sets: makeSets(added.sets.length, true) },
+    ...withAllSets([added], true),
   ])
 }
 
@@ -124,10 +124,10 @@ export async function addPastExercise(
 export const completePastExercises = (id: string) =>
   updatePastExercises(id, completeExercises(findRecord('session', id)?.exercises ?? []))
 
-export const updateExercise = (index: number, changes: Partial<Exercise>) =>
+export const updateExercise = (index: number, changed: Exercise) =>
   updateGym({
     exercises: gymSession.value!.exercises.map((exercise, position) =>
-      position === index ? { ...exercise, ...changes } : exercise,
+      position === index ? changed : exercise,
     ),
   })
 
@@ -142,10 +142,7 @@ export const toggleSet = (exerciseIndex: number, setIndex: number) => {
     startedAt: session.startedAt ?? Date.now(),
     exercises: session.exercises.map((exercise, position) =>
       position === exerciseIndex
-        ? {
-            ...exercise,
-            sets: exercise.sets.map((isDone, index) => (index === setIndex ? !isDone : isDone)),
-          }
+        ? changeSet(exercise, setIndex, { isDone: !exercise.sets[setIndex]!.isDone })
         : exercise,
     ),
   })
@@ -161,5 +158,5 @@ export const finishGymSession = (effort: number, minutes: number) =>
     isDone: true,
     effort,
     minutes,
-    exercises: gymSession.value!.exercises.filter((exercise) => exercise.sets.some(Boolean)),
+    exercises: gymSession.value!.exercises.filter((exercise) => countDoneSets(exercise)),
   })

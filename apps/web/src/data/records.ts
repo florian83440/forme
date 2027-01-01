@@ -18,8 +18,20 @@ const keyOf = (type: RecordType, id: string) => `${type}/${id}`
 
 export type WithId<Data> = Data & { id: string }
 
+/**
+ * Met une donnée au format actuel : l'appareil et le serveur gardent celles des versions passées.
+ * Un type ou un format plus récent que cette version reste tel quel, pour ne rien perdre.
+ */
+function upgrade<Stored extends { type: RecordType; data: unknown }>(record: Stored): Stored {
+  if (record.data === null) return record
+  const parsed = recordSchemas[record.type]?.safeParse(record.data)
+  return parsed?.success ? { ...record, data: parsed.data } : record
+}
+
 export async function loadRecords(): Promise<void> {
-  for (const record of await readAllRecords()) records.set(keyOf(record.type, record.id), record)
+  for (const record of await readAllRecords()) {
+    records.set(keyOf(record.type, record.id), upgrade(record))
+  }
 }
 
 export const forgetRecords = () => records.clear()
@@ -97,7 +109,7 @@ export async function applySync(
     const key = keyOf(change.type, change.id)
     const local = updates.get(key) ?? records.get(key)
     if (local?.isDirty && local.updatedAt > change.updatedAt) continue
-    updates.set(key, { ...change, isDirty: 0 })
+    updates.set(key, { ...upgrade(change), isDirty: 0 })
   }
   await saveRecords([...updates.values()], cursor)
   for (const [key, record] of updates) {

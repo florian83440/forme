@@ -3,11 +3,23 @@ import type { Exercise, ZoneId } from '@forme/shared'
 import { computed } from 'vue'
 import { previousExercise, removeExercise, toggleSet, updateExercise } from '@/composables/useTraining'
 import { drawingUrl } from '@/domain/drawings'
-import { findInLibrary, MAX_SETS, stepLoad, stepReps, unitOf, zonesOf } from '@/domain/exercises'
-import { formatKg, joinNames, upperFirst } from '@/domain/format'
+import {
+  addSet,
+  adjustableSets,
+  changeSet,
+  findInLibrary,
+  loadRange,
+  MAX_SETS,
+  repsRange,
+  stepSets,
+  unitOf,
+  zonesOf,
+} from '@/domain/exercises'
+import { joinNames, upperFirst } from '@/domain/format'
 import { ZONE_NAMES } from '@/domain/zones'
 import ExerciseThumbnail from './ExerciseThumbnail.vue'
 import NumberStepper from './NumberStepper.vue'
+import SetRow from './SetRow.vue'
 
 const props = defineProps<{
   exercise: Exercise
@@ -19,11 +31,11 @@ const isOpen = defineModel<boolean>('open', { required: true })
 
 const known = computed(() => findInLibrary(props.exercise.name))
 const unit = computed(() => unitOf(props.exercise))
-const repsLabel = computed(() => `${props.exercise.reps} ${unit.value}`)
+const repsLabel = computed(() => repsRange(props.exercise, adjustableSets(props.exercise)))
 const previous = computed(() => {
   const last = previousExercise(props.exercise.name)
-  if (last && unit.value === 'reps') return `Avant : ${formatKg(last.loadKg, 2)}`
-  return unit.value === 'min' ? `Rounds de ${props.exercise.reps} min` : repsLabel.value
+  if (last && unit.value === 'reps') return `Avant : ${loadRange(last.sets.filter(({ isDone }) => isDone))}`
+  return unit.value === 'min' ? `Rounds de ${repsLabel.value}` : repsLabel.value
 })
 const muscles = computed(() =>
   upperFirst(
@@ -32,16 +44,14 @@ const muscles = computed(() =>
 )
 const hasFreeDrawing = computed(() => known.value && known.value.endDrawing !== 'sac.svg')
 
-const changeLoad = (direction: 1 | -1) =>
-  updateExercise(props.index, { loadKg: stepLoad(props.exercise, direction) })
-const changeReps = (direction: 1 | -1) =>
-  updateExercise(props.index, { reps: stepReps(props.exercise, direction) })
+const step = (field: 'reps' | 'loadKg', direction: 1 | -1) =>
+  updateExercise(props.index, stepSets(props.exercise, field, direction))
 const setState = (isDone: boolean, position: number) => {
   if (isDone) return 'Faite'
-  return position === props.currentSet ? 'En cours' : ''
+  return position === props.currentSet ? 'En cours' : 'À venir'
 }
 const setHint = (isDone: boolean, position: number) =>
-  `${props.exercise.name}, série ${position + 1}, ${(setState(isDone, position) || 'À venir').toLowerCase()}`
+  `${props.exercise.name}, série ${position + 1}, ${setState(isDone, position).toLowerCase()}`
 </script>
 
 <template>
@@ -62,34 +72,41 @@ const setHint = (isDone: boolean, position: number) =>
       </button>
       <NumberStepper
         v-if="unit === 'reps'"
-        :value="formatKg(exercise.loadKg, 2)"
-        :label="`charge, ${exercise.name}`"
-        @less="changeLoad(-1)"
-        @more="changeLoad(1)"
+        :value="loadRange(adjustableSets(exercise))"
+        :label="`charge des séries à faire, ${exercise.name}`"
+        @less="step('loadKg', -1)"
+        @more="step('loadKg', 1)"
       />
     </div>
     <div class="sets">
-      <button
-        v-for="(isDone, position) in exercise.sets"
-        :key="position"
-        type="button"
-        class="set"
-        :class="{ current: position === currentSet }"
-        :aria-pressed="isDone"
-        :aria-label="setHint(isDone, position)"
-        @click="toggleSet(index, position)"
-      >
-        {{ repsLabel }}
-        <span v-if="setState(isDone, position)">{{ setState(isDone, position) }}</span>
-      </button>
+      <ul>
+        <SetRow
+          v-for="({ isDone }, position) in exercise.sets"
+          :key="position"
+          :exercise="exercise"
+          :position="position"
+          @change="updateExercise(index, changeSet(exercise, position, $event))"
+        >
+          <button
+            type="button"
+            class="set"
+            :class="{ current: position === currentSet }"
+            :aria-pressed="isDone"
+            :aria-label="setHint(isDone, position)"
+            @click="toggleSet(index, position)"
+          >
+            {{ setState(isDone, position) }}
+          </button>
+        </SetRow>
+      </ul>
       <button
         v-if="exercise.sets.length < MAX_SETS"
         type="button"
-        class="set add"
+        class="add"
         :aria-label="`Ajouter une série, ${exercise.name}`"
-        @click="updateExercise(index, { sets: [...exercise.sets, false] })"
+        @click="updateExercise(index, addSet(exercise, { isDone: false }))"
       >
-        +
+        + Ajouter une série
       </button>
     </div>
     <div v-if="isOpen" class="detail">
@@ -113,9 +130,9 @@ const setHint = (isDone: boolean, position: number) =>
         <NumberStepper
           look="deep"
           :value="repsLabel"
-          label="par série"
-          @less="changeReps(-1)"
-          @more="changeReps(1)"
+          label="répétitions des séries à faire"
+          @less="step('reps', -1)"
+          @more="step('reps', 1)"
         />
         <button type="button" class="link-button" @click="removeExercise(index)">Retirer</button>
       </div>
@@ -154,27 +171,16 @@ section {
 .sets {
   order: 2;
   flex: 1 1 330px;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-content: center;
-  gap: 6px;
 }
 .set {
-  min-height: 54px;
+  flex: none;
+  width: 76px;
+  min-height: 44px;
+  margin-left: auto;
   border: var(--trait) solid var(--contour-fort);
   border-radius: var(--rayon-champ);
   font-size: 14px;
   font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.set > span {
-  font-size: 13px;
-  font-weight: 500;
 }
 .set.current {
   border-color: var(--sport-vif);
@@ -186,8 +192,8 @@ section {
   color: var(--sport-texte);
 }
 .add {
-  border-style: dashed;
-  font-size: 20px;
+  min-height: 44px;
+  font-size: 15px;
   font-weight: 600;
 }
 .detail {

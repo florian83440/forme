@@ -32,10 +32,10 @@ const doneCount = computed(() =>
 )
 const volume = computed(() => liftedKg(exercises.value))
 const currentIndex = computed(() =>
-  exercises.value.findIndex((exercise) => exercise.sets.includes(false)),
+  exercises.value.findIndex((exercise) => exercise.sets.some(({ isDone }) => !isDone)),
 )
 const currentSet = (index: number) =>
-  index === currentIndex.value ? exercises.value[index]!.sets.indexOf(false) : -1
+  index === currentIndex.value ? exercises.value[index]!.sets.findIndex(({ isDone }) => !isDone) : -1
 
 function startRating() {
   minutes.value = measuredGymMinutes()
